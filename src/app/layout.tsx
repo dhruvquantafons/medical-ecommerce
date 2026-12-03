@@ -12,6 +12,9 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: { default: `${site.name}: ${site.tagline}`, template: `%s | ${site.name}` },
   description: "Order medicines, healthcare products and wellness essentials online with fast home delivery.",
+  verification: {
+    google: "Uag1uxNiJiohtsYXj4921KPrncG8g2zMQ0PO2yZfoJk",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
