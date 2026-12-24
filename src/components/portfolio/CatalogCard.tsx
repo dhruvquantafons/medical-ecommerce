@@ -18,8 +18,8 @@ const SHOWN = 3;
  * The whole card is one button that opens the product details (the quick view dialog).
  * The database description is shown only in that dialog: several are promotional or do not match
  * the listed ingredients.
- * TODO(owner): review descriptions in Admin -> Catalog (e.g. Diptor 10 and Diptor 20 describe a
- * statin, but their listed ingredients are levothyroxine and probiotics).
+ * TODO(owner): review descriptions in Admin -> Catalog. Synspas+ shows "See pack" until its two
+ * strengths are supplied (its pack photo does not show them).
  * No price, stars or review counts: there is no review data with a source.
  */
 export function CatalogCard({ item, layout = 'grid' }: { item: CatalogItem; layout?: 'grid' | 'list' }) {

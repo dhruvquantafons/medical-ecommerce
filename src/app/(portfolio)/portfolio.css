@@ -47,6 +47,10 @@
   --share-2: #5f4bd8;
   --share-3: #a597ff;
   --share-4: #d4ccff;
+  --share-1-ink: #ffffff;
+  --share-2-ink: #ffffff;
+  --share-3-ink: #17151f;
+  --share-4-ink: #17151f;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
@@ -130,6 +134,9 @@
      Strengths are set so that even two overlapping wash centres on the tint band keep text AA:
      muted #55555d >= 5.3:1, subtle #5c5c63 >= 4.7:1 (checked 2026-11-17). */
   --pf-base: #faf9fd;
+  --page: var(--pf-base);
+  --page-rgb: 250 249 253;
+  --pf-focus: rgba(61, 46, 134, 0.16);
   --pf-wash-violet: rgba(124, 104, 232, 0.1);
   --pf-wash-orchid: rgba(196, 140, 200, 0.12);
   --pf-wash-iris: rgba(61, 46, 134, 0.06);
@@ -142,7 +149,7 @@
 }
 
 /* Text selection and caret take the brand, not the browser default. */
-[data-portfolio] ::selection { background: #dcd5ff; color: #17151f; }
+[data-portfolio] ::selection { background: var(--color-line-strong); color: var(--color-foreground); }
 [data-portfolio] :where(input, textarea) { caret-color: var(--color-primary); }
 
 @layer components {
@@ -154,7 +161,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border-radius: 10px;
+    border-radius: 999px;
     font-weight: 600;
     letter-spacing: -0.005em;
     white-space: nowrap;
@@ -169,7 +176,7 @@
 
   [data-portfolio] .pf-btn-primary {
     background: var(--color-primary);
-    color: #fff;
+    color: var(--color-primary-foreground);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.16),
       0 1px 2px rgba(23, 16, 64, 0.32),
@@ -185,13 +192,13 @@
   }
 
   [data-portfolio] .pf-btn-secondary {
-    background: #fff;
+    background: var(--color-card);
     color: var(--color-foreground);
-    border: 1px solid #d3cee2;
+    border: 1px solid var(--color-line-strong);
     box-shadow: var(--pf-shadow-1);
   }
   [data-portfolio] .pf-btn-secondary:hover {
-    border-color: #a9a2bf;
+    border-color: var(--color-input);
     transform: translateY(-1px);
     box-shadow: var(--pf-shadow-2);
   }
@@ -206,9 +213,9 @@
   /* Cards ------------------------------------------------------------------------------------ */
   [data-portfolio] .pf-card {
     position: relative;
-    border: 1px solid #e8e4f2;
+    border: 1px solid var(--color-border);
     border-radius: 16px;
-    background: linear-gradient(180deg, #ffffff 0%, #fdfcff 100%);
+    background: var(--color-card);
     box-shadow: var(--pf-shadow-1);
   }
   [data-portfolio] .pf-card-raised { box-shadow: var(--pf-shadow-2); }
@@ -221,7 +228,7 @@
   [data-portfolio] .pf-card-lift:hover,
   [data-portfolio] .pf-card-lift:focus-visible {
     transform: translateY(-4px);
-    border-color: #d3cee2;
+    border-color: var(--color-line-strong);
     box-shadow: var(--pf-shadow-3);
   }
   /* A photo inside a lift card eases in slightly. */
@@ -243,10 +250,10 @@
     line-height: 1;
     white-space: nowrap;
   }
-  [data-portfolio] .pf-badge-neutral { background: #fff; border-color: var(--color-border); color: var(--color-foreground); }
-  [data-portfolio] .pf-badge-brand { background: #ece8ff; color: var(--color-primary); }
-  [data-portfolio] .pf-badge-rx { background: var(--color-primary); color: #fff; }
-  [data-portfolio] .pf-badge-success { background: #e4f4ec; color: var(--color-success); }
+  [data-portfolio] .pf-badge-neutral { background: var(--color-card); border-color: var(--color-border); color: var(--color-foreground); }
+  [data-portfolio] .pf-badge-brand { background: var(--color-wash); color: var(--color-primary); }
+  [data-portfolio] .pf-badge-rx { background: var(--color-primary); color: var(--color-primary-foreground); }
+  [data-portfolio] .pf-badge-success { background: var(--color-success-wash); color: var(--color-success); }
   [data-portfolio] .pf-badge-caution {
     background: var(--color-caution-bg);
     border-color: var(--color-caution-border);
@@ -335,7 +342,7 @@
 @keyframes pf-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
 [data-portfolio] .pf-skeleton {
   border-radius: 8px;
-  background: linear-gradient(90deg, #eeebf6 0%, #eeebf6 40%, #f7f5fc 50%, #eeebf6 60%, #eeebf6 100%) #eeebf6;
+  background: linear-gradient(90deg, var(--color-track) 0%, var(--color-track) 40%, var(--color-row) 50%, var(--color-track) 60%, var(--color-track) 100%) var(--color-track);
   background-size: 300% 100%;
   animation: pf-shimmer 1.6s ease-in-out infinite;
 }
@@ -363,4 +370,52 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ---- Dark theme: the same roles, on a violet-black bench. Contrast on #0d0b14 / #17131f:
+   foreground 16:1 / 15:1, muted 9:1, subtle 7:1, primary 8.8:1; ink on primary buttons 8.8:1. ---- */
+html[data-theme='dark'] [data-portfolio] {
+  --color-background: #0d0b14;
+  --color-foreground: #f2effa;
+  --color-primary: #b3a5ff;
+  --color-primary-hover: #c9bfff;
+  --color-primary-foreground: #14101f;
+  --color-muted-foreground: #b7b1c8;
+  --color-subtle: #a39cb6;
+  --color-surface: #1b1726;
+  --color-tint: #130f1e;
+  --color-secondary: #1b1726;
+  --color-accent: #262036;
+  --color-accent-foreground: #f2effa;
+  --color-muted: #1b1726;
+  --color-border: #2c2540;
+  --color-input: #736a8c;
+  --color-card: #17131f;
+  --color-card-foreground: #f2effa;
+  --color-popover: #1b1726;
+  --color-popover-foreground: #f2effa;
+  --color-success: #6fd3a0;
+  --color-destructive: #ff9d91;
+  --color-caution-bg: #33260b;
+  --color-caution-fg: #f3cf82;
+  --color-caution-border: #5a4518;
+  --share-1: #8f7dff;
+  --share-2: #b3a5ff;
+  --share-3: #ddd6ff;
+  --share-4: #5f4bd8;
+  --share-1-ink: #14101f;
+  --share-2-ink: #14101f;
+  --share-4-ink: #ffffff;
+  --pf-base: #0d0b14;
+  --page-rgb: 13 11 20;
+  --pf-focus: rgba(179, 165, 255, 0.28);
+  --pf-wash-violet: rgba(124, 104, 232, 0.16);
+  --pf-wash-orchid: rgba(196, 140, 200, 0.09);
+  --pf-wash-iris: rgba(124, 104, 232, 0.12);
+  --pf-pattern-dot: #2b2440;
+  --pf-pattern-line: #1d182b;
+  --pf-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --pf-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), var(--pf-highlight);
+  --pf-shadow-2: 0 14px 34px -18px rgba(0, 0, 0, 0.8), var(--pf-highlight);
+  --pf-shadow-3: 0 30px 64px -28px rgba(0, 0, 0, 0.9), var(--pf-highlight);
 }

@@ -9,6 +9,8 @@
 
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { cn } from '@/lib/utils';
+import { Track } from '@/components/motion/Track';
+import { order } from '@/components/motion/order';
 
 function prefersReducedMotion() {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -39,52 +41,25 @@ export function useInViewOnce<T extends Element>(
 }
 
 /**
- * Fades a block up (with a short blur) when it scrolls into view. Blocks already on screen when
- * the page loads are left alone, so there is no flash. Use sparingly: for a list appearing as a
- * list, or one block per section at most.
+ * Rises 26px and fades in, driven by scroll progress (the shared loop in lib/scroll-progress.ts).
+ * Visible without JavaScript and under reduced motion. `delay` (ms) staggers neighbours.
  */
 export function Reveal({
   children,
   className,
   delay = 0,
-  as: Tag = 'div',
+  as = 'div',
 }: {
   children: React.ReactNode;
   className?: string;
-  /** Milliseconds. Keep stagger totals under ~400ms. */
+  /** Milliseconds; about 60 per neighbour. */
   delay?: number;
   as?: 'div' | 'li' | 'section';
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [state, setState] = useState<'idle' | 'pending' | 'shown'>('idle');
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || prefersReducedMotion() || typeof IntersectionObserver === 'undefined') return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return; // already visible
-    setState('pending');
-    const io = new IntersectionObserver(
-      entries => {
-        if (entries.some(e => e.isIntersecting)) {
-          setState('shown');
-          io.disconnect();
-        }
-      },
-      { rootMargin: '0px 0px -8% 0px' },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
   return (
-    <Tag
-      ref={ref as React.Ref<never>}
-      data-reveal={state === 'idle' ? undefined : state}
-      className={className}
-      style={state === 'shown' && delay ? { transitionDelay: `${delay}ms` } : undefined}
-    >
+    <Track kind="enter" as={as} className={cn('rise', className)} style={order(Math.min(delay / 60, 4))}>
       {children}
-    </Tag>
+    </Track>
   );
 }
 
@@ -182,7 +157,7 @@ export function FillBar({
   const left = clamp(from);
   const width = Math.max(clamp(value) - left, 0.6);
   return (
-    <div ref={ref} aria-hidden="true" className={cn('relative h-2 overflow-hidden rounded-full bg-[#ebe8f3]', trackClassName)}>
+    <div ref={ref} aria-hidden="true" className={cn('relative h-2 overflow-hidden rounded-full bg-track', trackClassName)}>
       <div
         className={cn('absolute inset-y-0 origin-left rounded-full', phase === 'run' && 'pf-fill', phase === 'pending' && 'scale-x-0', className)}
         style={{ left: `${left}%`, width: `${width}%`, background: color, animationDelay: `${delay}ms` }}

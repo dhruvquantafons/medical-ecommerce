@@ -127,7 +127,7 @@ export function CatalogPage({ items, initial }: { items: CatalogItem[]; initial:
             lead="Every formulation we make, prescription and over the counter, with the active ingredients and amount per unit of each. Select a product for its full composition."
             className="pf-rise"
             actions={
-              <p className="rounded-2xl border border-border bg-white px-5 py-4 shadow-[var(--pf-shadow-1)]">
+              <p className="rounded-2xl border border-border bg-card px-5 py-4 shadow-[var(--pf-shadow-1)]">
                 <span className="block text-[13px] text-muted-foreground">Digital catalog</span>
                 <span className="mt-1.5 flex items-baseline gap-2">
                   <span className="font-display text-[40px] leading-none font-medium tracking-[-0.035em] text-foreground">
@@ -146,7 +146,7 @@ export function CatalogPage({ items, initial }: { items: CatalogItem[]; initial:
       {/* Sticky search and filter bar. */}
       <div
         className={cn(
-          'sticky top-14 z-30 border-y border-border bg-white transition-shadow duration-300 md:top-16',
+          'sticky top-[var(--header-top)] z-30 border-y border-border bg-card transition-shadow duration-300',
           stuck && 'shadow-[0_10px_24px_-18px_rgba(39,28,94,0.35)]',
         )}
       >
@@ -161,7 +161,7 @@ export function CatalogPage({ items, initial }: { items: CatalogItem[]; initial:
               placeholder="Product or ingredient"
               value={query}
               onChange={e => setQuery(e.target.value)}
-              className="h-11 w-full rounded-[10px] border border-input bg-white pr-10 pl-10 text-[16px] transition-[border-color,box-shadow] duration-200 placeholder:text-subtle hover:border-foreground/60 focus:border-primary focus:shadow-[0_0_0_4px_rgba(61,46,134,0.16)] focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
+              className="h-11 w-full rounded-[10px] border border-input bg-card pr-10 pl-10 text-[16px] transition-[border-color,box-shadow] duration-200 placeholder:text-subtle hover:border-foreground/60 focus:border-primary focus:shadow-[0_0_0_4px_var(--pf-focus)] focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
             />
             {query && (
               <button
@@ -189,15 +189,15 @@ export function CatalogPage({ items, initial }: { items: CatalogItem[]; initial:
                   key={v}
                   value={v}
                   className={cn(
-                    'relative flex h-9 items-center gap-1.5 rounded-[9px] px-3 text-[14px] font-semibold sm:px-3.5 sm:text-[15px] whitespace-nowrap transition-colors duration-200',
-                    type === v ? 'text-white' : 'text-muted-foreground hover:text-foreground',
+                    'relative flex h-11 items-center lg:h-9 gap-1.5 rounded-[9px] px-3 text-[14px] font-semibold sm:px-3.5 sm:text-[15px] whitespace-nowrap transition-colors duration-200',
+                    type === v ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
                   {type === v && (
                     <motion.span layoutId="pf-type-pill" className="absolute inset-0 rounded-[9px] bg-primary shadow-[0_4px_10px_-4px_rgba(61,46,134,0.6)]" transition={{ duration: 0.35, ease: EASE }} />
                   )}
                   <span className="relative">{TYPE_LABELS[v]}</span>
-                  <span className={cn('relative font-mono text-[12px] tabular-nums', type === v ? 'text-white/80' : 'text-subtle')}>{counts[v]}</span>
+                  <span className={cn('relative font-mono text-[12px] tabular-nums', type === v ? 'text-primary-foreground/80' : 'text-subtle')}>{counts[v]}</span>
                 </ToggleGroup.Item>
               ))}
             </ToggleGroup.Root>
@@ -208,7 +208,7 @@ export function CatalogPage({ items, initial }: { items: CatalogItem[]; initial:
               <Select value={form} onValueChange={setForm}>
                 <SelectTrigger
                   id="pf-form-select"
-                  className="h-11 w-full rounded-[10px] border-input bg-white text-[15px] font-medium hover:border-foreground/60 data-[size=default]:h-11"
+                  className="h-11 w-full rounded-[10px] border-input bg-card text-[15px] font-medium hover:border-foreground/60 data-[size=default]:h-11"
                 >
                   <SelectValue />
                 </SelectTrigger>
@@ -228,12 +228,12 @@ export function CatalogPage({ items, initial }: { items: CatalogItem[]; initial:
                   aria-label={label}
                   onClick={() => setLayout(v)}
                   className={cn(
-                    'relative grid size-9 place-items-center rounded-[9px] transition-colors duration-200',
+                    'relative grid size-11 lg:size-9 place-items-center rounded-[9px] transition-colors duration-200',
                     layout === v ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
                   {layout === v && (
-                    <motion.span layoutId="pf-view-toggle" className="absolute inset-0 rounded-[9px] bg-white shadow-[var(--pf-shadow-1)]" transition={{ duration: 0.3, ease: EASE }} />
+                    <motion.span layoutId="pf-view-toggle" className="absolute inset-0 rounded-[9px] bg-card shadow-[var(--pf-shadow-1)]" transition={{ duration: 0.3, ease: EASE }} />
                   )}
                   <Icon className="relative size-[18px]" strokeWidth={1.75} aria-hidden="true" />
                 </button>
@@ -265,7 +265,7 @@ export function CatalogPage({ items, initial }: { items: CatalogItem[]; initial:
                     type="button"
                     onClick={chip.remove}
                     aria-label={`Remove filter ${chip.label}`}
-                    className="group inline-flex h-8 items-center gap-1.5 rounded-full border border-[#d3cee2] bg-[#f4f1fd] pr-2 pl-3 text-[13px] font-semibold text-primary transition-colors hover:border-primary/50 hover:bg-[#ece8ff]"
+                    className="group inline-flex h-8 items-center gap-1.5 rounded-full border border-line-strong bg-wash pr-2 pl-3 text-[13px] font-semibold text-primary transition-colors hover:border-primary/50 hover:bg-wash"
                   >
                     {chip.label}
                     <X className="size-3.5 transition-transform duration-200 group-hover:rotate-90" strokeWidth={2.25} aria-hidden="true" />
@@ -285,7 +285,7 @@ export function CatalogPage({ items, initial }: { items: CatalogItem[]; initial:
 
         {filtered.length === 0 ? (
           <Card className="mt-6 flex flex-col items-center rounded-[24px] px-6 py-16 text-center sm:py-20">
-            <span className="grid size-16 place-items-center rounded-2xl bg-[#efebfd] text-primary" aria-hidden="true">
+            <span className="grid size-16 place-items-center rounded-2xl bg-wash text-primary" aria-hidden="true">
               <PackageSearch className="size-8" strokeWidth={1.5} />
             </span>
             <h2 className="mt-6 text-[24px] leading-tight tracking-[-0.02em]">No products match these filters</h2>

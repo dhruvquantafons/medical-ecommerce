@@ -96,7 +96,7 @@ export function ContactSection() {
           {submitted ? (
             <div role="status" className="flex flex-col items-start py-4">
               <svg viewBox="0 0 48 48" className="size-14 text-success" aria-hidden="true">
-                <circle cx="24" cy="24" r="21" fill="#e4f4ec" />
+                <circle cx="24" cy="24" r="21" fill="var(--color-success-wash)" />
                 <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" strokeWidth="2" pathLength={1} className="pf-check-circle" />
                 <path d="M15 24.5l6 6 12-13" fill="none" stroke="currentColor" strokeWidth="2.75" strokeLinecap="round" strokeLinejoin="round" pathLength={1} className="pf-check-tick" />
               </svg>

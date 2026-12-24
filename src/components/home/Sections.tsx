@@ -12,15 +12,17 @@ import { Icon } from "@/components/ui/Icon";
 import { ButtonLink } from "@/components/ui/Button";
 import { ProductImage } from "@/components/product/ProductImage";
 import { AddToCart } from "@/components/product/AddToCart";
+import { Track } from "@/components/motion/Track";
+import { order } from "@/components/motion/order";
 import { SaleBadge } from "@/components/product/ProductCard";
 
 export function SectionHeading({ eyebrow, title, subtitle, align = "center" }: { eyebrow?: string; title: ReactNode; subtitle?: string; align?: "center" | "left" }) {
   return (
-    <div className={clsx("mb-10 md:mb-12", align === "center" && "mx-auto max-w-2xl text-center")}>
+    <Track kind="enter" className={clsx("rise mb-10 md:mb-12", align === "center" && "mx-auto max-w-2xl text-center")}>
       {eyebrow && <p className="text-xs font-medium tracking-[0.2em] text-ink/80 uppercase">{eyebrow}</p>}
       <h2 className="display mt-3 text-3xl md:text-4xl">{title}</h2>
       {subtitle && <p className={clsx("mt-4 text-[15px] leading-relaxed text-muted", align === "center" && "mx-auto max-w-md")}>{subtitle}</p>}
-    </div>
+    </Track>
   );
 }
 
@@ -31,7 +33,7 @@ function CollectionCaption({ c }: { c: Category }) {
         <p className="display text-2xl">{c.name}</p>
         <p className="mt-1 line-clamp-1 text-sm text-white/85">{c.description}</p>
       </div>
-      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-ink transition group-hover:bg-accent">
+      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-card text-ink transition group-hover:bg-accent">
         <ArrowUpRight className="size-5" />
       </span>
     </div>
@@ -44,13 +46,13 @@ function CollectionCaption({ c }: { c: Category }) {
  */
 export function CollectionCards({ categories, featured }: { categories: Category[]; featured: Record<string, Product | undefined> }) {
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {categories.map((c) => {
+    <Track kind="enter" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {categories.map((c, i) => {
         const product = featured[c.slug];
         const photo = product?.images[0];
         if (photo) {
           return (
-            <Link key={c.slug} href={`/collections/${c.slug}`} className="group flex flex-col overflow-hidden rounded-2xl bg-brand-gradient">
+            <Link key={c.slug} href={`/collections/${c.slug}`} style={order(i * 1.5)} className="rise group flex flex-col overflow-hidden rounded-3xl bg-brand-gradient-glow">
               <span className="relative block aspect-square overflow-hidden bg-tile">
                 {/* eslint-disable-next-line @next/next/no-img-element -- uploads and admin-provided URLs on any host */}
                 <img src={photo} alt="" loading="lazy" className="size-full object-cover transition duration-700 group-hover:scale-105" />
@@ -75,7 +77,7 @@ export function CollectionCards({ categories, featured }: { categories: Category
           </Link>
         );
       })}
-    </div>
+    </Track>
   );
 }
 
@@ -125,12 +127,12 @@ export function Promises() {
     <div className="rounded-3xl bg-brand-gradient-glow px-6 py-12 text-white md:px-12 md:py-16">
       <p className="text-center text-xs font-medium tracking-[0.2em] text-white/85 uppercase">Why Syncytium</p>
       <h2 className="display mx-auto mt-3 max-w-2xl text-center text-3xl md:text-4xl">
-        Made with care, <em className="text-accent">backed by science.</em>
+        Made with care, <em className="text-lavender">backed by science.</em>
       </h2>
-      <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        {promises.map((p) => (
-          <div key={p.title} className="border-t border-white/25 pt-6">
-            <span className="grid size-11 place-items-center rounded-full bg-accent text-brand-800">
+      <Track kind="enter" className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {promises.map((p, i) => (
+          <div key={p.title} style={order(i * 1.5)} className="rise border-t border-white/25 pt-6">
+            <span className="grid size-11 place-items-center rounded-full bg-lavender text-[#2a1f66]">
               <Icon name={p.icon} className="size-5" />
             </span>
             <p className="display mt-5 text-3xl">{p.stat}</p>
@@ -138,7 +140,7 @@ export function Promises() {
             <p className="mt-2 text-sm leading-relaxed text-white/85">{p.text}</p>
           </div>
         ))}
-      </div>
+      </Track>
     </div>
   );
 }
@@ -147,9 +149,9 @@ export function Reviews() {
   return (
     <>
       <SectionHeading eyebrow="Reviews" title={<>Loved by our <em>community</em></>} />
-      <div className="grid gap-4 md:grid-cols-3">
-        {reviews.map((r) => (
-          <figure key={r.name} className="flex flex-col rounded-2xl bg-tile p-6 md:p-7">
+      <Track kind="enter" className="grid gap-4 md:grid-cols-3">
+        {reviews.map((r, i) => (
+          <figure key={r.name} style={order(i * 1.5)} className="rise flex flex-col rounded-2xl bg-tile p-6 md:p-7">
             <div className="flex gap-0.5 text-brand-800" aria-label={`${r.rating} out of 5 stars`}>
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} className={clsx("size-4", i < r.rating ? "fill-current" : "opacity-25")} />
@@ -162,7 +164,7 @@ export function Reviews() {
             </figcaption>
           </figure>
         ))}
-      </div>
+      </Track>
       <p className="mt-4 text-center text-xs text-muted">Sample reviews for demonstration.</p>
     </>
   );
@@ -196,7 +198,7 @@ export function CtaBand() {
         <h2 className="display text-2xl text-brand-800 md:text-3xl">
           Start your <em>daily ritual.</em>
         </h2>
-        <p className="mt-2 text-[15px] text-brand-800/75">Free delivery above ₹{site.freeDeliveryAbove} · Ships within 24 hours</p>
+        <p className="mt-2 text-[15px] text-brand-800">Free delivery above ₹{site.freeDeliveryAbove} · Ships within 24 hours</p>
       </div>
       <ButtonLink href="/shop" size="lg">
         Shop all products

@@ -7,6 +7,9 @@ import { ArrowRight, Menu, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from './ui/sheet';
+import { CartLink } from '../layout/CartLink';
+import { SmartHeader } from '../motion/SmartHeader';
+import { ThemeToggle } from '../theme/ThemeToggle';
 import { Logo } from './Logo';
 import { NAV_LINKS } from './copy';
 
@@ -19,16 +22,16 @@ function isActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** Solid white header with a bottom border: 64px desktop, 56px mobile. No blur, no gradient. */
+/** Glass header, 64px desktop, 56px mobile. Slides away going down, returns going up. */
 export function Navbar({ onSearchClick }: NavbarProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background">
+    <SmartHeader className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-xl">
       <div className="mx-auto flex h-14 w-full max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6 md:h-16">
-        <Link href="/" className="shrink-0 rounded-md" aria-label="Syncytium Health home">
-          <Logo height={30} priority />
+        <Link href="/" className="flex min-h-11 shrink-0 items-center rounded-md" aria-label="Syncytium Health home">
+          <Logo height={30} />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
@@ -53,11 +56,13 @@ export function Navbar({ onSearchClick }: NavbarProps) {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" onClick={onSearchClick} aria-label="Search products">
+        <div className="flex items-center sm:gap-1">
+          <Button variant="ghost" size="icon" className="rounded-full" onClick={onSearchClick} aria-label="Search products">
             <Search className="size-5" aria-hidden="true" />
           </Button>
-          <Button asChild className="hidden sm:inline-flex">
+          <CartLink />
+          <ThemeToggle />
+          <Button asChild className="ml-2 hidden rounded-full sm:inline-flex">
             <Link href="/store">
               Shop
               <ArrowRight aria-hidden="true" />
@@ -100,6 +105,6 @@ export function Navbar({ onSearchClick }: NavbarProps) {
           </Sheet>
         </div>
       </div>
-    </header>
+    </SmartHeader>
   );
 }

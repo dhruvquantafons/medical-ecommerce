@@ -18,7 +18,7 @@ export function SortSelect({ basePath, params: current }: { basePath: string; pa
       <select
         value={params.sort ?? "featured"}
         onChange={(e) => update({ sort: e.target.value === "featured" ? null : e.target.value })}
-        className="h-10 rounded-full border border-line bg-white px-4 text-sm font-medium outline-none focus:border-brand-500"
+        className="h-11 rounded-full border border-line bg-card px-4 text-sm font-medium outline-none focus:border-brand-500"
       >
         {options.map((o) => (
           <option key={o.v} value={o.v}>

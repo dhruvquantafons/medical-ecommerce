@@ -99,14 +99,14 @@ export function SaltInspector({ items, initialId }: SaltInspectorProps) {
               placeholder="Product or ingredient"
               value={query}
               onChange={e => setQuery(e.target.value)}
-              className="h-10 w-full rounded-[10px] border border-input bg-white pr-9 pl-9 text-[15px] transition-[border-color,box-shadow] duration-200 placeholder:text-subtle hover:border-foreground/60 focus:border-primary focus:shadow-[0_0_0_4px_rgba(61,46,134,0.16)] focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
+              className="h-11 w-full rounded-[10px] border border-input bg-card pr-9 pl-9 text-[15px] transition-[border-color,box-shadow] duration-200 placeholder:text-subtle hover:border-foreground/60 focus:border-primary focus:shadow-[0_0_0_4px_var(--pf-focus)] focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear search"
-                className="absolute top-1/2 right-1 grid size-8 -translate-y-1/2 place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
+                className="absolute top-1/2 right-0 grid size-11 -translate-y-1/2 place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
               >
                 <X className="size-4" aria-hidden="true" />
               </button>
@@ -126,8 +126,8 @@ export function SaltInspector({ items, initialId }: SaltInspectorProps) {
                   key={f}
                   value={f}
                   className={cn(
-                    'relative h-8 shrink-0 rounded-full border px-3 text-[13px] font-semibold transition-colors duration-200',
-                    form === f ? 'border-transparent text-white' : 'border-border text-muted-foreground hover:border-[#c9c3dc] hover:text-foreground',
+                    'relative h-11 lg:h-8 shrink-0 rounded-full border px-3 text-[13px] font-semibold transition-colors duration-200',
+                    form === f ? 'border-transparent text-primary-foreground' : 'border-border text-muted-foreground hover:border-line-strong hover:text-foreground',
                   )}
                 >
                   {form === f && (
@@ -147,7 +147,7 @@ export function SaltInspector({ items, initialId }: SaltInspectorProps) {
               <button
                 type="button"
                 onClick={() => { setQuery(''); setForm(ALL); }}
-                className="rounded-sm text-[12px] font-semibold text-primary underline-offset-4 hover:underline"
+                className="min-h-11 rounded-sm text-[12px] font-semibold text-primary lg:min-h-0 underline-offset-4 hover:underline"
               >
                 Clear
               </button>
@@ -173,12 +173,12 @@ export function SaltInspector({ items, initialId }: SaltInspectorProps) {
                         exit={{ opacity: 0, scale: 0.96 }}
                         transition={{ duration: reduce ? 0 : 0.25, ease: EASE }}
                         className={cn(
-                          'relative flex h-10 shrink-0 items-center gap-3 rounded-[10px] border px-3 text-left text-[15px] transition-colors duration-200 lg:w-full lg:border-transparent',
+                          'relative flex h-11 shrink-0 items-center gap-3 rounded-[10px] border px-3 text-left text-[15px] transition-colors duration-200 lg:w-full lg:border-transparent',
                           active ? 'border-transparent font-semibold text-primary' : 'border-border text-muted-foreground hover:bg-surface hover:text-foreground',
                         )}
                       >
                         {active && (
-                          <motion.span layoutId="pf-inspector-active" className="absolute inset-0 rounded-[10px] bg-[#efebfd]" transition={{ duration: reduce ? 0 : 0.35, ease: EASE }} />
+                          <motion.span layoutId="pf-inspector-active" className="absolute inset-0 rounded-[10px] bg-wash" transition={{ duration: reduce ? 0 : 0.35, ease: EASE }} />
                         )}
                         <span className="relative whitespace-nowrap">{item.name}</span>
                         <span className={cn('relative ml-auto hidden font-mono text-[11px] lg:inline', active ? 'text-primary/80' : 'text-subtle')}>{item.dosageForm}</span>
@@ -229,7 +229,7 @@ function ProductPanel({ item }: { item: CatalogItem }) {
       {/* Phones: photo and name side by side, the facts in a full-width row below. */}
       <header className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-x-5 gap-y-4 p-5 sm:grid-cols-[176px_minmax(0,1fr)] sm:gap-x-7 sm:gap-y-0 sm:p-8">
         {/* White specimen tile (the pack photos are shot on white); the photo eases in on hover. */}
-        <div className="group relative aspect-square overflow-hidden rounded-2xl border border-border bg-white shadow-[var(--pf-shadow-1)] sm:row-span-2">
+        <div className="group relative aspect-square overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--pf-shadow-1)] sm:row-span-2">
           {item.imageUrl && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -259,11 +259,11 @@ function ProductPanel({ item }: { item: CatalogItem }) {
                 key={m.label}
                 className={cn(
                   'flex min-h-8 items-center gap-2 rounded-full border px-3 py-1 text-[13px]',
-                  rxChip ? 'border-transparent bg-primary text-white' : 'border-border bg-surface',
+                  rxChip ? 'border-transparent bg-primary text-primary-foreground' : 'border-border bg-surface',
                 )}
               >
-                <dt className={rxChip ? 'text-white/75' : 'text-subtle'}>{m.label}</dt>
-                <dd className={cn('font-semibold', rxChip ? 'text-white' : 'text-foreground')}>
+                <dt className={rxChip ? 'text-primary-foreground/75' : 'text-subtle'}>{m.label}</dt>
+                <dd className={cn('font-semibold', rxChip ? 'text-primary-foreground' : 'text-foreground')}>
                   {rxChip && <span className="mr-1.5 font-mono text-[11px] font-medium" aria-hidden="true">Rx</span>}
                   {m.value}
                 </dd>
@@ -278,9 +278,9 @@ function ProductPanel({ item }: { item: CatalogItem }) {
         <InspectorComposition salts={salts} productName={item.name} />
       </section>
 
-      <footer className="flex flex-col gap-4 border-t border-border bg-[#faf9fd] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+      <footer className="flex flex-col gap-4 border-t border-border bg-surface px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <p className="max-w-[60ch] text-[14px] leading-[1.55] text-subtle">{LABEL_ADVICE}</p>
-        <ActionButton variant="secondary" size="sm" className="h-10 shrink-0" arrow onClick={() => openItem(item)}>
+        <ActionButton variant="secondary" size="sm" className="h-11 shrink-0" arrow onClick={() => openItem(item)}>
           Product details
         </ActionButton>
       </footer>

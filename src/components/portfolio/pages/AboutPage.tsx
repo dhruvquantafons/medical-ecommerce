@@ -113,7 +113,7 @@ export function AboutPage({ items, products, tiles }: AboutPageProps) {
                 </figcaption>
                 <dl className="mt-5 grid grid-cols-2 gap-3">
                   {glance.map((r, i) => (
-                    <div key={r.label} className="flex flex-col-reverse justify-end rounded-xl border border-border bg-[#faf9fd] p-4">
+                    <div key={r.label} className="flex flex-col-reverse justify-end rounded-xl border border-border bg-surface p-4">
                       <dt className="mt-2 text-[13px] leading-5 text-muted-foreground">{r.label}</dt>
                       <dd className="font-display text-[44px] leading-none font-medium tracking-[-0.035em] text-foreground sm:text-[52px]">
                         <CountUp value={r.value} duration={1300} delay={400 + i * 90} />

@@ -53,8 +53,8 @@ export function ShopSection({ products }: { products: Product[] }) {
 
       <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
         {service.map(({ Icon, text }) => (
-          <li key={text} className="flex items-center gap-3 rounded-xl border border-border bg-white px-4 py-3.5 text-[15px] text-foreground">
-            <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#efebfd] text-primary" aria-hidden="true">
+          <li key={text} className="flex items-center gap-3 glass rounded-xl px-4 py-3.5 text-[15px] text-foreground">
+            <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-wash text-primary" aria-hidden="true">
               <Icon className="size-[18px]" strokeWidth={1.6} />
             </span>
             {text}

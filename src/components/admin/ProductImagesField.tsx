@@ -150,19 +150,19 @@ export function ProductImagesField({
                 </span>
               ) : (
                 <>
-                  <button type="button" onClick={() => update((prev) => prev.filter((p) => p.key !== item.key))} aria-label={`Remove photo ${i + 1}`} className="absolute top-1.5 right-1.5 grid size-6 place-items-center rounded-full bg-white/90 text-gray-700 shadow hover:text-red-600">
+                  <button type="button" onClick={() => update((prev) => prev.filter((p) => p.key !== item.key))} aria-label={`Remove photo ${i + 1}`} className="absolute top-1.5 right-1.5 grid size-6 place-items-center rounded-full bg-card/90 text-gray-700 shadow hover:text-red-600">
                     <X className="size-3.5" />
                   </button>
                   <span className="absolute inset-x-1.5 bottom-1.5 flex justify-between gap-1">
-                    <button type="button" onClick={() => reorder(i, i - 1)} disabled={i === 0} aria-label={`Move photo ${i + 1} left`} className="grid size-6 place-items-center rounded-full bg-white/90 shadow disabled:invisible">
+                    <button type="button" onClick={() => reorder(i, i - 1)} disabled={i === 0} aria-label={`Move photo ${i + 1} left`} className="grid size-6 place-items-center rounded-full bg-card/90 shadow disabled:invisible">
                       <ChevronLeft className="size-3.5" />
                     </button>
                     {i > 0 && (
-                      <button type="button" onClick={() => reorder(i, 0)} aria-label={`Make photo ${i + 1} the main photo`} className="flex items-center gap-1 rounded-full bg-white/90 px-2 text-[10px] font-semibold shadow">
+                      <button type="button" onClick={() => reorder(i, 0)} aria-label={`Make photo ${i + 1} the main photo`} className="flex items-center gap-1 rounded-full bg-card/90 px-2 text-[10px] font-semibold shadow">
                         <Star className="size-3" /> Main
                       </button>
                     )}
-                    <button type="button" onClick={() => reorder(i, i + 1)} disabled={i === items.length - 1} aria-label={`Move photo ${i + 1} right`} className="grid size-6 place-items-center rounded-full bg-white/90 shadow disabled:invisible">
+                    <button type="button" onClick={() => reorder(i, i + 1)} disabled={i === items.length - 1} aria-label={`Move photo ${i + 1} right`} className="grid size-6 place-items-center rounded-full bg-card/90 shadow disabled:invisible">
                       <ChevronRight className="size-3.5" />
                     </button>
                   </span>
@@ -172,7 +172,7 @@ export function ProductImagesField({
           ))}
           {room > 0 && (
             <li>
-              <button type="button" onClick={() => fileInput.current?.click()} className="flex aspect-square w-full flex-col items-center justify-center gap-1 rounded-lg border border-line bg-white text-xs font-semibold text-brand-700 hover:border-brand-500 hover:bg-brand-50">
+              <button type="button" onClick={() => fileInput.current?.click()} className="flex aspect-square w-full flex-col items-center justify-center gap-1 rounded-lg border border-line bg-card text-xs font-semibold text-brand-700 hover:border-brand-500 hover:bg-brand-50">
                 <ImagePlus className="size-6" />
                 Add photos
               </button>

@@ -13,7 +13,7 @@ import { formatShare, weightShares } from './CompositionTable';
  * Selecting a product name opens its details.
  */
 const shareColor = (i: number) => `var(--share-${(i % 4) + 1})`;
-const labelColor = (i: number) => ((i % 4) < 2 ? 'text-white' : 'text-foreground');
+const labelColor = (i: number) => `var(--share-${(i % 4) + 1}-ink)`;
 
 /**
  * Whether a segment's name and share fit inside it. Estimated against a 640px bar (the narrowest
@@ -66,8 +66,8 @@ export function FormularyChart({ items }: { items: CatalogItem[] }) {
                   <span
                     key={`${s.name}-${i}`}
                     title={`${s.name}: ${s.amount} (${formatShare(shares![i])})`}
-                    className={cn('flex h-full min-w-[3px] items-center overflow-hidden px-3 text-[12px] leading-none font-medium whitespace-nowrap', labelColor(i))}
-                    style={{ width: `${shares![i]}%`, background: shareColor(i) }}
+                    className={cn('flex h-full min-w-[3px] items-center overflow-hidden px-3 text-[12px] leading-none font-medium whitespace-nowrap')}
+                    style={{ width: `${shares![i]}%`, background: shareColor(i), color: labelColor(i) }}
                   >
                     {fitsInside(s.name, shares![i]) && (
                       <span className="truncate">

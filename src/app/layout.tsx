@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { Nunito_Sans } from "next/font/google";
+import { Manrope } from "next/font/google";
 import { site } from "@/config/site";
+import { THEME_SCRIPT } from "@/lib/theme";
 import { ToastViewport } from "@/components/ui/Toast";
 import "./globals.css";
 
-const sans = Nunito_Sans({ variable: "--font-brand", subsets: ["latin"], weight: ["400", "500", "600", "700", "800"] });
+// One typeface for the store and the company pages.
+const sans = Manrope({ variable: "--font-brand", subsets: ["latin"] });
 
 // Pages read live prices, stock, orders and sessions from the database on every request.
 export const dynamic = "force-dynamic";
@@ -19,7 +21,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} h-full scroll-smooth antialiased`}>
+    <html lang="en" className={`${sans.variable} h-full scroll-smooth antialiased`} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        {/* Sets data-theme before first paint, hence suppressHydrationWarning above. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="flex min-h-full flex-col font-sans">
         {children}
         <ToastViewport />

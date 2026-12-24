@@ -40,7 +40,7 @@ export function MrFolderBrowser({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search medicine folders…"
             aria-label="Search medicine folders"
-            className="h-11 w-full rounded-full border border-line bg-white pr-10 pl-10 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+            className="h-11 w-full rounded-full border border-line bg-card pr-10 pl-10 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
           />
           {query && (
             <button

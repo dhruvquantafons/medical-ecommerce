@@ -54,7 +54,7 @@ export function DeliveryCheck() {
           inputMode="numeric"
           placeholder="Enter pincode"
           aria-label="Delivery pincode"
-          className="h-10 w-40 rounded-full border border-line bg-white px-4 text-sm outline-none focus:border-brand-500"
+          className="h-11 w-40 rounded-full border border-line bg-card px-4 text-sm outline-none focus:border-brand-500"
         />
         <button disabled={checking} className="rounded-full px-3 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline disabled:opacity-50">
           {checking ? "Checking…" : "Check"}

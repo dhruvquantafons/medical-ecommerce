@@ -8,6 +8,7 @@ import type { Category } from "@/data/types";
 import { authClient } from "@/lib/auth-client";
 import { Modal } from "@/components/ui/Modal";
 import { Icon } from "@/components/ui/Icon";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { SearchBox } from "./SearchBox";
 import type { MenuUser } from "./AccountMenu";
 
@@ -27,7 +28,7 @@ export function MobileMenu({ categories, user }: { categories: Category[]; user:
   }
   return (
     <>
-      <button type="button" aria-label="Open menu" onClick={() => setOpen(true)} className="grid size-10 place-items-center rounded-full text-white hover:bg-white/10 lg:hidden">
+      <button type="button" aria-label="Open menu" onClick={() => setOpen(true)} className="grid size-11 place-items-center rounded-full text-ink hover:bg-ink/5 lg:hidden">
         <Menu className="size-5" />
       </button>
       <Modal open={open} onClose={() => setOpen(false)} title="Menu" side="left">
@@ -43,6 +44,10 @@ export function MobileMenu({ categories, user }: { categories: Category[]; user:
             <Link href="/store#science" className={row}>Our science</Link>
             <Link href="/store#faq" className={row}>FAQ</Link>
           </nav>
+          <div className="flex items-center justify-between border-t border-line pt-3 pl-3 text-[15px] font-medium">
+            Dark theme
+            <ThemeToggle />
+          </div>
           <div className="space-y-0.5 border-t border-line pt-4">
             {user ? (
               <>

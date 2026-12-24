@@ -2,6 +2,7 @@ import { heroSlides } from "@/data/home";
 import { getBestsellers, getCategories, getNewArrivals, getProducts } from "@/lib/catalog";
 import { HeroSlider } from "@/components/home/HeroSlider";
 import { ProductTabs } from "@/components/home/ProductTabs";
+import { Track } from "@/components/motion/Track";
 import { CollectionCards, CtaBand, Faq, Promises, Reviews, SectionHeading, Spotlight } from "@/components/home/Sections";
 
 export default async function Home() {
@@ -13,8 +14,10 @@ export default async function Home() {
 
   return (
     <>
-      <HeroSlider slides={heroSlides} />
-      <div className="relative -mt-8 rounded-t-[2rem] bg-white">
+      <Track kind="past" className="store-hero">
+        <HeroSlider slides={heroSlides} />
+      </Track>
+      <div className="relative -mt-8 rounded-t-[2.5rem] bg-band">
         <ProductTabs bestsellers={bestsellers} newArrivals={newArrivals} bestsellerIds={bestsellerIds} />
 
         <section id="science" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-10 md:py-16">
@@ -28,7 +31,9 @@ export default async function Home() {
 
         {spotlight && (
           <section className="mx-auto max-w-7xl px-4 md:px-10 py-10 md:py-16">
-            <Spotlight product={spotlight} />
+            <Track kind="enter" className="rise">
+              <Spotlight product={spotlight} />
+            </Track>
           </section>
         )}
 

@@ -84,7 +84,7 @@ export function TeamPage({ members }: { members: Employee[] }) {
               href={CONTACT_HREF}
               aria-hidden="true"
               tabIndex={-1}
-              className="hidden size-11 shrink-0 place-items-center rounded-full bg-[#efebfd] text-primary transition-transform duration-300 hover:translate-x-0.5 sm:grid"
+              className="hidden size-11 shrink-0 place-items-center rounded-full bg-wash text-primary transition-transform duration-300 hover:translate-x-0.5 sm:grid"
             >
               <ArrowRight className="size-5" strokeWidth={1.75} />
             </Link>
@@ -152,7 +152,7 @@ function MemberCard({ member: m, onOpen }: { member: Employee; onOpen: () => voi
       {hasBio && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-2 bottom-2 hidden translate-y-3 rounded-[14px] bg-white/95 p-4 opacity-0 shadow-[var(--pf-shadow-2)] transition-[opacity,transform] duration-400 ease-[var(--ease-out-expo)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 sm:block"
+          className="pointer-events-none absolute inset-x-2 bottom-2 hidden translate-y-3 rounded-[14px] bg-card/95 p-4 opacity-0 shadow-[var(--pf-shadow-2)] transition-[opacity,transform] duration-400 ease-[var(--ease-out-expo)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 sm:block"
         >
           <p className="text-[13px] font-semibold text-primary">{m.role}</p>
           <p className="mt-1.5 line-clamp-3 text-[14px] leading-[1.5] text-foreground">{m.bio}</p>

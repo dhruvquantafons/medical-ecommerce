@@ -28,7 +28,7 @@ type InputProps = BaseProps & { multiline?: false } & Omit<React.ComponentProps<
 type TextareaProps = BaseProps & { multiline: true; rows?: number } & Omit<React.ComponentProps<'textarea'>, 'id' | 'value' | 'onChange' | 'onBlur' | 'className'>;
 
 const fieldBase =
-  'peer block w-full rounded-[10px] border bg-white px-4 text-[16px] text-foreground transition-[border-color,box-shadow] duration-200 ease-[var(--ease-out-expo)] placeholder:text-transparent focus:placeholder:text-subtle focus-visible:outline-none disabled:opacity-60';
+  'peer block w-full rounded-[10px] border bg-card px-4 text-[16px] text-foreground transition-[border-color,box-shadow] duration-200 ease-[var(--ease-out-expo)] placeholder:text-transparent focus:placeholder:text-subtle focus-visible:outline-none disabled:opacity-60';
 
 export function FloatingField(props: InputProps | TextareaProps) {
   const { id, label, value, onValueChange, onBlur, error, valid, optional, className, multiline, ...rest } = props;
@@ -40,7 +40,7 @@ export function FloatingField(props: InputProps | TextareaProps) {
   const stateClasses = cn(
     state === 'error'
       ? 'border-destructive focus:shadow-[0_0_0_4px_rgba(220,38,38,0.14)]'
-      : 'border-input hover:border-foreground/60 focus:border-primary focus:shadow-[0_0_0_4px_rgba(61,46,134,0.16)]',
+      : 'border-input hover:border-foreground/60 focus:border-primary focus:shadow-[0_0_0_4px_var(--pf-focus)]',
   );
 
   const shared = {
@@ -84,7 +84,7 @@ export function FloatingField(props: InputProps | TextareaProps) {
         {optional && <span className="text-subtle"> (optional)</span>}
       </label>
       {!multiline && state === 'valid' && !focused && (
-        <span className="absolute top-[18px] right-4 grid size-5 place-items-center rounded-full bg-[#e4f4ec]" aria-hidden="true">
+        <span className="absolute top-[18px] right-4 grid size-5 place-items-center rounded-full bg-success-wash" aria-hidden="true">
           <Check className="size-3.5 text-success" strokeWidth={2.5} />
         </span>
       )}

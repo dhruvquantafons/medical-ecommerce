@@ -34,7 +34,7 @@ export function PartnerStrip({ logos = PARTNER_LOGOS }: { logos?: PartnerLogo[] 
   });
 
   return (
-    <div className="border-b border-border bg-white py-8">
+    <div className="border-b border-border bg-card py-8">
       <Container>
         <Marquee items={items} label="Partners" duration={Math.max(24, logos.length * 5)} />
       </Container>

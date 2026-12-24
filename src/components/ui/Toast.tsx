@@ -32,8 +32,8 @@ export function ToastViewport() {
   const Icon = tone === "error" ? CircleAlert : CircleCheck;
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-6 z-[60] flex justify-center px-4" role={tone === "error" ? "alert" : "status"}>
-      <div key={key} className={clsx("flex max-w-lg items-start gap-2 rounded-full px-5 py-3 text-sm text-white shadow-lg", tone === "error" ? "bg-red-700" : "bg-ink")}>
-        <Icon className={clsx("mt-0.5 size-4 shrink-0", tone === "error" ? "text-red-100" : "text-brand-200")} />
+      <div key={key} className={clsx("flex max-w-lg items-start gap-2 rounded-full px-5 py-3 text-sm shadow-lg", tone === "error" ? "bg-[#a5261a] text-white" : "bg-ink text-page")}>
+        <Icon className={clsx("mt-0.5 size-4 shrink-0", tone === "error" ? "text-red-50" : "text-brand-200")} />
         {message}
       </div>
     </div>

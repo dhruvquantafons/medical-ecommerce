@@ -4,6 +4,7 @@ import { BlurFade } from './ui/blur-fade';
 import { cn } from '@/lib/utils';
 import { Backdrop, CurveEdge, type BackdropProps } from './kit/Backdrop';
 import { Reveal as KitReveal } from './kit/motion';
+import { useInChapter } from './chapter-context';
 
 /** 1200px container with 16px (mobile) / 24px gutters. */
 export function Container({ className, children }: { className?: string; children: React.ReactNode }) {
@@ -30,7 +31,7 @@ export function Reveal({ children, className, delay = 0 }: { children: React.Rea
 export type Tone = 'default' | 'surface' | 'tint';
 
 export function toneClass(tone: Tone) {
-  if (tone === 'surface') return 'bg-white';
+  if (tone === 'surface') return 'bg-band';
   if (tone === 'tint') return 'bg-tint';
   return '';
 }
@@ -38,7 +39,7 @@ export function toneClass(tone: Tone) {
 /** The colour of each tone, for the curved edge of the section below it. */
 export const TONE_COLOR: Record<Tone, string> = {
   default: 'var(--pf-base)',
-  surface: '#ffffff',
+  surface: 'var(--color-band)',
   tint: 'var(--color-tint)',
 };
 
@@ -58,6 +59,15 @@ interface SectionProps {
 
 /** Section padding 112px desktop / 72px mobile. */
 export function Section({ id, labelledBy, tone = 'default', curveFrom, backdrop, reveal, className, children }: SectionProps) {
+  // Over a chapter's film the section brings only its content.
+  const inChapter = useInChapter();
+  if (inChapter) {
+    return (
+      <section id={id} aria-labelledby={labelledBy} className={cn('relative scroll-mt-20 pt-10 pb-28 md:pt-14 md:pb-44', className)}>
+        <Container>{reveal ? <KitReveal>{children}</KitReveal> : children}</Container>
+      </section>
+    );
+  }
   return (
     <section id={id} aria-labelledby={labelledBy} className={cn('relative isolate scroll-mt-16 py-[72px] md:py-28', toneClass(tone), className)}>
       {curveFrom && curveFrom !== tone && <CurveEdge color={TONE_COLOR[curveFrom]} />}

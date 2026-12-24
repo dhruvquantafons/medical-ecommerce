@@ -20,7 +20,7 @@ export const actionButtonVariants = cva('pf-btn', {
       ghost: 'pf-btn-ghost',
     },
     size: {
-      sm: 'h-9 px-3.5 text-[14px]',
+      sm: 'h-11 lg:h-9 px-3.5 text-[14px]',
       md: 'h-11 px-5 text-[15px]',
       lg: 'h-12 px-6 text-[16px]',
     },

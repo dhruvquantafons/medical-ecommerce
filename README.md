@@ -1,6 +1,6 @@
 # Syncytium Health
 
-Direct-to-consumer store for Syncytium Health's **own-brand supplements** (a small range of about 5–10 products), with customer accounts, checkout (Razorpay or cash on delivery) and an admin panel. The design is a clean pharmacy look: Nunito Sans type, a soft-violet palette built on `#8B5CF6`, `#7C6BF0` and `#EDE9FE`. Colours are tokens in `src/app/globals.css` (`brand-*`, `accent`), so a retheme starts there.
+Direct-to-consumer store for Syncytium Health's **own-brand supplements** (a small range of about 5–10 products), with customer accounts, checkout (Razorpay or cash on delivery) and an admin panel. The design is a clean pharmacy look: Manrope type, a soft-violet palette built on `#8B5CF6`, `#7C6BF0` and `#EDE9FE`. Colours are tokens in `src/app/globals.css` (`brand-*`, `accent`), so a retheme starts there.
 
 - **Catalogue:** 6 real products in 4 collections, with photos (`src/db/seed/`, photos in `src/db/seed/photos/`). **MRP, prices and stock are placeholders**, and so is LYCOTIUM's pack count. Set the real values in the admin panel. Calcitium-D3 is marked "Prescription required", so customers upload a prescription at checkout.
 - **Images:** each product can have up to 8 photos, uploaded in the admin panel. Products without photos, and the hero images, show drawn placeholders (see [Images](#images)).
@@ -11,7 +11,11 @@ Direct-to-consumer store for Syncytium Health's **own-brand supplements** (a sma
 | Area | Choice |
 |---|---|
 | Framework | Next.js 16 (App Router, Turbopack), React 19, TypeScript |
-| Styling | Tailwind CSS 4. Design tokens (colours, fonts) live in `src/app/globals.css`. Fonts: Instrument Serif (headings, `display` class) and Instrument Sans (text) via `next/font` |
+| Styling | Tailwind CSS 4. Design tokens (colours, fonts) live in `src/app/globals.css`. Font: Manrope via `next/font` |
+| Themes | Light and dark. `src/lib/theme.ts` sets `data-theme` on `<html>` before first paint and remembers the choice; dark colours are the `html[data-theme="dark"]` blocks in `globals.css` and `portfolio.css`. Use tokens (`bg-card`, `text-ink`), not `bg-white` or hex values, or the dark theme breaks |
+| Scroll motion | No library. `src/lib/scroll-progress.ts` runs one shared loop that writes `--p` (0 to 1) on elements wrapped in `components/motion/Track`; `src/app/motion.css` turns it into movement. Never put `overflow: hidden`, `auto` or `scroll` on an ancestor of `.stage`: it breaks the sticky films |
+| Home films | Drawn placeholders for now. To use real footage, add a `clip` in `src/components/portfolio/films.ts` (shot list and file specs are there) |
+| Footer | One torn-poster footer for the whole site: links and text in `src/components/layout/SiteFooter.tsx`, look and colours in `src/components/ui/pushpin-tear-footer.*`, the tear itself in `src/lib/paper-tear.ts`. It does not move on cart, checkout and order pages |
 | Database | Postgres (Neon) via **Drizzle ORM**; migrations in `drizzle/` |
 | Auth | **Better Auth**: email + password, admin plugin (roles, bans) |
 | Payments | Razorpay (Checkout.js + server-side order creation and signature verification) |

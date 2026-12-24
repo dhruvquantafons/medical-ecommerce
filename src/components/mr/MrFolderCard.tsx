@@ -13,7 +13,7 @@ export function MrFolderCard({ folder }: { folder: MrFolderSummary }) {
   return (
     <Link
       href={`/mr/${folder.slug}`}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-xs transition active:scale-[0.99] hover:border-brand-300 hover:shadow-md"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-card shadow-xs transition active:scale-[0.99] hover:border-brand-300 hover:shadow-md"
     >
       {/* Subtle folder tab & page count header */}
       <div className="flex items-center justify-between gap-2 border-b border-line/70 bg-brand-50/70 px-3 py-1.5">
@@ -21,7 +21,7 @@ export function MrFolderCard({ folder }: { folder: MrFolderSummary }) {
           <FolderOpen className="size-3 shrink-0 text-brand-600" />
           <span>Folder</span>
         </span>
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-brand-700 ring-1 ring-brand-200">
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-card px-2 py-0.5 text-[10px] font-bold text-brand-700 ring-1 ring-brand-200">
           <Images className="size-2.5" />
           <span>{counts}</span>
         </span>

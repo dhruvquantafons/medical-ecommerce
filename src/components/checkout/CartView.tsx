@@ -83,7 +83,7 @@ function DiscountCode() {
         placeholder="Discount code"
         aria-label="Discount code"
         autoFocus
-        className="h-11 min-w-0 flex-1 rounded-full border border-line bg-white px-4 text-sm uppercase outline-none focus:border-brand-500"
+        className="h-11 min-w-0 flex-1 rounded-full border border-line bg-card px-4 text-sm uppercase outline-none focus:border-brand-500"
       />
       <Button type="submit" variant="outline" size="md" className="h-11" disabled={!code.trim()}>
         Apply
@@ -112,7 +112,7 @@ export function CartView({ suggestions }: { suggestions: Product[] }) {
             {lines.map(({ product: p, qty }) => (
               <li key={p.id} className="flex gap-4 rounded-2xl bg-tile p-3 sm:p-4">
                 <Link href={`/product/${p.slug}`} className="w-24 shrink-0 sm:w-28">
-                  <ProductImage product={p} className="!bg-white" />
+                  <ProductImage product={p} className="!bg-card" />
                 </Link>
                 <div className="flex min-w-0 flex-1 flex-col">
                   <div className="flex items-start justify-between gap-2">
@@ -123,7 +123,7 @@ export function CartView({ suggestions }: { suggestions: Product[] }) {
                         {p.packSize} {p.rxRequired && <RxBadge />}
                       </p>
                     </div>
-                    <button onClick={() => remove(p.id)} aria-label={`Remove ${p.name}`} className="grid size-8 shrink-0 place-items-center rounded-full text-muted hover:bg-white hover:text-sale">
+                    <button onClick={() => remove(p.id)} aria-label={`Remove ${p.name}`} className="grid size-8 shrink-0 place-items-center rounded-full text-muted hover:bg-card hover:text-sale">
                       <Trash2 className="size-4" />
                     </button>
                   </div>

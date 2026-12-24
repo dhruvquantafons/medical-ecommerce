@@ -37,20 +37,20 @@ export function Modal({
   // Portal to <body> so ancestors that create a containing block (e.g. the header's backdrop-blur)
   // can't trap the fixed overlay inside them.
   return createPortal(
-    <div className={clsx("fixed inset-0 z-50 flex bg-black/40", side ? "justify-start" : "items-center justify-center p-4")} onClick={onClose}>
+    <div className={clsx("overlay-in fixed inset-0 z-50 flex bg-black/50", side ? "justify-start" : "items-center justify-center p-4")} onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title}
         onClick={(e) => e.stopPropagation()}
         className={clsx(
-          "flex flex-col bg-white shadow-xl",
-          side ? "h-full w-[85%] max-w-sm" : "max-h-[90vh] w-full max-w-md rounded-2xl",
+          "flex flex-col bg-card shadow-xl",
+          side ? "drawer-in h-full w-[85%] max-w-sm" : "dialog-in max-h-[90vh] w-full max-w-md rounded-2xl",
         )}
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <h2 className="text-lg font-semibold">{title}</h2>
-          <button onClick={onClose} aria-label="Close" className="rounded-full p-1 hover:bg-gray-100">
+          <button onClick={onClose} aria-label="Close" className="grid size-11 place-items-center rounded-full hover:bg-gray-100">
             <X className="size-5" />
           </button>
         </div>

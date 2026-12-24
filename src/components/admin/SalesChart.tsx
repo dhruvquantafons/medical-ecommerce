@@ -84,7 +84,7 @@ export function SalesChart({ data }: { data: Day[] }) {
                     <div
                       role="tooltip"
                       className={clsx(
-                        "pointer-events-none absolute z-10 w-max rounded-lg border border-line bg-white px-3 py-2 text-xs shadow-lg",
+                        "pointer-events-none absolute z-10 w-max rounded-lg border border-line bg-card px-3 py-2 text-xs shadow-lg",
                         i > data.length - 4 ? "right-0" : i < 3 ? "left-0" : "left-1/2 -translate-x-1/2",
                       )}
                       style={{ bottom: `calc(${Math.max(h, 8)}% + 8px)` }}

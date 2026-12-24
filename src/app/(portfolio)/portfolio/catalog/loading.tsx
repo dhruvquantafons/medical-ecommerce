@@ -13,7 +13,7 @@ export default function CatalogLoading() {
           <Skeleton className="mt-3 h-5 w-[420px] max-w-full" />
         </Container>
       </section>
-      <div className="border-y border-border bg-white">
+      <div className="border-y border-border bg-card">
         <Container className="flex flex-wrap gap-3 py-3">
           <Skeleton className="h-11 w-full rounded-[10px] lg:w-80" />
           <Skeleton className="h-11 w-72 rounded-xl" />

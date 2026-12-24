@@ -162,7 +162,7 @@ function MrFolderModalForm({
             {queued.length > 0 && (
               <ul className="mb-3 grid grid-cols-3 gap-2">
                 {queued.map((q, idx) => (
-                  <li key={q.key} className="group relative aspect-[4/3] overflow-hidden rounded-lg border border-line bg-white">
+                  <li key={q.key} className="group relative aspect-[4/3] overflow-hidden rounded-lg border border-line bg-card">
                     {/* eslint-disable-next-line @next/next/no-img-element -- local blob preview */}
                     <img src={q.previewSrc} alt={q.file.name} className="size-full object-contain p-1" />
                     <span className="absolute top-1 left-1 rounded bg-black/70 px-1.5 py-0.5 text-[10px] font-bold text-white">
@@ -172,11 +172,11 @@ function MrFolderModalForm({
                       type="button"
                       onClick={() => removeQueued(q.key)}
                       aria-label={`Remove ${q.file.name}`}
-                      className="absolute top-1 right-1 grid size-5 place-items-center rounded-full bg-white/95 text-gray-700 shadow hover:text-red-600"
+                      className="absolute top-1 right-1 grid size-5 place-items-center rounded-full bg-card/95 text-gray-700 shadow hover:text-red-600"
                     >
                       <X className="size-3" />
                     </button>
-                    <span className="absolute inset-x-1 bottom-1 truncate rounded bg-white/90 px-1 text-[10px] text-gray-700">
+                    <span className="absolute inset-x-1 bottom-1 truncate rounded bg-card/90 px-1 text-[10px] text-gray-700">
                       {formatBytes(q.file.size)}
                     </span>
                   </li>
@@ -187,7 +187,7 @@ function MrFolderModalForm({
             <button
               type="button"
               onClick={() => fileInput.current?.click()}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border border-line bg-white px-3 py-2.5 text-xs font-semibold text-brand-700 hover:border-brand-500 hover:bg-brand-50"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-line bg-card px-3 py-2.5 text-xs font-semibold text-brand-700 hover:border-brand-500 hover:bg-brand-50"
             >
               <ImagePlus className="size-4" />
               <span>{queued.length ? "Add more images" : "Select or drop high-quality images"}</span>
@@ -217,7 +217,7 @@ function MrFolderModalForm({
           onChange={(e) => set({ description: e.target.value })}
           placeholder="Short note shown to MRs on the folder card"
           className={clsx(
-            "w-full rounded-lg border border-line bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100",
+            "w-full rounded-lg border border-line bg-card px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100",
             errors.description && "border-red-400",
           )}
         />

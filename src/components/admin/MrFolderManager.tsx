@@ -35,7 +35,7 @@ export function MrFolderManager({ folders }: { folders: MrFolderSummary[] }) {
           <div>
             <p className="text-sm font-bold text-ink">MR Tablet Presentation Link</p>
             <p className="text-xs text-muted">
-              Share <code className="rounded bg-white px-1.5 py-0.5 font-semibold text-brand-800">/mr</code> with employees — opens directly on tablets with no login needed.
+              Share <code className="rounded bg-card px-1.5 py-0.5 font-semibold text-brand-800">/mr</code> with employees — opens directly on tablets with no login needed.
             </p>
           </div>
         </div>

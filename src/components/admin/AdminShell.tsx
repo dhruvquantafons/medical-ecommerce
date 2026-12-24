@@ -2,12 +2,12 @@
 
 import { ClipboardCheck, ExternalLink, FlaskConical, FolderOpen, LayoutDashboard, LayoutGrid, LogOut, Menu, Package, ReceiptText, Users, Users2, X } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
+import { BrandLogo } from "@/components/brand/BrandLogo";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import clsx from "clsx";
 import { authClient } from "@/lib/auth-client";
-import { site } from "@/config/site";
 
 const nav = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
@@ -30,9 +30,9 @@ export function AdminShell({ user, pendingRx, children }: { user: { name: string
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between px-5 py-5">
         <Link href="/admin" className="leading-tight" onClick={() => setOpen(false)}>
-          <Image src="/logo.png" alt={site.name} width={290} height={120} style={{ height: '120px', width: 'auto', marginTop: '-20px', marginBottom: '-20px' }} />
+          <BrandLogo height={34} tone="light" />
         </Link>
-        <button className="rounded p-1 text-brand-100 lg:hidden" onClick={() => setOpen(false)} aria-label="Close menu">
+        <button className="rounded p-1 text-lavender lg:hidden" onClick={() => setOpen(false)} aria-label="Close menu">
           <X className="size-5" />
         </button>
       </div>
@@ -48,7 +48,7 @@ export function AdminShell({ user, pendingRx, children }: { user: { name: string
               aria-current={active ? "page" : undefined}
               className={clsx(
                 "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition",
-                active ? "bg-white text-brand-800 shadow-sm" : "text-brand-100 hover:bg-white/10 hover:text-white",
+                active ? "bg-card text-brand-800 shadow-sm" : "text-lavender hover:bg-white/10 hover:text-white",
               )}
             >
               <I className="size-4.5" />
@@ -61,20 +61,24 @@ export function AdminShell({ user, pendingRx, children }: { user: { name: string
         })}
       </nav>
       <div className="space-y-1 border-t border-white/25 p-3">
-        <Link href="/" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-brand-100 hover:bg-white/10 hover:text-white">
+        <Link href="/" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-lavender hover:bg-white/10 hover:text-white">
           <ExternalLink className="size-4" /> View store
         </Link>
+        <div className="hidden items-center justify-between pl-3 text-sm font-semibold text-lavender lg:flex">
+          Dark theme
+          <ThemeToggle className="!text-lavender hover:!bg-white/10" />
+        </div>
         <button
           onClick={async () => {
             await authClient.signOut();
             router.push("/");
             router.refresh();
           }}
-          className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-brand-100 hover:bg-white/10 hover:text-white"
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-lavender hover:bg-white/10 hover:text-white"
         >
           <LogOut className="size-4" /> Log out
         </button>
-        <p className="truncate px-3 pt-1 text-xs text-brand-200" title={user.email}>
+        <p className="truncate px-3 pt-1 text-xs text-lavender" title={user.email}>
           {user.email}
         </p>
       </div>
@@ -95,11 +99,12 @@ export function AdminShell({ user, pendingRx, children }: { user: { name: string
         </div>
       )}
       <div className="min-w-0 flex-1">
-        <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-line bg-white px-4 py-3 lg:hidden">
+        <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-line bg-card px-4 py-3 lg:hidden">
           <button onClick={() => setOpen(true)} aria-label="Open menu" className="rounded p-1.5 hover:bg-gray-100">
             <Menu className="size-5" />
           </button>
-          <Image src="/logo.png" alt={site.name} width={290} height={120} style={{ height: '120px', width: 'auto', marginTop: '-20px', marginBottom: '-20px' }} />
+          <BrandLogo height={28} />
+          <span className="ml-auto"><ThemeToggle /></span>
         </header>
         <main className="mx-auto max-w-7xl px-4 py-6 md:px-8">{children}</main>
       </div>
