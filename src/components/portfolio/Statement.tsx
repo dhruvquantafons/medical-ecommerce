@@ -11,7 +11,7 @@ export function Statement({ text }: { text: string }) {
         <Track
           kind="read"
           as="p"
-          className="max-w-[24ch] font-display text-[34px] leading-[1.14] font-medium tracking-[-0.035em] text-foreground sm:text-[46px] lg:text-[64px] lg:leading-[1.08] lg:tracking-[-0.042em]"
+          className="max-w-[24ch] font-display text-[34px] leading-[1.14] font-normal tracking-[-0.045em] text-foreground sm:text-[46px] lg:text-[64px] lg:leading-[1.08] lg:tracking-[-0.05em]"
           style={{ '--n': words.length } as CSSProperties}
         >
           {words.map((w, i) => (

@@ -1,58 +1,63 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "./motion.css";
+@import "./stage.css" layer(components);
+@import "./medicine.css" layer(components);
+@import "./film.css" layer(components);
 
-/* Syncytium Health design tokens. The palette is built on three colours:
-   #8B5CF6 (vivid violet: highlights), #7C6BF0 (soft violet: buttons, header, footer) and #EDE9FE (lavender: tints, accents).
-   brand-800 is a dark violet used for text only, so small text stays readable on lavender and white. */
+/* Syncytium Health design tokens. Clinical and cool: ice-blue surfaces, sky and
+   aqua light (the --mesh-* colours in stage.css) and the logo's indigo for actions. No pink or lilac.
+   brand-800 is the logo's dark indigo, used for text only, so small text stays readable on tints. */
 @theme {
-  --color-brand-50: #f5f3ff;
-  --color-brand-100: #ede9fe;
-  --color-brand-200: #ddd6fe;
-  --color-brand-300: #c4b5fd;
-  --color-brand-500: #8b5cf6;
-  --color-brand-600: #7c6bf0;
-  --color-brand-700: #5844cc;
+  --color-brand-50: #edf5ff;
+  --color-brand-100: #dfeefe;
+  --color-brand-200: #c2defe;
+  --color-brand-300: #90c2fc;
+  --color-brand-500: #5b6cf0;
+  --color-brand-600: #5b66ea;
+  --color-brand-700: #4643c9;
   --color-brand-800: #3d2e86;
   --color-brand-900: #2a1f66;
-  --color-sage: #a78bfa;
-  --color-accent: #ede9fe;
-  --color-accent-strong: #ddd6fe;
+  --color-sage: #8396fa;
+  --color-accent: #dfeefe;
+  --color-accent-strong: #c2defe;
   --color-sale: #c8321f;
   --color-save: #2f7a3f;
-  /* Solid violet that always carries white text, in both themes. */
-  --color-solid: #5b46d4;
-  /* Lavender for text and marks on violet panels, in both themes. */
-  --color-lavender: #e4deff;
+  /* Solid indigo that always carries white text, in both themes. */
+  --color-solid: #4a45cf;
+  /* Pale ice for text and marks on indigo panels, in both themes. */
+  --color-lavender: #cde4ff;
   /* Full-width bands, small icon tiles, tracks, active rows, stronger hairlines. */
   --color-band: #ffffff;
-  --color-wash: #efebfd;
-  --color-track: #ebe8f3;
-  --color-row: #f5f3fc;
-  --color-line-strong: #d3cee2;
+  --color-wash: #e3effc;
+  --color-track: #e5eaf1;
+  --color-row: #eff5fb;
+  --color-line-strong: #c7d1de;
   --color-success-wash: #e4f4ec;
-  --color-page: #f8f8fb;
-  --color-tile: #f2f1f7;
-  --color-ink: #17151f;
-  --color-muted: #6b6879;
-  --color-line: #e7e5ee;
+  --color-page: #f7f9fa;
+  --color-tile: #eef2f6;
+  --color-ink: #12171b;
+  --color-muted: #636b74;
+  /* Second tone of two-tone headlines. */
+  --color-fade: #505d6b;
+  --color-line: #e2e7ec;
   --font-sans: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Brand surfaces. All carry white text at 5:1 or better, so they stay the same in both themes. */
 @utility bg-brand-gradient {
-  background-image: linear-gradient(180deg, #6652de, #5641cc);
+  background-image: linear-gradient(180deg, #5257dc, #4340c4);
 }
 @utility bg-brand-gradient-strong {
-  background-image: linear-gradient(180deg, #5843cf, #4834b4);
+  background-image: linear-gradient(180deg, #4542c6, #3834a8);
 }
-/* Large panels (footer, "Why Syncytium", store hero): deep violet with an orchid light. */
+/* Large panels (footer, "Why Syncytium", store hero): deep indigo with an aqua light. */
 @utility bg-brand-gradient-glow {
   background-color: #2b1f6b;
   background-image:
-    radial-gradient(60% 90% at 100% 0%, rgb(150 110 235 / 0.5), rgb(150 110 235 / 0) 70%),
-    radial-gradient(50% 80% at 0% 100%, rgb(214 140 210 / 0.22), rgb(214 140 210 / 0) 70%),
+    radial-gradient(60% 90% at 100% 0%, rgb(84 130 240 / 0.5), rgb(84 130 240 / 0) 70%),
+    radial-gradient(50% 80% at 0% 100%, rgb(80 205 200 / 0.24), rgb(80 205 200 / 0) 70%),
     linear-gradient(135deg, #241a5c, #3f2f9a);
 }
 @utility bg-brand-gradient-y {
@@ -67,7 +72,6 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-brand-500);
   outline-offset: 2px;
-  border-radius: 6px;
 }
 
 ::selection {
@@ -95,35 +99,18 @@ body {
 }
 
 .card {
-  @apply rounded-2xl border border-line bg-card;
+  @apply rounded-[1.75rem] border border-line bg-card;
 }
 
-/* Display headings: Manrope. Emphasis (<em>) is shown in the brand colour, not italic. */
+/* Display headings: Manrope, light and two-tone. <em> is the quieter second tone, not italic. */
 .display {
-  @apply font-display leading-[1.06] font-semibold tracking-[-0.035em];
+  @apply font-display leading-[1.04] font-normal tracking-[-0.045em];
 }
 .display em {
   font-style: normal;
 }
 .display em:not([class*="text-"]) {
-  color: var(--color-brand-700);
-}
-
-/* Home hero: orbiting glass callouts around the 3D model (HeroCallouts.tsx). */
-@keyframes hero-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-@keyframes hero-spin {
-  to { transform: rotate(360deg); }
-}
-@keyframes hero-bar {
-  0%, 100% { transform: scaleY(1); }
-  50% { transform: scaleY(0.55); }
-}
-@keyframes hero-draw {
-  0% { stroke-dashoffset: 1; }
-  60%, 100% { stroke-dashoffset: 0; }
+  color: var(--color-fade);
 }
 
 /* ---- Company pages (shadcn/ui tokens) ----
@@ -133,27 +120,27 @@ body {
    remaps --color-accent, --color-muted, fonts and radii, which the store uses with other values. */
 @theme {
   --color-background: #ffffff;
-  --color-foreground: #17151f;
+  --color-foreground: #12171b;
   --color-primary: #3d2e86;
   --color-primary-hover: #2a1f66;
   --color-primary-foreground: #ffffff;
   --color-secondary: #f7f6f3;
-  --color-secondary-foreground: #17151f;
-  --color-muted-foreground: #5a5766;
-  --color-subtle: #6e6b7b;
-  --color-accent-foreground: #17151f;
-  --color-tint: #f5f4f9;
+  --color-secondary-foreground: #12171b;
+  --color-muted-foreground: #535a61;
+  --color-subtle: #666e76;
+  --color-accent-foreground: #12171b;
+  --color-tint: #f2f5f8;
   --color-surface: #f7f6f3;
-  --color-border: #e6e3ec;
-  --color-input: #8a8698;
+  --color-border: #e0e5ea;
+  --color-input: #818a94;
   --color-ring: #3d2e86;
   --color-destructive: #b42318;
   --color-success: #1f7a4d;
   --color-warning: #a15c07;
   --color-card: #ffffff;
-  --color-card-foreground: #17151f;
+  --color-card-foreground: #12171b;
   --color-popover: #ffffff;
-  --color-popover-foreground: #17151f;
+  --color-popover-foreground: #12171b;
 }
 
 /* ---- Dark theme (store, account, admin) ----
@@ -162,49 +149,50 @@ body {
 html { color-scheme: light; }
 html[data-theme="dark"] {
   color-scheme: dark;
-  --color-brand-50: #1f1a30;
-  --color-brand-100: #2a2342;
-  --color-brand-200: #3d3360;
-  --color-brand-300: #57498a;
-  --color-brand-500: #a594ff;
-  --color-brand-600: #a594ff;
-  --color-brand-700: #b9adff;
-  --color-brand-800: #d2c9ff;
+  --color-brand-50: #151e28;
+  --color-brand-100: #1d2836;
+  --color-brand-200: #2a3c4f;
+  --color-brand-300: #3c5571;
+  --color-brand-500: #899cff;
+  --color-brand-600: #899cff;
+  --color-brand-700: #a4b4ff;
+  --color-brand-800: #add3ff;
   --color-brand-900: #000000;
-  --color-accent: #2a2342;
-  --color-accent-strong: #3d3360;
+  --color-accent: #1d2836;
+  --color-accent-strong: #2a3c4f;
   --color-save: #7fd49a;
-  --color-band: #110e1a;
-  --color-wash: #262038;
-  --color-track: #2a243b;
-  --color-row: #1f1a2d;
-  --color-line-strong: #453b62;
+  --color-band: #0c1016;
+  --color-wash: #1b242f;
+  --color-track: #1f2833;
+  --color-row: #161d26;
+  --color-line-strong: #334254;
   --color-success-wash: #15301f;
-  --color-page: #0d0b14;
-  --color-tile: #1b1726;
-  --color-ink: #f2effa;
-  --color-muted: #aea7bf;
-  --color-line: #352d4c;
+  --color-page: #090d10;
+  --color-tile: #141a20;
+  --color-ink: #ebf1f9;
+  --color-muted: #9facba;
+  --color-fade: #98a8bb;
+  --color-line: #263341;
 
-  --color-background: #0d0b14;
-  --color-foreground: #f2effa;
-  --color-primary: #b3a5ff;
-  --color-primary-foreground: #14101f;
-  --color-card: #17131f;
-  --color-card-foreground: #f2effa;
-  --color-border: #2c2540;
+  --color-background: #090d10;
+  --color-foreground: #ebf1f9;
+  --color-primary: #9bacff;
+  --color-primary-foreground: #0d1319;
+  --color-card: #11151b;
+  --color-card-foreground: #ebf1f9;
+  --color-border: #1f2a36;
 
   /* Tailwind's own scales, where they are used for states and quiet text. */
-  --color-gray-50: #1b1726;
-  --color-gray-100: #262036;
-  --color-gray-200: #342c49;
-  --color-gray-300: #4a4162;
-  --color-gray-400: #9088a4;
-  --color-gray-500: #a39cb6;
-  --color-gray-600: #b7b1c8;
-  --color-gray-700: #d3cede;
-  --color-slate-500: #a39cb6;
-  --color-slate-700: #d3cede;
+  --color-gray-50: #141a20;
+  --color-gray-100: #1c242e;
+  --color-gray-200: #26323f;
+  --color-gray-300: #3a4857;
+  --color-gray-400: #7f8d9d;
+  --color-gray-500: #94a2b0;
+  --color-gray-600: #aab6c3;
+  --color-gray-700: #c9d2db;
+  --color-slate-500: #94a2b0;
+  --color-slate-700: #c9d2db;
   --color-red-50: #37191a;
   --color-red-100: #4a2021;
   --color-red-200: #6b2d2d;
@@ -222,9 +210,9 @@ html[data-theme="dark"] {
   --color-amber-200: #5a4518;
   --color-amber-700: #f3cf82;
   --color-amber-800: #f3cf82;
-  --color-indigo-50: #20204a;
-  --color-indigo-200: #3a3a7a;
-  --color-indigo-700: #b9bcff;
+  --color-indigo-50: #172636;
+  --color-indigo-200: #2c435c;
+  --color-indigo-700: #93c6ff;
   --color-blue-50: #14263f;
   --color-blue-200: #24466f;
   --color-blue-700: #9cc6ff;
@@ -232,9 +220,9 @@ html[data-theme="dark"] {
 /* Sale text needs a lighter red on dark; the badge keeps its solid red with white text. */
 html[data-theme="dark"] .text-sale { color: #ff9d91; }
 /* Studio photos are shot on a bright backdrop: take a little glare off, colours stay true. */
-html[data-theme="dark"] :is(img[src*="/api/product-images/"], img[src*="/portfolio/assets/"]):not(.mix-blend-multiply) { filter: brightness(0.9); }
+html[data-theme="dark"] :is(img[src*="/api/product-images/"], img[src*="/portfolio/assets/"]):not(.mix-blend-multiply, .stage-photo) { filter: brightness(0.9); }
 /* Catalog photos are blended onto their tile, so the tile itself stays light. */
-html[data-theme="dark"] :has(> img.mix-blend-multiply) { background: #e6e3ee; }
+html[data-theme="dark"] :has(> img.mix-blend-multiply) { background: #dfe5ec; }
 
 .logo-on-dark { display: none; }
 html[data-theme="dark"] .logo-on-dark { display: inline-block; }

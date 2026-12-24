@@ -3,6 +3,7 @@
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import type { CatalogItem } from '@/lib/catalog-item-types';
 import { parseSalts } from '@/lib/catalog-item-types';
+import { MedicineFx } from '@/components/product/MedicineFx';
 import { cn } from '@/lib/utils';
 import { usePortfolio } from './PortfolioContext';
 import { categoryLabel, isPrescription } from './copy';
@@ -35,9 +36,10 @@ export function CatalogCard({ item, layout = 'grid' }: { item: CatalogItem; layo
         type="button"
         onClick={() => openItem(item)}
         aria-label={`${item.name}: view composition`}
+        data-med
         className="group pf-card pf-card-lift grid w-full grid-cols-[72px_minmax(0,1fr)_auto] items-center gap-4 p-3 text-left sm:grid-cols-[96px_minmax(0,1fr)_minmax(0,1.3fr)_auto] sm:gap-6 sm:p-4"
       >
-        <div className="aspect-square overflow-hidden rounded-xl bg-surface">
+        <div className="stage-tile aspect-square overflow-hidden rounded-[1.25rem]">
           {item.imageUrl && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={item.imageUrl} alt="" loading="lazy" className="pf-card-media size-full object-contain p-[10%] mix-blend-multiply" />
@@ -48,7 +50,7 @@ export function CatalogCard({ item, layout = 'grid' }: { item: CatalogItem; layo
             {typeBadge}
             <Badge>{item.dosageForm}</Badge>
           </div>
-          <h3 className="mt-2 font-display text-[19px] leading-tight font-semibold tracking-[-0.025em] text-foreground">{item.name}</h3>
+          <h3 className="mt-2 font-display text-[19px] leading-tight font-medium tracking-[-0.025em] text-foreground">{item.name}</h3>
           {/* On phones the ingredients follow the name as one line. */}
           {salts.length > 0 && (
             <p className="mt-1 truncate text-[14px] text-muted-foreground sm:hidden">{salts.map(s => s.name).join(', ')}</p>
@@ -85,23 +87,25 @@ export function CatalogCard({ item, layout = 'grid' }: { item: CatalogItem; layo
     <button
       type="button"
       onClick={() => openItem(item)}
-      className="group pf-card pf-card-lift flex h-full w-full flex-col overflow-hidden rounded-[20px] text-left"
+      data-med
+      className="group pf-card pf-card-lift flex h-full w-full flex-col rounded-[2rem] p-2 text-left"
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface">
+      <div className="stage-tile relative aspect-[4/3] w-full overflow-hidden rounded-[1.65rem]">
         {item.imageUrl && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={item.imageUrl} alt={`${item.name} pack`} loading="lazy" className="pf-card-media size-full object-contain p-[10%] mix-blend-multiply" />
         )}
-        <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
+        <MedicineFx form={item.dosageForm} />
+        <div className="absolute inset-x-3 top-3 flex flex-wrap justify-center gap-1.5">
           {typeBadge}
           <Badge>{item.dosageForm}</Badge>
         </div>
       </div>
-      <div className="flex flex-1 flex-col border-t border-border px-5 pt-5 pb-5">
-        <h3 className="font-display text-[22px] leading-[1.15] font-semibold tracking-[-0.03em] text-foreground">{item.name}</h3>
+      <div className="flex flex-1 flex-col px-4 pt-5 pb-4">
+        <h3 className="font-display text-[24px] leading-[1.1] font-medium tracking-[-0.035em] text-foreground">{item.name}</h3>
 
         {salts.length > 0 && (
-          <dl className="mt-4 border-t border-foreground/70 text-[14px]" aria-label={`Active ingredients in ${item.name}`}>
+          <dl className="mt-4 border-t border-border text-[14px]" aria-label={`Active ingredients in ${item.name}`}>
             {salts.slice(0, SHOWN).map((s, i) => (
               <div key={`${s.name}-${i}`} className="flex items-baseline justify-between gap-4 border-b border-border py-2">
                 <dt className="min-w-0 truncate text-foreground">{s.name}</dt>
@@ -141,9 +145,9 @@ export function CatalogCardSkeleton({ layout = 'grid' }: { layout?: 'grid' | 'li
     );
   }
   return (
-    <div className={cn('pf-card flex h-full flex-col overflow-hidden rounded-[20px]')}>
-      <Skeleton className="aspect-[4/3] rounded-none" />
-      <div className="space-y-3 border-t border-border p-5">
+    <div className={cn('pf-card flex h-full flex-col rounded-[2rem] p-2')}>
+      <Skeleton className="aspect-[4/3] rounded-[1.65rem]" />
+      <div className="space-y-3 p-4">
         <Skeleton className="h-6 w-2/3" />
         <Skeleton className="mt-4 h-4 w-full" />
         <Skeleton className="h-4 w-5/6" />

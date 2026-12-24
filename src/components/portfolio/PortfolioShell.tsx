@@ -8,6 +8,7 @@ import type { Category } from '@/data/types';
 import { cn } from '@/lib/utils';
 import { Navbar } from './Navbar';
 import { SiteFooter } from '@/components/layout/SiteFooter';
+import { TabBar } from '@/components/layout/TabBar';
 import { ItemDialog } from './ItemDialog';
 import { PortfolioContext } from './PortfolioContext';
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from './ui/command';
@@ -41,6 +42,7 @@ export function PortfolioShell({ children, items, collections, fontClassName }: 
           <Navbar onSearchClick={openSearch} />
           <main id="main" tabIndex={-1}>{children}</main>
           <SiteFooter categories={collections} />
+          <TabBar />
 
           <ItemDialog item={selectedItem} onClose={() => setSelectedItem(null)} />
 

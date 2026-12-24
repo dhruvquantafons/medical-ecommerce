@@ -32,11 +32,11 @@ export function RailScroller({ children, label }: { children: ReactNode; label: 
 
   const scroll = (dir: number) => ref.current?.scrollBy({ left: dir * ref.current.clientWidth * 0.8, behavior: "smooth" });
   const scrollable = state.visible < 0.999;
-  const btn = "grid size-11 place-items-center rounded-full border border-ink/15 bg-card text-ink transition hover:border-ink disabled:opacity-30 disabled:hover:border-ink/15";
+  const btn = "orb glassy bg-tile text-ink disabled:pointer-events-none disabled:opacity-35";
 
   return (
     <div>
-      <div ref={ref} role="region" aria-label={label} className="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto scroll-smooth px-4 pb-2 md:-mx-10 md:scroll-px-10 md:gap-4 md:px-10">
+      <div ref={ref} role="region" aria-label={label} className="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto scroll-smooth px-4 pb-10 -mb-8 md:-mx-10 md:scroll-px-10 md:gap-4 md:px-10">
         {children}
       </div>
       {scrollable && (

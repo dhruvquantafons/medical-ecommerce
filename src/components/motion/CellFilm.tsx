@@ -44,9 +44,9 @@ void main(){
   vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;
   vec2 at=uAt*vec2(.5*uRes.x/uRes.y,.5);
   vec2 q=(uv-at)/uScale;
-  vec3 page=mix(vec3(.980,.976,.992),vec3(.051,.043,.078),uDark);
-  vec3 violet=mix(vec3(.80,.745,1.),vec3(.27,.19,.62),uDark);
-  vec3 tint=mix(uTint,mix(violet,uTint*vec3(.44,.34,.62),.5),uDark);
+  vec3 page=mix(vec3(0.969,0.976,0.988),vec3(0.035,0.051,0.063),uDark);
+  vec3 violet=mix(vec3(.70,.82,1.),vec3(.14,.26,.62),uDark);
+  vec3 tint=mix(uTint,mix(violet,uTint*vec3(.28,.44,.60),.5),uDark);
   vec3 col=page;
   // Out-of-focus cells far behind.
   for(int i=0;i<4;i++){
@@ -71,14 +71,14 @@ void main(){
     float wash=smoothstep(-.35,.4,q.x*.8+q.y*.7+.12*sin(uT*.17));
     vec3 base=mix(mix(violet,page,mix(.42,.25,uDark)),mix(tint,page,mix(.35,.2,uDark)),wash);
     vec3 c=base*mix(mix(.93,1.04,lit),mix(.65,1.35,lit),uDark);
-    c=mix(c,mix(vec3(.60,.50,.95),vec3(.62,.54,1.),uDark),rim*mix(.62,.7,uDark));
+    c=mix(c,mix(vec3(.42,.58,.95),vec3(.50,.68,1.),uDark),rim*mix(.62,.7,uDark));
     // Nuclei: they stay separate while the cells around them join.
     float dn=9.;
     for(int i=0;i<N;i++){vec3 k=cell(i);float f=float(i);
       vec2 o=.2*k.z*vec2(sin(uT*.2+f*3.),cos(uT*.23+f));
       dn=min(dn,length(q-k.xy-o)-k.z*.4);}
     float nuc=smoothstep(.02,-.035,dn);
-    c=mix(c,mix(mix(vec3(.66,.56,.98),tint,.35),mix(vec3(.55,.45,1.),uTint,.35),uDark),nuc*mix(.62,.55,uDark));
+    c=mix(c,mix(mix(vec3(.50,.67,.97),tint,.35),mix(vec3(.40,.60,1.),uTint,.35),uDark),nuc*mix(.62,.55,uDark));
     float spec=pow(max(dot(n,normalize(vec3(-.4,.7,.75))),0.),42.);
     c+=spec*mix(.5,.35,uDark);
     col=mix(col,c,inside*mix(.94,.9,uDark));

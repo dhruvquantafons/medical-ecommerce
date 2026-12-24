@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 
 /**
  * Company-page buttons. Styles live in portfolio.css (.pf-btn-*):
- * - primary: solid brand violet with an inner highlight and a soft violet drop shadow.
+ * - primary: a solid ink pill (light on the dark theme).
  * - secondary: white with a hairline border; lifts 1px on hover.
  * - ghost: text in the brand colour, tinted background on hover.
  * Every size meets the 44px touch target except `sm` (use only in dense rows).
@@ -22,7 +22,7 @@ export const actionButtonVariants = cva('pf-btn', {
     size: {
       sm: 'h-11 lg:h-9 px-3.5 text-[14px]',
       md: 'h-11 px-5 text-[15px]',
-      lg: 'h-12 px-6 text-[16px]',
+      lg: 'h-14 px-8 text-[16px]',
     },
   },
   defaultVariants: { variant: 'primary', size: 'md' },

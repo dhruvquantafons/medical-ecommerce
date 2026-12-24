@@ -112,8 +112,8 @@ export function SectionHeading({ id, eyebrow, title, lead, as = 'h2', size, clas
         id={id}
         className={
           display
-            ? 'text-[40px] leading-[1.06] tracking-[-0.035em] md:text-[64px] md:leading-[1.03] md:tracking-[-0.045em]'
-            : 'text-[30px] leading-[1.12] tracking-[-0.03em] md:text-[44px] md:leading-[1.08] md:tracking-[-0.035em]'
+            ? 'text-[48px] leading-[0.98] font-light tracking-[-0.055em] md:text-[88px] md:leading-[0.96]'
+            : 'text-[34px] leading-[1.06] tracking-[-0.045em] md:text-[56px] md:leading-[1.02]'
         }
       >
         {title}

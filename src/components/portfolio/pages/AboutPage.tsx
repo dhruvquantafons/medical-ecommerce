@@ -7,7 +7,7 @@ import type { CatalogItem } from '@/lib/catalog-item-types';
 import { Container, Section } from '../site';
 import { RangeSection, type RangeTile } from '../RangeSection';
 import { BRAND, CONTACT_HREF, isPrescription } from '../copy';
-import { ActionButton, Backdrop, Badge, Card, CountUp, MoleculeField, Reveal, SectionHeader, SectionNav, Timeline, type TimelineItem } from '../kit';
+import { ActionButton, Badge, Card, CountUp, MoleculeField, Reveal, SectionHeader, SectionNav, Timeline, type TimelineItem } from '../kit';
 
 /*
   About (changeui.md, Problem 16). Every statement below comes from earlier site copy or the
@@ -73,26 +73,18 @@ export function AboutPage({ items, products, tiles }: AboutPageProps) {
   return (
     <>
       {/* Editorial hero: the name set large, the two-paragraph introduction, the figures beside it. */}
-      <section aria-labelledby="pf-page-title" className="relative isolate overflow-hidden border-b border-border">
-        <Backdrop
-          washes={[{ at: 'br', color: 'violet', size: 0.7 }, { at: 'tl', color: 'orchid', size: 0.5 }]}
-          pattern="dots"
-          patternFrom="tr"
-          motif={['a', 'b', 'c']}
-          motifOpacity={0.75}
-          particles
-        />
+      <section aria-labelledby="pf-page-title" className="mesh page-top">
 
         <Container className="relative pt-16 pb-16 md:pt-24 md:pb-24">
           <h1
             id="pf-page-title"
-            className="pf-rise max-w-[14ch] text-[48px] leading-[1] tracking-[-0.04em] sm:text-[64px] lg:text-[88px] lg:leading-[0.98] lg:tracking-[-0.045em]"
+            className="pf-rise max-w-[14ch] text-[48px] leading-[0.98] font-light tracking-[-0.055em] sm:text-[68px] lg:text-[104px] lg:leading-[0.95] lg:tracking-[-0.06em]"
             style={rise(0)}
           >
-            About <span className="text-primary">{BRAND}</span>
+            About <span className="text-fade">{BRAND}</span>
           </h1>
 
-          <div className="mt-12 grid grid-cols-1 gap-12 border-t border-foreground/70 pt-10 lg:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+          <div className="mt-12 grid grid-cols-1 gap-12 pt-0 lg:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
             <div className="pf-rise max-w-[58ch] space-y-6" style={rise(120)}>
               <p className="text-[20px] leading-[1.55] text-muted-foreground md:text-[24px] md:leading-[1.5]">
                 <span className="text-foreground">{BRAND} is a pharmaceutical and nutraceutical company.</span> We make our own
@@ -105,17 +97,17 @@ export function AboutPage({ items, products, tiles }: AboutPageProps) {
               </p>
             </div>
 
-            <Card elevation={2} asChild className="pf-rise rounded-[20px] p-5 sm:p-7">
+            <Card elevation={2} asChild className="pf-rise rounded-[2.25rem] p-5 sm:p-7">
               <figure style={rise(220)}>
                 <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <span className="font-display text-[24px] leading-[1.1] font-semibold tracking-[-0.03em] text-foreground">At a glance</span>
+                  <span className="font-display text-[24px] leading-[1.1] font-medium tracking-[-0.03em] text-foreground">At a glance</span>
                   <span className="text-[13px] text-subtle">From this site&apos;s product data</span>
                 </figcaption>
                 <dl className="mt-5 grid grid-cols-2 gap-3">
                   {glance.map((r, i) => (
-                    <div key={r.label} className="flex flex-col-reverse justify-end rounded-xl border border-border bg-surface p-4">
+                    <div key={r.label} className="flex flex-col-reverse justify-end rounded-[1.5rem] bg-surface p-5">
                       <dt className="mt-2 text-[13px] leading-5 text-muted-foreground">{r.label}</dt>
-                      <dd className="font-display text-[44px] leading-none font-medium tracking-[-0.035em] text-foreground sm:text-[52px]">
+                      <dd className="font-display text-[44px] leading-none font-normal tracking-[-0.055em] text-foreground sm:text-[52px]">
                         <CountUp value={r.value} duration={1300} delay={400 + i * 90} />
                       </dd>
                     </div>
@@ -155,7 +147,7 @@ export function AboutPage({ items, products, tiles }: AboutPageProps) {
         labelledBy="pf-process-title"
         tone="surface"
         curveFrom="tint"
-        backdrop={{ washes: [{ at: 'l', color: 'orchid', size: 0.45 }, { at: 'br', color: 'violet', size: 0.4 }], pattern: 'dots', patternFrom: 'tl' }}
+        backdrop={{ washes: [{ at: 'l', color: 'aqua', size: 0.45 }, { at: 'br', color: 'violet', size: 0.4 }], pattern: 'dots', patternFrom: 'tl' }}
       >
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           {/* The heading stays in view (below the header and section bar) while the steps scroll past. */}
@@ -176,10 +168,10 @@ export function AboutPage({ items, products, tiles }: AboutPageProps) {
         labelledBy="pf-next-title"
         tone="tint"
         curveFrom="surface"
-        backdrop={{ washes: [{ at: 'br', color: 'violet', size: 0.6 }, { at: 'tl', color: 'orchid', size: 0.4 }], pattern: 'grid', patternFrom: 'center' }}
+        backdrop={{ washes: [{ at: 'br', color: 'violet', size: 0.6 }, { at: 'tl', color: 'aqua', size: 0.4 }], pattern: 'grid', patternFrom: 'center' }}
       >
         <Reveal>
-          <Card elevation={2} className="relative isolate overflow-hidden rounded-[28px] px-6 py-12 sm:px-12 sm:py-16">
+          <Card elevation={2} className="relative isolate overflow-hidden rounded-[2.5rem] px-6 py-12 sm:px-12 sm:py-16">
             <MoleculeField className="-z-10 opacity-40" />
             <SectionHeader
               id="pf-next-title"

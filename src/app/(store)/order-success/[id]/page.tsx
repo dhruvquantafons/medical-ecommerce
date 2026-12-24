@@ -16,12 +16,12 @@ export default async function OrderSuccessPage({ params }: PageProps<"/order-suc
 
   return (
     <div className="mx-auto max-w-3xl px-4 pt-10 pb-8">
-      <div className="card mb-4 flex flex-col items-center p-8 text-center">
-        <span className="grid size-16 place-items-center rounded-full bg-green-100">
+      <div className="mesh mesh-panel mb-4 flex rounded-[2.5rem] flex-col items-center px-6 py-12 text-center">
+        <span className="grid size-16 place-items-center rounded-full bg-card">
           <CircleCheck className="size-9 text-save" />
         </span>
-        <h1 className="display mt-4 text-3xl md:text-4xl">Thank you, order placed</h1>
-        <p className="mt-1 text-sm text-muted">We&apos;ve received your order and will keep you updated at every step.</p>
+        <h1 className="display mt-5 text-[38px] md:text-[56px]">Thank you, order placed</h1>
+        <p className="mt-3 text-[16px] text-ink/75">We&apos;ve received your order and will keep you updated at every step.</p>
       </div>
       <OrderDetailView order={order} />
       <div className="mt-6 flex justify-center gap-2">

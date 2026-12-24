@@ -14,11 +14,11 @@ export function SortSelect({ basePath, params: current }: { basePath: string; pa
   const { params, update } = useQueryNav(basePath, current);
   return (
     <label className="flex items-center gap-2 text-sm">
-      <span className="text-muted">Sort</span>
+      <span className="text-ink/80">Sort</span>
       <select
         value={params.sort ?? "featured"}
         onChange={(e) => update({ sort: e.target.value === "featured" ? null : e.target.value })}
-        className="h-11 rounded-full border border-line bg-card px-4 text-sm font-medium outline-none focus:border-brand-500"
+        className="h-12 rounded-full border border-line bg-card px-4 text-[15px] font-medium outline-none focus:border-brand-500"
       >
         {options.map((o) => (
           <option key={o.v} value={o.v}>

@@ -30,12 +30,12 @@ export function DeliveryCheck() {
   const valid = /^[1-9]\d{5}$/.test(pin);
 
   return (
-    <div className="rounded-2xl bg-tile p-4">
+    <div className="rounded-[1.75rem] bg-tile p-5">
       <p className="flex items-center gap-2 text-sm font-semibold">
         <Truck className="size-4 text-brand-600" /> Check delivery
       </p>
       <form
-        className="mt-2 flex gap-2"
+        className="mt-3 flex items-center gap-1.5 rounded-full bg-card p-1.5"
         onSubmit={async (e) => {
           e.preventDefault();
           if (!valid) return setResult({ kind: "error" });
@@ -54,9 +54,9 @@ export function DeliveryCheck() {
           inputMode="numeric"
           placeholder="Enter pincode"
           aria-label="Delivery pincode"
-          className="h-11 w-40 rounded-full border border-line bg-card px-4 text-sm outline-none focus:border-brand-500"
+          className="h-11 min-w-0 flex-1 rounded-full bg-transparent px-4 text-[16px] outline-none"
         />
-        <button disabled={checking} className="rounded-full px-3 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline disabled:opacity-50">
+        <button disabled={checking} className="h-11 rounded-full bg-ink px-5 text-sm font-medium text-page hover:bg-ink/85 disabled:opacity-50">
           {checking ? "Checking…" : "Check"}
         </button>
       </form>

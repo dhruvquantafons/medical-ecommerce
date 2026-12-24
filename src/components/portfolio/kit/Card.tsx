@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
  * White card on the company pages: 16px radius, hairline border, violet-tinted offset shadow.
  * - elevation 1: resting content (default). 2: panels that hold an interaction (forms, inspectors).
  * - lift: for cards that are links. Rises 4px with a deeper shadow on hover and keyboard focus;
- *   an element inside with class "pf-card-media" eases in slightly.
+ *   an element inside with class "pf-card-media" moves with the pointer (add data-med; src/app/medicine.css).
  * Do not nest cards.
  */
 export function Card({

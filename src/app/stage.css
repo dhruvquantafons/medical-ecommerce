@@ -1,0 +1,247 @@
+/*
+  "Stage and sheet": the look shared by the store and the company pages.
+  - .mesh      cool sky-and-aqua colour field behind heroes, drifting slowly; fades into the page below.
+  - .stage-tile / .stage-photo   a lit backdrop for product photos. Studio photos are blended into it,
+    so it stays light in both themes and text on it is always dark (.stage-ink).
+  - .glassy    floating glass for bars and round buttons; .glass-lt is the version used on stages.
+  - .sheet     the page surface that rises over a stage.
+*/
+:root {
+  --mesh-0: #e4f0ff;
+  --mesh-1: rgb(128 164 248 / 0.5);
+  --mesh-2: rgb(108 200 246 / 0.5);
+  --mesh-3: rgb(112 220 206 / 0.5);
+  --mesh-4: rgb(255 255 255 / 0.9);
+  --glass-bg: rgb(255 255 255 / 0.62);
+  --glass-line: rgb(255 255 255 / 0.85);
+  --glass-shadow: 0 1px 2px rgb(39 28 94 / 0.08), 0 14px 30px -16px rgb(39 28 94 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+html[data-theme="dark"] {
+  --mesh-0: #0c1722;
+  --mesh-1: rgb(64 92 214 / 0.5);
+  --mesh-2: rgb(24 112 172 / 0.45);
+  --mesh-3: rgb(20 128 122 / 0.4);
+  --mesh-4: rgb(9 14 26 / 0.7);
+  --glass-bg: rgb(24 34 52 / 0.66);
+  --glass-line: rgb(255 255 255 / 0.12);
+  --glass-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.1);
+}
+
+/* ---- Colour mesh ---- */
+.mesh { position: relative; isolation: isolate; background: var(--mesh-0); overflow: clip; }
+.mesh::before, .mesh::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+.mesh::before {
+  inset: -18%;
+  background:
+    radial-gradient(38% 46% at 22% 26%, var(--mesh-1), transparent 72%),
+    radial-gradient(40% 50% at 80% 18%, var(--mesh-2), transparent 72%),
+    radial-gradient(34% 40% at 68% 66%, var(--mesh-3), transparent 74%),
+    radial-gradient(32% 30% at 40% 60%, var(--mesh-4), transparent 74%);
+  will-change: transform;
+  animation: mesh-drift 24s ease-in-out infinite alternate;
+}
+.mesh::after { inset: auto 0 0; height: 38%; background: linear-gradient(180deg, transparent, var(--mesh-end, var(--color-band))); }
+.mesh-panel::before { animation: none; will-change: auto; }
+.mesh-panel::after { display: none; }
+/* Store pages: starts behind the floating header and fades out within the first screen. */
+.page-mesh { margin-top: -72px; padding-top: 72px; background: var(--color-band); }
+.page-mesh::before {
+  inset: 0 0 auto;
+  height: min(820px, 100%);
+  background-color: var(--mesh-0);
+  mask-image: linear-gradient(180deg, #000 30%, transparent);
+  animation: none;
+}
+.page-mesh::after { display: none; }
+@media (min-width: 768px) { .page-mesh { margin-top: -80px; padding-top: 80px; } }
+@keyframes mesh-drift {
+  from { transform: translate3d(-3%, -2%, 0) scale(1); }
+  to { transform: translate3d(4%, 3%, 0) scale(1.12) rotate(4deg); }
+}
+
+/* ---- Product stage ---- */
+.stage-tile {
+  color: #12171b;
+  /* Blended photos are costly to draw, so tiles off screen are skipped. */
+  content-visibility: auto;
+  /* Photos blend with this backdrop only, whatever is around it. */
+  isolation: isolate;
+  background:
+    radial-gradient(90% 60% at 50% 4%, rgb(255 255 255 / 0.95), transparent 72%),
+    radial-gradient(70% 50% at 50% 100%, rgb(142 208 236 / 0.55), transparent 76%),
+    #dfebfa;
+}
+.stage-photo {
+  mix-blend-mode: multiply;
+  filter: brightness(1.1) contrast(1.05);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(180deg, transparent, #000 16%, #000 90%, transparent);
+  mask-composite: intersect;
+}
+html[data-theme="dark"] .stage-tile {
+  background:
+    radial-gradient(90% 60% at 50% 4%, rgb(236 245 252 / 0.95), transparent 72%),
+    radial-gradient(70% 50% at 50% 100%, rgb(92 160 200 / 0.6), transparent 76%),
+    #b7cadf;
+}
+html[data-theme="dark"] .stage-photo.stage-photo { filter: brightness(1.06) contrast(1.05); }
+
+/* ---- Glass ---- */
+.glassy {
+  border: 1px solid var(--glass-line);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: var(--glass-shadow);
+}
+.glass-lt {
+  color: #12171b;
+  border: 1px solid rgb(255 255 255 / 0.8);
+  background: rgb(255 255 255 / 0.66);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 12px 28px -16px rgb(39 28 94 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+.orb { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; transition: scale 0.45s var(--spring), background-color 0.25s; }
+.orb:hover { scale: 1.07; }
+.orb:active { scale: 0.92; }
+
+/* ---- Sheet ---- */
+.sheet { position: relative; border-radius: 2.5rem 2.5rem 0 0; background: var(--color-band); }
+
+/* ---- Slide button (ui/SlideLink.tsx) ---- */
+.slide {
+  --x: 0px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 17.5rem;
+  max-width: 100%;
+  height: 64px;
+  padding: 6px;
+  border-radius: 99px;
+  font-weight: 500;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.slide-knob {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-page);
+  translate: var(--x) 0;
+  transition: translate 0.6s var(--spring);
+}
+.slide[data-drag] .slide-knob { transition: none; }
+.slide-label { flex: 1; text-align: center; opacity: calc(1 - var(--t, 0) * 1.4); }
+.slide-chev { display: flex; margin-right: 1rem; }
+.slide-chev svg { margin-left: -9px; animation: chev 1.8s ease-in-out infinite; animation-delay: calc(var(--i) * 0.16s); }
+@keyframes chev { 0%, 70%, 100% { opacity: 0.25; } 30% { opacity: 1; } }
+@media (hover: hover) { .slide:hover:not([data-drag]) { --x: 7px; } }
+
+/* ---- Hero deck: photo cards fanned around the centre one ---- */
+.deck { --w: min(60vw, 260px); --gap: min(54vw, 236px); position: relative; height: calc(var(--w) * 1.28); touch-action: pan-y; }
+@media (min-width: 768px) { .deck { --w: 280px; --gap: 262px; } }
+@media (min-width: 1024px) { .deck { --w: clamp(230px, 32svh, 380px); --gap: calc(var(--w) * 0.95); } }
+.deck-card {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--w);
+  height: 100%;
+  border-radius: 2.25rem;
+  overflow: hidden;
+  z-index: calc(10 - var(--a));
+  transform: translate3d(calc(-50% + var(--d) * var(--gap) - var(--d) * var(--a) * var(--w) * 0.04), calc(var(--a) * 5%), 0) scale(calc(1 - var(--a) * 0.15));
+  transition: transform 0.95s var(--ease-expo), opacity 0.5s ease, box-shadow 0.6s;
+  box-shadow: 0 30px 50px -34px rgb(39 28 94 / 0.55);
+}
+.deck-card[data-on] { box-shadow: 0 50px 80px -40px rgb(39 28 94 / 0.75); }
+.deck-card[data-far] { opacity: 0; pointer-events: none; transition: opacity 0.3s ease, transform 0s 0.3s; }
+.deck-card[data-wrap]:not([data-far]) { transition: opacity 0.6s ease; }
+.deck-more { max-width: 0; opacity: 0; transition: max-width 0.7s var(--ease-expo), opacity 0.4s; overflow: hidden; }
+.deck-card[data-on] .deck-more { max-width: 3rem; opacity: 1; }
+.deck-card .stage-photo { transition: scale 1.2s var(--ease-expo); }
+.deck-card[data-on] .stage-photo { scale: 1.05; }
+.deck-in { animation: deck-in 1.1s var(--ease-expo) backwards 0.12s; }
+@keyframes deck-in { from { opacity: 0; translate: 0 60px; scale: 0.94; } }
+/* The hero sinks and softens as the sheet slides over it. */
+.sink { translate: 0 calc(var(--p, 0) * 12vh); scale: calc(1 - var(--p, 0) * 0.07); opacity: calc(1 - var(--p, 0) * 0.75); transform-origin: 50% 30%; }
+
+/* ---- Floating bottom bar (layout/TabBar.tsx) ---- */
+.tabbar {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  padding: 6px;
+  border-radius: 99px;
+  color: #fff;
+  background: rgb(13 24 42 / 0.86);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: 0 24px 44px -18px rgb(12 6 34 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  translate: -50% 0;
+  transition: translate 0.6s var(--ease-expo), opacity 0.3s, visibility 0s;
+}
+.tabbar[data-hide] { translate: -50% 160%; opacity: 0; visibility: hidden; transition: translate 0.5s var(--ease-expo), opacity 0.3s, visibility 0s 0.4s; }
+.tabbar-dot { position: absolute; left: 6px; top: 6px; width: 52px; height: 52px; border-radius: 50%; background: #cde4ff; translate: calc(var(--at) * 56px + 2px) 0; transition: translate 0.6s var(--spring), scale 0.3s; }
+.tabbar-dot[data-none] { scale: 0; }
+.tabbar a { position: relative; display: grid; place-items: center; width: 56px; height: 52px; border-radius: 99px; transition: color 0.3s; }
+.tabbar a[aria-current] { color: #2a1f66; }
+.tabbar a svg { transition: scale 0.4s var(--spring); }
+.tabbar a:active svg { scale: 0.82; }
+@media (min-width: 1024px) { .tabbar { display: none; } }
+
+/* ---- Prescription card art ---- */
+.rx-sheet { transition: translate 0.8s var(--ease-expo), rotate 0.8s var(--ease-expo); }
+.group:hover .rx-sheet { translate: 0 -10px; rotate: -3deg; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mesh::before, .slide-chev svg, .deck-in { animation: none; }
+  .sink { translate: none; scale: none; opacity: 1; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glassy { background: var(--color-card); }
+  .glass-lt { background: #fff; }
+  .tabbar { background: #0e151e; }
+}
+@media print { .tabbar { display: none; } }
+
+/* ---- Collections on phones: the card in the middle is the largest ---- */
+@supports (animation-timeline: view(inline)) {
+  @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+    .snap-card { animation: snap-focus linear both; animation-timeline: view(inline); }
+  }
+}
+@keyframes snap-focus { 0%, 100% { scale: 0.86; } 50% { scale: 1; } }
+
+/* ---- Product page: buy bar for phones ---- */
+.buybar {
+  position: fixed;
+  inset: auto 12px max(12px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 7px;
+  border-radius: 99px;
+  color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-card) 82%, transparent);
+  translate: 0 170%;
+  opacity: 0;
+  visibility: hidden;
+  transition: translate 0.55s var(--ease-expo), opacity 0.3s, visibility 0s 0.4s;
+}
+.buybar[data-show] { translate: 0 0; opacity: 1; visibility: visible; transition: translate 0.55s var(--ease-expo), opacity 0.3s, visibility 0s; }
+/* On the photo itself: animating a wrapper would cut the photo off from the stage it blends into. */
+.photo-in img { animation: photo-in 0.7s var(--ease-expo); }
+@keyframes photo-in { from { opacity: 0; scale: 1.04; } }

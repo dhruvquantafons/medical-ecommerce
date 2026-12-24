@@ -16,7 +16,6 @@ export default async function CollectionPage({ params, searchParams }: PageProps
   const [products, categories, top] = await Promise.all([getProducts({ category: slug, sort }), getCategories(), getBestsellers(3)]);
   return (
     <CatalogView
-      eyebrow="Collection"
       title={collection.name}
       description={collection.description}
       products={products}

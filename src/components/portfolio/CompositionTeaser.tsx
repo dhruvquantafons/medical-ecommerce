@@ -70,7 +70,7 @@ export function CompositionTeaser({ items }: { items: CatalogItem[] }) {
       id="composition"
       labelledBy="pf-composition-title"
       curveFrom="tint"
-      backdrop={{ washes: [{ at: 'r', color: 'violet', size: 0.6 }, { at: 'bl', color: 'orchid', size: 0.45 }], pattern: 'grid', patternFrom: 'top' }}
+      backdrop={{ washes: [{ at: 'r', color: 'violet', size: 0.6 }, { at: 'bl', color: 'aqua', size: 0.45 }], pattern: 'grid', patternFrom: 'top' }}
     >
       <Reveal>
       <SectionHeader
@@ -87,18 +87,18 @@ export function CompositionTeaser({ items }: { items: CatalogItem[] }) {
 
       <Tabs.Root value={view} onValueChange={setView} className="mt-12">
         {views.length > 1 && (
-          <Tabs.List aria-label="Salt Inspector view" className="inline-flex rounded-xl border border-border bg-card p-1 shadow-[var(--pf-shadow-1)]">
+          <Tabs.List aria-label="Salt Inspector view" className="inline-flex rounded-full border border-border bg-card p-1 shadow-[var(--pf-shadow-1)]">
             {views.map(v => (
               <Tabs.Trigger
                 key={v.value}
                 value={v.value}
                 className={cn(
-                  'relative h-11 rounded-[9px] px-4 text-[15px] font-semibold transition-colors duration-200',
-                  view === v.value ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
+                  'relative h-11 rounded-full px-4 text-[15px] font-semibold transition-colors duration-200',
+                  view === v.value ? 'text-background' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
                 {view === v.value && (
-                  <motion.span layoutId="pf-view-pill" className="absolute inset-0 rounded-[9px] bg-primary" transition={{ duration: 0.35, ease: EASE }} />
+                  <motion.span layoutId="pf-view-pill" className="absolute inset-0 rounded-full bg-foreground" transition={{ duration: 0.35, ease: EASE }} />
                 )}
                 <span className="relative">{v.label}</span>
               </Tabs.Trigger>
@@ -126,14 +126,14 @@ export function CompositionTeaser({ items }: { items: CatalogItem[] }) {
                         key={item.id}
                         value={item.id}
                         className={cn(
-                          'relative shrink-0 rounded-xl border px-4 py-3 text-left transition-colors duration-200 lg:border-transparent',
+                          'relative shrink-0 rounded-[1.25rem] border px-4 py-3 text-left transition-colors duration-200 lg:border-transparent',
                           selected ? 'border-transparent' : 'border-border bg-card/60 hover:bg-card lg:bg-transparent',
                         )}
                       >
                         {selected && (
                           <motion.span
                             layoutId="pf-formulation-pill"
-                            className="absolute inset-0 rounded-xl border border-line-strong bg-card shadow-[var(--pf-shadow-2)]"
+                            className="absolute inset-0 rounded-[1.25rem] border border-line-strong bg-card shadow-[var(--pf-shadow-2)]"
                             transition={{ duration: 0.4, ease: EASE }}
                           />
                         )}
@@ -190,7 +190,7 @@ function FormulationPanel({ item, salts }: { item: CatalogItem; salts: ReturnTyp
     <div className="pf-card pf-card-raised p-5 sm:p-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h3 className="font-display text-[26px] leading-tight font-semibold tracking-[-0.025em] sm:text-[30px]">{item.name}</h3>
+          <h3 className="font-display text-[26px] leading-tight font-medium tracking-[-0.025em] sm:text-[30px]">{item.name}</h3>
           <p className="mt-1 text-[15px] text-muted-foreground">{displayBrand(item.brand)}</p>
         </div>
         <div className="flex flex-wrap gap-2">

@@ -70,7 +70,7 @@ export function SaltInspector({ items, initialId }: SaltInspectorProps) {
 
   if (withSalts.length === 0) {
     return (
-      <Card className="rounded-[24px] px-6 py-16 text-center">
+      <Card className="rounded-[2.25rem] px-6 py-16 text-center">
         <h2 className="text-[24px]">No products to inspect yet</h2>
         <p className="mt-2 text-muted-foreground">Products appear here once their composition is added to the catalog.</p>
       </Card>
@@ -89,7 +89,7 @@ export function SaltInspector({ items, initialId }: SaltInspectorProps) {
     >
       {/* Index: sticky on desktop, a horizontal strip on phones. */}
       <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
-        <Card className="rounded-[20px] p-3 sm:p-4">
+        <Card className="rounded-[2rem] p-3 sm:p-4">
           <div className="relative">
             <label htmlFor="pf-inspector-search" className="sr-only">Search formulations</label>
             <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" strokeWidth={1.75} aria-hidden="true" />
@@ -99,7 +99,7 @@ export function SaltInspector({ items, initialId }: SaltInspectorProps) {
               placeholder="Product or ingredient"
               value={query}
               onChange={e => setQuery(e.target.value)}
-              className="h-11 w-full rounded-[10px] border border-input bg-card pr-9 pl-9 text-[15px] transition-[border-color,box-shadow] duration-200 placeholder:text-subtle hover:border-foreground/60 focus:border-primary focus:shadow-[0_0_0_4px_var(--pf-focus)] focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
+              className="h-11 w-full rounded-full border border-input bg-card pr-9 pl-9 text-[15px] transition-[border-color,box-shadow] duration-200 placeholder:text-subtle hover:border-foreground/60 focus:border-primary focus:shadow-[0_0_0_4px_var(--pf-focus)] focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
             />
             {query && (
               <button
@@ -127,11 +127,11 @@ export function SaltInspector({ items, initialId }: SaltInspectorProps) {
                   value={f}
                   className={cn(
                     'relative h-11 lg:h-8 shrink-0 rounded-full border px-3 text-[13px] font-semibold transition-colors duration-200',
-                    form === f ? 'border-transparent text-primary-foreground' : 'border-border text-muted-foreground hover:border-line-strong hover:text-foreground',
+                    form === f ? 'border-transparent text-background' : 'border-border text-muted-foreground hover:border-line-strong hover:text-foreground',
                   )}
                 >
                   {form === f && (
-                    <motion.span layoutId="pf-inspector-form" className="absolute inset-0 rounded-full bg-primary" transition={{ duration: reduce ? 0 : 0.3, ease: EASE }} />
+                    <motion.span layoutId="pf-inspector-form" className="absolute inset-0 rounded-full bg-foreground" transition={{ duration: reduce ? 0 : 0.3, ease: EASE }} />
                   )}
                   <span className="relative">{f === ALL ? 'All forms' : f}</span>
                 </ToggleGroup.Item>
@@ -173,12 +173,12 @@ export function SaltInspector({ items, initialId }: SaltInspectorProps) {
                         exit={{ opacity: 0, scale: 0.96 }}
                         transition={{ duration: reduce ? 0 : 0.25, ease: EASE }}
                         className={cn(
-                          'relative flex h-11 shrink-0 items-center gap-3 rounded-[10px] border px-3 text-left text-[15px] transition-colors duration-200 lg:w-full lg:border-transparent',
+                          'relative flex h-11 shrink-0 items-center gap-3 rounded-full border px-3 text-left text-[15px] transition-colors duration-200 lg:w-full lg:border-transparent',
                           active ? 'border-transparent font-semibold text-primary' : 'border-border text-muted-foreground hover:bg-surface hover:text-foreground',
                         )}
                       >
                         {active && (
-                          <motion.span layoutId="pf-inspector-active" className="absolute inset-0 rounded-[10px] bg-wash" transition={{ duration: reduce ? 0 : 0.35, ease: EASE }} />
+                          <motion.span layoutId="pf-inspector-active" className="absolute inset-0 rounded-full bg-wash" transition={{ duration: reduce ? 0 : 0.35, ease: EASE }} />
                         )}
                         <span className="relative whitespace-nowrap">{item.name}</span>
                         <span className={cn('relative ml-auto hidden font-mono text-[11px] lg:inline', active ? 'text-primary/80' : 'text-subtle')}>{item.dosageForm}</span>
@@ -225,11 +225,11 @@ function ProductPanel({ item }: { item: CatalogItem }) {
   ];
 
   return (
-    <Card elevation={2} className="overflow-hidden rounded-[24px]">
+    <Card elevation={2} className="overflow-hidden rounded-[2.25rem]">
       {/* Phones: photo and name side by side, the facts in a full-width row below. */}
       <header className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-x-5 gap-y-4 p-5 sm:grid-cols-[176px_minmax(0,1fr)] sm:gap-x-7 sm:gap-y-0 sm:p-8">
         {/* White specimen tile (the pack photos are shot on white); the photo eases in on hover. */}
-        <div className="group relative aspect-square overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--pf-shadow-1)] sm:row-span-2">
+        <div className="group relative aspect-square overflow-hidden rounded-[1.75rem] border border-border bg-card sm:row-span-2">
           {item.imageUrl && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -274,7 +274,7 @@ function ProductPanel({ item }: { item: CatalogItem }) {
       </header>
 
       <section aria-labelledby={`pf-comp-${item.id}`} className="border-t border-border px-5 pt-6 pb-6 sm:px-8 sm:pt-8">
-        <h3 id={`pf-comp-${item.id}`} className="mb-5 font-display text-[20px] font-semibold tracking-[-0.02em]">Composition</h3>
+        <h3 id={`pf-comp-${item.id}`} className="mb-5 font-display text-[20px] font-medium tracking-[-0.02em]">Composition</h3>
         <InspectorComposition salts={salts} productName={item.name} />
       </section>
 

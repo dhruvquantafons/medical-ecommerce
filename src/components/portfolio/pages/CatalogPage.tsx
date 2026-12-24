@@ -110,27 +110,20 @@ export function CatalogPage({ items, initial }: { items: CatalogItem[]; initial:
 
   return (
     <>
-      <section aria-labelledby="pf-page-title" className="relative isolate overflow-hidden bg-tint">
-        <Backdrop
-          washes={[{ at: 'tr', color: 'violet', size: 0.6 }, { at: 'l', color: 'orchid', size: 0.4 }]}
-          pattern="dots"
-          patternFrom="tr"
-          motif={['c']}
-          motifOpacity={0.55}
-        />
+      <section aria-labelledby="pf-page-title" className="mesh page-top">
         <Container className="pt-16 pb-12 md:pt-24 md:pb-16">
           <SectionHeader
             as="h1"
             size="display"
             id="pf-page-title"
-            title="Product catalog"
+            title={<>Product <span className="text-fade">catalog</span></>}
             lead="Every formulation we make, prescription and over the counter, with the active ingredients and amount per unit of each. Select a product for its full composition."
             className="pf-rise"
             actions={
-              <p className="rounded-2xl border border-border bg-card px-5 py-4 shadow-[var(--pf-shadow-1)]">
+              <p className="glassy rounded-[1.75rem] px-6 py-5">
                 <span className="block text-[13px] text-muted-foreground">Digital catalog</span>
                 <span className="mt-1.5 flex items-baseline gap-2">
-                  <span className="font-display text-[40px] leading-none font-medium tracking-[-0.035em] text-foreground">
+                  <span className="font-display text-[40px] leading-none font-normal tracking-[-0.05em] text-foreground">
                     <CountUp value={items.length} duration={1100} />
                   </span>
                   <span className="text-[16px] text-foreground">formulations</span>
@@ -146,7 +139,7 @@ export function CatalogPage({ items, initial }: { items: CatalogItem[]; initial:
       {/* Sticky search and filter bar. */}
       <div
         className={cn(
-          'sticky top-[var(--header-top)] z-30 border-y border-border bg-card transition-shadow duration-300',
+          'sticky top-[var(--header-top)] z-30 border-y border-border bg-card/85 backdrop-blur-xl transition-shadow duration-300',
           stuck && 'shadow-[0_10px_24px_-18px_rgba(39,28,94,0.35)]',
         )}
       >
@@ -161,14 +154,14 @@ export function CatalogPage({ items, initial }: { items: CatalogItem[]; initial:
               placeholder="Product or ingredient"
               value={query}
               onChange={e => setQuery(e.target.value)}
-              className="h-11 w-full rounded-[10px] border border-input bg-card pr-10 pl-10 text-[16px] transition-[border-color,box-shadow] duration-200 placeholder:text-subtle hover:border-foreground/60 focus:border-primary focus:shadow-[0_0_0_4px_var(--pf-focus)] focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
+              className="h-11 w-full rounded-full border border-input bg-card pr-10 pl-10 text-[16px] transition-[border-color,box-shadow] duration-200 placeholder:text-subtle hover:border-foreground/60 focus:border-primary focus:shadow-[0_0_0_4px_var(--pf-focus)] focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear search"
-                className="absolute top-1/2 right-1.5 grid size-8 -translate-y-1/2 place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
+                className="absolute top-1/2 right-1.5 grid size-8 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground"
               >
                 <X className="size-4" aria-hidden="true" />
               </button>
@@ -182,22 +175,22 @@ export function CatalogPage({ items, initial }: { items: CatalogItem[]; initial:
               value={type}
               onValueChange={v => setType((v || 'all') as TypeFilter)}
               aria-labelledby="pf-type-label"
-              className="flex shrink-0 rounded-xl border border-border bg-surface p-1"
+              className="flex shrink-0 rounded-full border border-border bg-surface p-1"
             >
               {(['all', 'rx', 'otc'] as const).map(v => (
                 <ToggleGroup.Item
                   key={v}
                   value={v}
                   className={cn(
-                    'relative flex h-11 items-center lg:h-9 gap-1.5 rounded-[9px] px-3 text-[14px] font-semibold sm:px-3.5 sm:text-[15px] whitespace-nowrap transition-colors duration-200',
-                    type === v ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
+                    'relative flex h-11 items-center lg:h-9 gap-1.5 rounded-full px-4 text-[14px] font-semibold sm:px-3.5 sm:text-[15px] whitespace-nowrap transition-colors duration-200',
+                    type === v ? 'text-background' : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
                   {type === v && (
-                    <motion.span layoutId="pf-type-pill" className="absolute inset-0 rounded-[9px] bg-primary shadow-[0_4px_10px_-4px_rgba(61,46,134,0.6)]" transition={{ duration: 0.35, ease: EASE }} />
+                    <motion.span layoutId="pf-type-pill" className="absolute inset-0 rounded-full bg-foreground" transition={{ duration: 0.35, ease: EASE }} />
                   )}
                   <span className="relative">{TYPE_LABELS[v]}</span>
-                  <span className={cn('relative font-mono text-[12px] tabular-nums', type === v ? 'text-primary-foreground/80' : 'text-subtle')}>{counts[v]}</span>
+                  <span className={cn('relative font-mono text-[12px] tabular-nums', type === v ? 'text-background/80' : 'text-subtle')}>{counts[v]}</span>
                 </ToggleGroup.Item>
               ))}
             </ToggleGroup.Root>
@@ -208,7 +201,7 @@ export function CatalogPage({ items, initial }: { items: CatalogItem[]; initial:
               <Select value={form} onValueChange={setForm}>
                 <SelectTrigger
                   id="pf-form-select"
-                  className="h-11 w-full rounded-[10px] border-input bg-card text-[15px] font-medium hover:border-foreground/60 data-[size=default]:h-11"
+                  className="h-11 w-full rounded-full border-input bg-card text-[15px] font-medium hover:border-foreground/60 data-[size=default]:h-11"
                 >
                   <SelectValue />
                 </SelectTrigger>
@@ -219,7 +212,7 @@ export function CatalogPage({ items, initial }: { items: CatalogItem[]; initial:
               </Select>
           </div>
 
-          <div role="group" aria-label="View" className="col-start-2 row-start-2 hidden shrink-0 justify-self-end sm:flex rounded-xl border border-border bg-surface p-1 lg:ml-auto">
+          <div role="group" aria-label="View" className="col-start-2 row-start-2 hidden shrink-0 justify-self-end sm:flex rounded-full border border-border bg-surface p-1 lg:ml-auto">
               {([['grid', LayoutGrid, 'Grid view'], ['list', List, 'List view']] as const).map(([v, Icon, label]) => (
                 <button
                   key={v}
@@ -228,12 +221,12 @@ export function CatalogPage({ items, initial }: { items: CatalogItem[]; initial:
                   aria-label={label}
                   onClick={() => setLayout(v)}
                   className={cn(
-                    'relative grid size-11 lg:size-9 place-items-center rounded-[9px] transition-colors duration-200',
+                    'relative grid size-11 lg:size-9 place-items-center rounded-full transition-colors duration-200',
                     layout === v ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
                   {layout === v && (
-                    <motion.span layoutId="pf-view-toggle" className="absolute inset-0 rounded-[9px] bg-card shadow-[var(--pf-shadow-1)]" transition={{ duration: 0.3, ease: EASE }} />
+                    <motion.span layoutId="pf-view-toggle" className="absolute inset-0 rounded-full bg-card shadow-[var(--pf-shadow-1)]" transition={{ duration: 0.3, ease: EASE }} />
                   )}
                   <Icon className="relative size-[18px]" strokeWidth={1.75} aria-hidden="true" />
                 </button>
@@ -244,7 +237,7 @@ export function CatalogPage({ items, initial }: { items: CatalogItem[]; initial:
 
       {/* Results sit on the page base with two faint washes at the edges. */}
       <div className="relative isolate">
-      <Backdrop washes={[{ at: 'l', color: 'orchid', size: 0.45 }, { at: 'r', color: 'violet', size: 0.5 }]} pattern="grid" patternFrom="top" />
+      <Backdrop washes={[{ at: 'l', color: 'aqua', size: 0.45 }, { at: 'r', color: 'violet', size: 0.5 }]} pattern="grid" patternFrom="top" />
       <Container className="pt-6 pb-20 md:pb-28">
         <div className="flex min-h-9 flex-wrap items-center gap-x-4 gap-y-2">
           <p className="text-[14px] text-muted-foreground tabular-nums" aria-live="polite">

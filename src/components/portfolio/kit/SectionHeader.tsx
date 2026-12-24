@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
  * Section header for the company pages. No eyebrow or kicker: the heading carries the section.
  * - layout "split": heading and lead left, actions bottom-right on wide screens.
  * - layout "stack": everything in one column.
- * Sizes: "section" 30/44px, "display" 40/64px (page titles).
+ * Sizes: "section" 34/56px, "display" 48/88px (page titles).
  */
 export function SectionHeader({
   id,
@@ -38,8 +38,8 @@ export function SectionHeader({
           id={id}
           className={
             size === 'display'
-              ? 'text-[40px] leading-[1.05] tracking-[-0.035em] md:text-[64px] md:leading-[1.02] md:tracking-[-0.04em]'
-              : 'text-[30px] leading-[1.12] tracking-[-0.03em] md:text-[44px] md:leading-[1.06] md:tracking-[-0.035em]'
+              ? 'text-[48px] leading-[0.98] font-light tracking-[-0.055em] md:text-[88px] md:leading-[0.96]'
+              : 'text-[34px] leading-[1.06] tracking-[-0.045em] md:text-[56px] md:leading-[1.02]'
           }
         >
           {title}

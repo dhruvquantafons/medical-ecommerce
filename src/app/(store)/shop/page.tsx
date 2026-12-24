@@ -10,7 +10,6 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
   const [products, categories, top] = await Promise.all([getProducts({ sort }), getCategories(), getBestsellers(3)]);
   return (
     <CatalogView
-      eyebrow="Shop"
       title={<>All <em>supplements</em></>}
       description="Our complete range of doctor-formulated daily supplements."
       products={products}

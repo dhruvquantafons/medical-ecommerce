@@ -3,6 +3,7 @@
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import type { Product } from '@/data/types';
+import { SlideLink } from '@/components/ui/SlideLink';
 import { Film } from '../motion/Film';
 import { Track } from '../motion/Track';
 import { filmFor } from './films';
@@ -79,19 +80,17 @@ export function HeroSection({ products, areas, hasPrescription, facts }: HeroSec
             <div>
               <h1
                 id="pf-hero-title"
-                className="pf-rise max-w-[13ch] text-[44px] leading-[1] tracking-[-0.045em] sm:text-[64px] xl:text-[80px] xl:leading-[0.97] xl:tracking-[-0.052em]"
+                className="pf-rise max-w-[13ch] text-[46px] leading-[0.98] font-light tracking-[-0.055em] sm:text-[68px] xl:text-[88px] xl:leading-[0.95] xl:tracking-[-0.06em]"
                 style={rise(60)}
               >
-                {HEADLINE[0]} <span className="text-primary">{HEADLINE[1]}</span>
+                {HEADLINE[0]} <span className="text-fade">{HEADLINE[1]}</span>
               </h1>
               <p className="pf-rise mt-7 max-w-[44ch] text-[18px] leading-[1.6] text-muted-foreground md:text-[19px]" style={rise(160)}>
                 {lead}
               </p>
               <div className="pf-rise mt-9 flex flex-wrap gap-3" style={rise(240)}>
-                <ActionButton asChild size="lg" arrow>
-                  <Link href="/shop">Shop the range</Link>
-                </ActionButton>
-                <ActionButton asChild size="lg" variant="secondary">
+                <SlideLink href="/shop">Shop the range</SlideLink>
+                <ActionButton asChild size="lg" variant="secondary" className="glassy h-16 border-0">
                   <Link href="/portfolio/catalog">View all products</Link>
                 </ActionButton>
               </div>
@@ -104,11 +103,11 @@ export function HeroSection({ products, areas, hasPrescription, facts }: HeroSec
                     <Link
                       href={`/product/${p.slug}`}
                       aria-label={p.name}
-                      className="vesicle pointer-events-auto"
+                      className="vesicle stage-tile pointer-events-auto"
                       style={CELLS[i].style as CSSProperties}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.images[0]} alt="" fetchPriority={i === 0 ? 'high' : undefined} />
+                      <img className="stage-photo" src={p.images[0]} alt="" fetchPriority={i === 0 ? 'high' : undefined} />
                     </Link>
                   </div>
                 ))}
@@ -121,7 +120,7 @@ export function HeroSection({ products, areas, hasPrescription, facts }: HeroSec
               {factRows.map((f, i) => (
                 <div key={f.label} className="pf-rise flex flex-col-reverse justify-end gap-1 sm:flex-row-reverse sm:items-center sm:justify-end sm:gap-4" style={rise(360 + i * 80)}>
                   <dt className="max-w-[16ch] text-[14px] leading-snug text-muted-foreground sm:text-[15px]">{f.label}</dt>
-                  <dd className="font-display text-[36px] leading-none font-medium tracking-[-0.04em] text-foreground sm:text-[44px]">
+                  <dd className="font-display text-[36px] leading-none font-normal tracking-[-0.05em] text-foreground sm:text-[44px]">
                     <CountUp value={f.value} duration={1300} delay={400 + i * 90} />
                   </dd>
                 </div>

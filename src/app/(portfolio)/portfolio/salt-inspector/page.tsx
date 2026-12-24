@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { getCatalogItems } from '@/lib/catalog-items';
 import { SaltInspector } from '@/components/portfolio/SaltInspector';
 import { Container } from '@/components/portfolio/site';
-import { Backdrop } from '@/components/portfolio/kit';
 
 export const metadata: Metadata = {
   title: 'Salt Inspector',
@@ -15,19 +14,11 @@ export default async function SaltInspectorPage({ searchParams }: PageProps<'/po
   const initialId = typeof sp.item === 'string' ? sp.item : undefined;
 
   return (
-    <section aria-labelledby="pf-page-title" className="relative isolate border-b border-border bg-tint">
-      <Backdrop
-        washes={[{ at: 'tr', color: 'violet', size: 0.65 }, { at: 'bl', color: 'orchid', size: 0.55 }, { at: 'r', color: 'iris', size: 0.45 }]}
-        pattern="grid"
-        patternFrom="top"
-        motif={['c']}
-        motifOpacity={0.6}
-        particles
-      />
+    <section aria-labelledby="pf-page-title" className="mesh page-top">
       <Container className="pt-16 pb-20 md:pt-24 md:pb-28">
         <div className="pf-rise mb-12 max-w-[62ch] md:mb-14">
           {/* The second line was the eyebrow; it is now part of the title. */}
-          <h1 id="pf-page-title" className="text-[40px] leading-[1.04] tracking-[-0.035em] md:text-[64px] md:leading-[1.02] md:tracking-[-0.042em]">
+          <h1 id="pf-page-title" className="text-[48px] leading-[0.98] font-light tracking-[-0.055em] md:text-[88px] md:leading-[0.96]">
             Salt Inspector
             <span className="mt-2 block text-[22px] leading-[1.25] tracking-[-0.02em] text-muted-foreground md:text-[30px]">
               Composition, ingredient by ingredient

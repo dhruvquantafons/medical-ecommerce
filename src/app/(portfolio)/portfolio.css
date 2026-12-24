@@ -17,9 +17,9 @@
   - defines the tinted band (.pf-tint) and base type, focus and reduced-motion rules;
   - holds the portfolio kit's depth tokens, component classes and keyframes (see "Portfolio kit" below).
 
-  Contrast on white: ink #1d1d1f 16.8:1, muted #55555d 7.4:1, subtle #5c5c63 6.6:1,
-  brand #3d2e86 11.0:1, input border #8a8698 3.5:1. On the tint #f3f1fa: muted 5.8:1, subtle 4.8:1, brand 10.0:1.
-  Share colours: white text on #3d2e86 11:1 and #5f4bd8 5.6:1; ink text on #a597ff 7.4:1 and #d4ccff 12:1.
+  Contrast on white: ink #1d1d1f 16.8:1, muted #53565a 7.4:1, subtle #5a5d60 6.6:1,
+  brand #3d2e86 11.0:1, input border #818a94 3.5:1. On the tint #edf3f9: muted 5.8:1, subtle 4.8:1, brand 10.0:1.
+  Share colours: white text on #3d2e86 11:1 and #3c56d5 5.6:1; ink text on #8b9eff 7.4:1 and #b1d6ff 12:1.
 */
 
 [data-portfolio] {
@@ -28,29 +28,29 @@
   --color-primary: #3d2e86;
   --color-primary-hover: #2a1f66;
   --color-primary-foreground: #ffffff;
-  --color-muted-foreground: #55555d;
-  --color-subtle: #5c5c63;
-  --color-surface: #f6f5fa;
-  --color-tint: #f3f1fa;
-  --color-secondary: #f6f5fa;
-  --color-accent: #eceaf4;          /* raised: hover and selected rows */
-  --color-accent-foreground: #17151f;
-  --color-muted: #f6f5fa;
-  --color-border: #e5e1ef;
-  --color-input: #8a8698;
+  --color-muted-foreground: #53565a;
+  --color-subtle: #5a5d60;
+  --color-surface: #f3f6f9;
+  --color-tint: #edf3f9;
+  --color-secondary: #f3f6f9;
+  --color-accent: #e6ebf2;          /* raised: hover and selected rows */
+  --color-accent-foreground: #12171b;
+  --color-muted: #f3f6f9;
+  --color-border: #dce4ec;
+  --color-input: #818a94;
   --color-card: #ffffff;
-  --color-card-foreground: #17151f;
+  --color-card-foreground: #12171b;
   --color-popover: #ffffff;
-  --color-popover-foreground: #17151f;
+  --color-popover-foreground: #12171b;
   /* Ingredient shares, deepest first. Each colour marks one ingredient row of a product. */
   --share-1: #3d2e86;
-  --share-2: #5f4bd8;
-  --share-3: #a597ff;
-  --share-4: #d4ccff;
+  --share-2: #3c56d5;
+  --share-3: #8b9eff;
+  --share-4: #b1d6ff;
   --share-1-ink: #ffffff;
   --share-2-ink: #ffffff;
-  --share-3-ink: #17151f;
-  --share-4-ink: #17151f;
+  --share-3-ink: #12171b;
+  --share-4-ink: #12171b;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
@@ -72,7 +72,9 @@
   -webkit-font-smoothing: antialiased;
 }
 
-[data-portfolio] main { flex: 1; background: var(--pf-base); }
+/* Pages start behind the floating header; .page-top makes room for it. */
+[data-portfolio] main { flex: 1; margin-top: calc(var(--header-h) * -1); background: var(--pf-base); }
+[data-portfolio] .page-top { --mesh-end: var(--pf-base); --color-muted-foreground: color-mix(in srgb, var(--color-foreground) 80%, transparent); padding-top: var(--header-h); }
 [data-portfolio] main:focus { outline: none; }
 
 /* A pale lavender band for page headers and feature sections. */
@@ -86,12 +88,12 @@
     border-color: var(--color-border);
   }
 
-  /* Page and section headings: Manrope 500, tight at large sizes. Card titles use 600. The [data-portfolio] prefix outranks Tailwind's
+  /* Page and section headings: Manrope 400, tight at large sizes. Card titles use 600. The [data-portfolio] prefix outranks Tailwind's
      preflight (which resets heading weight); utility classes still override, being in a later layer. */
   [data-portfolio] :where(h1, h2) {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.03em;
+    font-weight: 400;
+    letter-spacing: -0.045em;
     color: var(--color-foreground);
     text-wrap: balance;
   }
@@ -130,18 +132,18 @@
   --pf-shadow-2: 0 1px 2px rgba(39, 28, 94, 0.05), 0 6px 12px -6px rgba(39, 28, 94, 0.1), 0 18px 40px -20px rgba(39, 28, 94, 0.26), var(--pf-highlight);
   --pf-shadow-3: 0 2px 4px -1px rgba(39, 28, 94, 0.06), 0 12px 24px -12px rgba(39, 28, 94, 0.16), 0 36px 72px -32px rgba(39, 28, 94, 0.36), var(--pf-highlight);
 
-  /* Backgrounds (kit/Backdrop.tsx). Washes are the logo's two hues: indigo-violet and orchid.
+  /* Backgrounds (kit/Backdrop.tsx). Washes are the logo's indigo and a clinical aqua.
      Strengths are set so that even two overlapping wash centres on the tint band keep text AA:
-     muted #55555d >= 5.3:1, subtle #5c5c63 >= 4.7:1 (checked 2026-11-17). */
-  --pf-base: #faf9fd;
+     muted #53565a >= 5.3:1, subtle #5a5d60 >= 4.7:1 (checked 2026-11-17). */
+  --pf-base: #f7f9fc;
   --page: var(--pf-base);
-  --page-rgb: 250 249 253;
+  --page-rgb: 247 249 252;
   --pf-focus: rgba(61, 46, 134, 0.16);
-  --pf-wash-violet: rgba(124, 104, 232, 0.1);
-  --pf-wash-orchid: rgba(196, 140, 200, 0.12);
+  --pf-wash-violet: rgba(96, 140, 240, 0.12);
+  --pf-wash-aqua: rgba(70, 195, 195, 0.13);
   --pf-wash-iris: rgba(61, 46, 134, 0.06);
-  --pf-pattern-dot: #d6cfeb;
-  --pf-pattern-line: #e7e2f3;
+  --pf-pattern-dot: #c5d5e7;
+  --pf-pattern-line: #dce6f0;
   --color-success: #17734a;
   --color-caution-bg: #fff6e0;
   --color-caution-fg: #7a4b00;
@@ -162,8 +164,8 @@
     justify-content: center;
     gap: 0.5rem;
     border-radius: 999px;
-    font-weight: 600;
-    letter-spacing: -0.005em;
+    font-weight: 500;
+    letter-spacing: -0.01em;
     white-space: nowrap;
     transition-property: background-color, border-color, color, box-shadow, transform;
     transition-duration: 220ms;
@@ -175,20 +177,11 @@
   [data-portfolio] .pf-btn svg { flex-shrink: 0; pointer-events: none; }
 
   [data-portfolio] .pf-btn-primary {
-    background: var(--color-primary);
-    color: var(--color-primary-foreground);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.16),
-      0 1px 2px rgba(23, 16, 64, 0.32),
-      0 10px 24px -12px rgba(61, 46, 134, 0.7);
+    background: var(--color-foreground);
+    color: var(--color-background);
   }
   [data-portfolio] .pf-btn-primary:hover {
-    background: var(--color-primary-hover);
-    transform: translateY(-1px);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.16),
-      0 2px 4px rgba(23, 16, 64, 0.3),
-      0 16px 32px -14px rgba(61, 46, 134, 0.8);
+    background: color-mix(in srgb, var(--color-foreground) 86%, var(--color-background));
   }
 
   [data-portfolio] .pf-btn-secondary {
@@ -214,7 +207,7 @@
   [data-portfolio] .pf-card {
     position: relative;
     border: 1px solid var(--color-border);
-    border-radius: 16px;
+    border-radius: 28px;
     background: var(--color-card);
     box-shadow: var(--pf-shadow-1);
   }
@@ -231,19 +224,17 @@
     border-color: var(--color-line-strong);
     box-shadow: var(--pf-shadow-3);
   }
-  /* A photo inside a lift card eases in slightly. */
-  [data-portfolio] .pf-card-lift .pf-card-media { transition: transform 700ms var(--ease-out-expo); }
-  [data-portfolio] .pf-card-lift:hover .pf-card-media { transform: scale(1.04); }
+  /* Photos inside these cards move through [data-med] in src/app/medicine.css. */
 
   /* Badges ----------------------------------------------------------------------------------- */
   [data-portfolio] .pf-badge {
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    height: 24px;
+    height: 26px;
     width: fit-content;
-    padding: 0 8px;
-    border-radius: 6px;
+    padding: 0 10px;
+    border-radius: 99px;
     border: 1px solid transparent;
     font-size: 12px;
     font-weight: 600;
@@ -372,48 +363,48 @@
   }
 }
 
-/* ---- Dark theme: the same roles, on a violet-black bench. Contrast on #0d0b14 / #17131f:
+/* ---- Dark theme: the same roles, on a violet-black bench. Contrast on #090d10 / #11151b:
    foreground 16:1 / 15:1, muted 9:1, subtle 7:1, primary 8.8:1; ink on primary buttons 8.8:1. ---- */
 html[data-theme='dark'] [data-portfolio] {
-  --color-background: #0d0b14;
-  --color-foreground: #f2effa;
-  --color-primary: #b3a5ff;
-  --color-primary-hover: #c9bfff;
-  --color-primary-foreground: #14101f;
-  --color-muted-foreground: #b7b1c8;
-  --color-subtle: #a39cb6;
-  --color-surface: #1b1726;
-  --color-tint: #130f1e;
-  --color-secondary: #1b1726;
-  --color-accent: #262036;
-  --color-accent-foreground: #f2effa;
-  --color-muted: #1b1726;
-  --color-border: #2c2540;
-  --color-input: #736a8c;
-  --color-card: #17131f;
-  --color-card-foreground: #f2effa;
-  --color-popover: #1b1726;
-  --color-popover-foreground: #f2effa;
+  --color-background: #090d10;
+  --color-foreground: #ebf1f9;
+  --color-primary: #9bacff;
+  --color-primary-hover: #9dcaff;
+  --color-primary-foreground: #0d1319;
+  --color-muted-foreground: #aab6c3;
+  --color-subtle: #94a2b0;
+  --color-surface: #141a20;
+  --color-tint: #0c1218;
+  --color-secondary: #141a20;
+  --color-accent: #1c242e;
+  --color-accent-foreground: #ebf1f9;
+  --color-muted: #141a20;
+  --color-border: #1f2a36;
+  --color-input: #627181;
+  --color-card: #11151b;
+  --color-card-foreground: #ebf1f9;
+  --color-popover: #141a20;
+  --color-popover-foreground: #ebf1f9;
   --color-success: #6fd3a0;
   --color-destructive: #ff9d91;
   --color-caution-bg: #33260b;
   --color-caution-fg: #f3cf82;
   --color-caution-border: #5a4518;
-  --share-1: #8f7dff;
-  --share-2: #b3a5ff;
-  --share-3: #ddd6ff;
-  --share-4: #5f4bd8;
-  --share-1-ink: #14101f;
-  --share-2-ink: #14101f;
+  --share-1: #6e87ff;
+  --share-2: #9bacff;
+  --share-3: #c1deff;
+  --share-4: #3c56d5;
+  --share-1-ink: #0d1319;
+  --share-2-ink: #0d1319;
   --share-4-ink: #ffffff;
-  --pf-base: #0d0b14;
-  --page-rgb: 13 11 20;
+  --pf-base: #090d10;
+  --page-rgb: 9 13 16;
   --pf-focus: rgba(179, 165, 255, 0.28);
-  --pf-wash-violet: rgba(124, 104, 232, 0.16);
-  --pf-wash-orchid: rgba(196, 140, 200, 0.09);
+  --pf-wash-violet: rgba(84, 118, 232, 0.16);
+  --pf-wash-aqua: rgba(60, 180, 178, 0.1);
   --pf-wash-iris: rgba(124, 104, 232, 0.12);
-  --pf-pattern-dot: #2b2440;
-  --pf-pattern-line: #1d182b;
+  --pf-pattern-dot: #1e2a36;
+  --pf-pattern-line: #141b24;
   --pf-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
   --pf-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), var(--pf-highlight);
   --pf-shadow-2: 0 14px 34px -18px rgba(0, 0, 0, 0.8), var(--pf-highlight);

@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import type { Product } from "@/data/types";
+import { MedicineFx } from "./MedicineFx";
 
 /**
  * Placeholder packshot: a branded supplement container drawn from the product's form.
@@ -65,48 +66,48 @@ function Wordmark({ x, y, size, tone, lines }: { x: number; y: number; size: num
 
 /**
  * Shows `src` (default: the product's main photo), or the drawn placeholder when there are no photos.
- * `hoverSwap` fades to the second photo while a parent `.group` is hovered.
  * Photos fill the frame edge to edge (`fit="cover"`, the default), because product shots have their own
  * studio background; `fit="contain"` shows the whole photo with padding (e.g. for cut-out PNGs).
+ * `stage` blends the photo into a lit backdrop (stage.css) instead of showing its own;
+ * `stage="bare"` leaves the backdrop to the parent, which must be the .stage-tile.
  */
 export function ProductImage({
   product,
   className,
   src = product.images[0],
   alt = product.name,
-  hoverSwap,
   priority,
   fit = "cover",
   aspect = "aspect-square",
+  stage,
+  fx,
 }: {
   product: Product;
   className?: string;
   src?: string;
   alt?: string;
-  hoverSwap?: boolean;
   priority?: boolean;
   fit?: "contain" | "cover";
   /** Tailwind aspect-ratio class for the frame. */
   aspect?: string;
+  stage?: boolean | "bare";
+  /** Adds the hover art (MedicineFx); the card around it needs data-med. */
+  fx?: boolean;
 }) {
   if (src) {
-    const second = hoverSwap ? product.images[1] : undefined;
-    const imgClass = fit === "cover" ? "size-full object-cover" : "size-full object-contain p-4";
+    const imgClass = clsx("size-full", fit === "cover" ? "object-cover" : "object-contain p-4", stage && "stage-photo");
     return (
-      <div className={clsx("relative w-full overflow-hidden rounded-xl bg-tile", aspect, className)}>
+      <div className={clsx("relative w-full overflow-hidden", !className?.includes("rounded-") && "rounded-xl", stage === "bare" ? "" : stage ? "stage-tile" : "bg-tile", aspect, className)}>
         {/* eslint-disable-next-line @next/next/no-img-element -- uploads and admin-provided URLs on any host */}
-        <img src={src} alt={alt} className={clsx(imgClass, second && "transition-opacity duration-500 group-hover:opacity-0")} loading={priority ? "eager" : "lazy"} />
-        {second && (
-          // eslint-disable-next-line @next/next/no-img-element -- see above
-          <img src={second} alt="" aria-hidden className={clsx("absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100", imgClass)} loading="lazy" />
-        )}
+        <img src={src} alt={alt} className={imgClass} loading={priority ? "eager" : "lazy"} />
+        {fx && <MedicineFx form={product.form} />}
       </div>
     );
   }
   const tone = tones[hash(product.name) % tones.length];
   const id = `sh-${product.id}`;
   return (
-    <div className={clsx("relative w-full overflow-hidden rounded-xl bg-tile", aspect, className)}>
+    <div className={clsx("relative w-full overflow-hidden", !className?.includes("rounded-") && "rounded-xl", stage ? "stage-tile" : "bg-tile", aspect, className)}>
       <svg viewBox="0 0 200 200" className="size-full" role="img" aria-label={product.name}>
         <defs>
           <linearGradient id={id} x1="0" x2="1">
@@ -118,6 +119,7 @@ export function ProductImage({
         <ellipse cx="100" cy="172" rx="56" ry="6" fill="#221f2a" opacity=".12" />
         <Container form={product.form} tone={tone} sheen={`url(#${id})`} lines={labelLines(product.name)} />
       </svg>
+      {fx && <MedicineFx form={product.form} />}
     </div>
   );
 }

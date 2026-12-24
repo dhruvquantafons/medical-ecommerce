@@ -6,7 +6,7 @@ import { Skeleton } from '@/components/portfolio/kit';
 export default function CatalogLoading() {
   return (
     <div role="status" aria-label="Loading the product catalog">
-      <section className="bg-tint">
+      <section className="mesh page-top">
         <Container className="pt-16 pb-12 md:pt-24 md:pb-16">
           <Skeleton className="h-12 w-72 max-w-full md:h-16 md:w-[460px]" />
           <Skeleton className="mt-6 h-5 w-[560px] max-w-full" />
@@ -15,9 +15,9 @@ export default function CatalogLoading() {
       </section>
       <div className="border-y border-border bg-card">
         <Container className="flex flex-wrap gap-3 py-3">
-          <Skeleton className="h-11 w-full rounded-[10px] lg:w-80" />
-          <Skeleton className="h-11 w-72 rounded-xl" />
-          <Skeleton className="h-11 w-44 rounded-[10px]" />
+          <Skeleton className="h-11 w-full rounded-full lg:w-80" />
+          <Skeleton className="h-11 w-72 rounded-full" />
+          <Skeleton className="h-11 w-44 rounded-full" />
         </Container>
       </div>
       <Container className="pt-6 pb-20">

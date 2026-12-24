@@ -45,7 +45,7 @@ export function Modal({
         onClick={(e) => e.stopPropagation()}
         className={clsx(
           "flex flex-col bg-card shadow-xl",
-          side ? "drawer-in h-full w-[85%] max-w-sm" : "dialog-in max-h-[90vh] w-full max-w-md rounded-2xl",
+          side ? "drawer-in h-full w-[85%] max-w-sm rounded-r-[2rem]" : "dialog-in max-h-[90vh] w-full max-w-md rounded-[2rem]",
         )}
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">

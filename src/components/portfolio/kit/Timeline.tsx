@@ -74,7 +74,7 @@ function TimelineEntry({ item, index, total }: { item: TimelineItem; index: numb
           )}
           <div className="min-w-0">
             {item.meta && <p className="mb-1 font-mono text-[12px] text-subtle">{item.meta}</p>}
-            <h3 className="font-display text-[20px] leading-[1.2] font-semibold tracking-[-0.025em] sm:text-[22px]">{item.title}</h3>
+            <h3 className="font-display text-[20px] leading-[1.2] font-medium tracking-[-0.025em] sm:text-[22px]">{item.title}</h3>
             <div className="mt-2.5 text-[16px] leading-[1.6] text-muted-foreground">{item.body}</div>
           </div>
         </div>

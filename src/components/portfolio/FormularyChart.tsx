@@ -49,7 +49,7 @@ export function FormularyChart({ items }: { items: CatalogItem[] }) {
               <button
                 type="button"
                 onClick={() => openItem(item)}
-                className="rounded-sm text-left font-display text-[16px] font-semibold tracking-[-0.02em] text-foreground underline-offset-4 hover:underline"
+                className="rounded-sm text-left font-display text-[16px] font-medium tracking-[-0.02em] text-foreground underline-offset-4 hover:underline"
               >
                 {item.name}
               </button>

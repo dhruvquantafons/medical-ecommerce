@@ -7,7 +7,7 @@ import type { Employee } from '@/lib/employees';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../ui/dialog';
 import { Container, Section } from '../site';
 import { BRAND, CONTACT_HREF } from '../copy';
-import { Backdrop, Badge, Card, Reveal } from '../kit';
+import { Badge, Card, Reveal } from '../kit';
 
 /*
   Team (changeui.md, Problem 17). People come from Admin -> Employees.
@@ -28,20 +28,12 @@ export function TeamPage({ members }: { members: Employee[] }) {
 
   return (
     <>
-      <section aria-labelledby="pf-page-title" className="relative isolate overflow-hidden">
-        <Backdrop
-          washes={[{ at: 'tr', color: 'orchid', size: 0.6 }, { at: 'bl', color: 'violet', size: 0.5 }]}
-          pattern="dots"
-          patternFrom="tl"
-          motif={['a', 'c']}
-          motifOpacity={0.7}
-          particles
-        />
+      <section aria-labelledby="pf-page-title" className="mesh page-top">
         <Container className="pt-16 pb-14 md:pt-24 md:pb-20">
           <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-2 lg:gap-16">
             <h1
               id="pf-page-title"
-              className="pf-rise text-[56px] leading-[0.95] tracking-[-0.045em] sm:text-[72px] lg:text-[104px]"
+              className="pf-rise text-[56px] leading-[0.95] font-light tracking-[-0.06em] sm:text-[72px] lg:text-[104px]"
               style={rise(0)}
             >
               Team
@@ -57,11 +49,11 @@ export function TeamPage({ members }: { members: Employee[] }) {
         tone="tint"
         curveFrom="default"
         className="md:py-24"
-        backdrop={{ washes: [{ at: 'r', color: 'violet', size: 0.5 }, { at: 'bl', color: 'orchid', size: 0.45 }], pattern: 'grid', patternFrom: 'top' }}
+        backdrop={{ washes: [{ at: 'r', color: 'violet', size: 0.5 }, { at: 'bl', color: 'aqua', size: 0.45 }], pattern: 'grid', patternFrom: 'top' }}
       >
         <h2 className="sr-only">Team members</h2>
         {members.length === 0 ? (
-          <Card className="rounded-[20px] px-6 py-14 text-center text-muted-foreground">Team profiles will appear here soon.</Card>
+          <Card className="rounded-[2.25rem] px-6 py-14 text-center text-muted-foreground">Team profiles will appear here soon.</Card>
         ) : (
           <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3 lg:gap-y-14">
             {members.map((m, i) => (
@@ -73,7 +65,7 @@ export function TeamPage({ members }: { members: Employee[] }) {
         )}
 
         <Reveal>
-          <Card className="mt-20 flex flex-col items-start justify-between gap-4 rounded-[20px] px-6 py-6 sm:flex-row sm:items-center sm:px-8">
+          <Card className="mt-20 flex flex-col items-start justify-between gap-4 rounded-[2.25rem] px-6 py-6 sm:flex-row sm:items-center sm:px-8">
             <p className="text-[17px] text-foreground">
               To reach the team, use the{' '}
               <Link href={CONTACT_HREF} className="rounded-sm font-semibold text-primary underline underline-offset-4">
@@ -109,7 +101,7 @@ export function TeamPage({ members }: { members: Employee[] }) {
               <div className="p-6 sm:p-8">
                 <DialogHeader className="gap-3 pr-10 text-left">
                   <Badge tone="brand">{selected.role}</Badge>
-                  <DialogTitle className="font-display text-[34px] leading-[1.05] font-semibold tracking-[-0.035em] sm:text-[40px]">{selected.name}</DialogTitle>
+                  <DialogTitle className="font-display text-[34px] leading-[1.05] font-medium tracking-[-0.035em] sm:text-[40px]">{selected.name}</DialogTitle>
                 </DialogHeader>
                 <DialogDescription className="mt-4 whitespace-pre-line text-[16px] leading-[1.65] text-foreground">{selected.bio}</DialogDescription>
               </div>
@@ -130,7 +122,7 @@ function MemberCard({ member: m, onOpen }: { member: Employee; onOpen: () => voi
   const hasBio = m.bio.trim().length > 0;
 
   const portrait = (
-    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[20px] border border-border bg-surface shadow-[var(--pf-shadow-1)] transition-shadow duration-500 ease-[var(--ease-out-expo)] group-hover:shadow-[var(--pf-shadow-3)] group-focus-visible:shadow-[var(--pf-shadow-3)]">
+    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2.25rem] border border-border bg-surface shadow-[var(--pf-shadow-1)] transition-shadow duration-500 ease-[var(--ease-out-expo)] group-hover:shadow-[var(--pf-shadow-3)] group-focus-visible:shadow-[var(--pf-shadow-3)]">
       {m.photoUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -152,7 +144,7 @@ function MemberCard({ member: m, onOpen }: { member: Employee; onOpen: () => voi
       {hasBio && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-2 bottom-2 hidden translate-y-3 rounded-[14px] bg-card/95 p-4 opacity-0 shadow-[var(--pf-shadow-2)] transition-[opacity,transform] duration-400 ease-[var(--ease-out-expo)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 sm:block"
+          className="pointer-events-none absolute inset-x-2 bottom-2 hidden translate-y-3 rounded-[1.75rem] bg-card/95 p-4 opacity-0 shadow-[var(--pf-shadow-2)] transition-[opacity,transform] duration-400 ease-[var(--ease-out-expo)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 sm:block"
         >
           <p className="text-[13px] font-semibold text-primary">{m.role}</p>
           <p className="mt-1.5 line-clamp-3 text-[14px] leading-[1.5] text-foreground">{m.bio}</p>
@@ -163,7 +155,7 @@ function MemberCard({ member: m, onOpen }: { member: Employee; onOpen: () => voi
 
   const caption = (
     <div className="mt-4 border-t border-foreground/70 pt-3">
-      <h3 className="font-display text-[20px] leading-[1.1] font-semibold tracking-[-0.03em] text-foreground sm:text-[24px] md:text-[26px]">{m.name}</h3>
+      <h3 className="font-display text-[20px] leading-[1.1] font-medium tracking-[-0.03em] text-foreground sm:text-[24px] md:text-[26px]">{m.name}</h3>
       <p className="mt-1.5 text-[15px] text-muted-foreground sm:text-[16px]">{m.role}</p>
     </div>
   );
@@ -178,7 +170,7 @@ function MemberCard({ member: m, onOpen }: { member: Employee; onOpen: () => voi
   }
 
   return (
-    <button type="button" onClick={onOpen} className="group block w-full rounded-[20px] text-left">
+    <button type="button" onClick={onOpen} className="group block w-full rounded-[2.25rem] text-left">
       {portrait}
       {caption}
       <span className="mt-2 inline-flex items-center gap-1 text-[14px] font-semibold text-primary">
