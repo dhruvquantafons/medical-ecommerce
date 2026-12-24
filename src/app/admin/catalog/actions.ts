@@ -55,6 +55,13 @@ const CATEGORIES = ["Prescription (Rx)", "Over-The-Counter (OTC)", "Biotech Form
 const DOSE_FORMS = ["Capsule", "Tablet", "Syrup", "Injectable", "Ointment"] as const;
 const AVAILABILITIES = ["In Stock", "Prescription Required", "Limited Batch"] as const;
 
+/** A file on this site (/portfolio/assets/pack.jpg) or a full http(s) address. */
+function isImageAddress(value: string) {
+  if (/[\s\\]/.test(value)) return false;
+  if (value.startsWith("/")) return !value.startsWith("//");
+  return /^https?:\/\//i.test(value) && URL.canParse(value);
+}
+
 const catalogInput = z.object({
   name: z.string().trim().min(2, "Enter a name").max(160),
   brand: z.string().trim().min(1, "Enter the brand").max(160),
@@ -69,7 +76,7 @@ const catalogInput = z.object({
   priceEstimate: z.string().trim().max(40).default(""),
   availability: z.enum(AVAILABILITIES).default("In Stock"),
   imageUrl: z.string().trim().max(2000).optional().transform((v) => v || null).pipe(
-    z.string().url("Enter a valid URL").nullable(),
+    z.string().refine(isImageAddress, "Enter a path such as /portfolio/assets/synspas.jpg, or a full https:// address").nullable(),
   ),
   imageGradient: z.string().trim().max(500).default(""),
   molecularFormula: z.string().trim().max(300).default(""),
