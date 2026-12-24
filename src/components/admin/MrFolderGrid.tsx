@@ -53,7 +53,7 @@ export function MrFolderGrid({
                   <EyeOff className="size-2.5" /> Hidden
                 </span>
               )}
-              <span className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-semibold text-ink shadow-sm">
+              <span className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-full bg-card/95 px-2 py-0.5 text-[10px] font-semibold text-ink shadow-sm">
                 <Images className="size-3 text-brand-600" />
                 {countLabel}
               </span>

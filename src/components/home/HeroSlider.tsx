@@ -111,16 +111,16 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
             )}
           >
             <p className="text-xs font-medium tracking-[0.2em] uppercase md:text-sm">{s.eyebrow}</p>
-            <h1 className="display mt-4 max-w-3xl text-4xl text-balance sm:text-5xl lg:text-6xl">
-              {s.title} <em className="text-accent">{s.emphasis}</em>
+            <h1 className="display mt-4 max-w-3xl text-4xl text-balance sm:text-6xl lg:text-7xl">
+              {s.title} <em className="text-lavender">{s.emphasis}</em>
             </h1>
             <Link
               href={s.href}
               data-hero-cta
-              className="mt-8 inline-flex items-center gap-3 rounded-full bg-accent py-1.5 pr-1.5 pl-5 text-[15px] font-semibold text-brand-800 transition hover:bg-accent-strong"
+              className="mt-8 inline-flex items-center gap-3 rounded-full bg-lavender py-1.5 pr-1.5 pl-5 text-[15px] font-semibold text-[#2a1f66] transition hover:bg-white"
             >
               {s.cta}
-              <span className="grid size-8 place-items-center rounded-full bg-ink text-white">
+              <span className="grid size-8 place-items-center rounded-full bg-[#2a1f66] text-white">
                 <ArrowRight className="size-4" />
               </span>
             </Link>
@@ -152,10 +152,10 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
           <span className="relative h-px w-28 bg-white/35" aria-hidden>
             <span className="absolute inset-y-0 bg-white transition-all duration-500" style={{ width: `${100 / slides.length}%`, left: `${(index * 100) / slides.length}%` }} />
           </span>
-          <button type="button" aria-label="Previous slide" onClick={() => go(-1)} className="grid size-8 place-items-center rounded-full hover:bg-white/15">
+          <button type="button" aria-label="Previous slide" onClick={() => go(-1)} className="grid size-11 place-items-center rounded-full hover:bg-white/15">
             <ChevronLeft className="size-5" />
           </button>
-          <button type="button" aria-label="Next slide" onClick={() => go(1)} className="-ml-3 grid size-8 place-items-center rounded-full hover:bg-white/15">
+          <button type="button" aria-label="Next slide" onClick={() => go(1)} className="-ml-3 grid size-11 place-items-center rounded-full hover:bg-white/15">
             <ChevronRight className="size-5" />
           </button>
         </div>

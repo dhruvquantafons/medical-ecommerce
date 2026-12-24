@@ -56,7 +56,7 @@ export function AddressForm({
           onChange={set(k)}
           aria-invalid={!!err}
           aria-describedby={err ? `${id}-error` : undefined}
-          className={clsx("h-10 w-full rounded-lg border px-3 text-sm outline-none focus:border-brand-500", err ? "border-red-400" : "border-line")}
+          className={clsx("h-11 w-full rounded-lg border px-3 text-sm outline-none focus:border-brand-500", err ? "border-red-400" : "border-line")}
           {...props}
         />
         {err && <span id={`${id}-error`} className="mt-1 block text-xs text-red-600">{err}</span>}
@@ -92,7 +92,7 @@ export function AddressForm({
               type="button"
               key={l}
               onClick={() => setF((p) => ({ ...p, label: l }))}
-              className={clsx("h-10 flex-1 rounded-lg border text-sm font-medium", f.label === l ? "border-brand-600 bg-brand-50 text-brand-700" : "border-line")}
+              className={clsx("h-11 flex-1 rounded-lg border text-sm font-medium", f.label === l ? "border-brand-600 bg-brand-50 text-brand-700" : "border-line")}
             >
               {l}
             </button>

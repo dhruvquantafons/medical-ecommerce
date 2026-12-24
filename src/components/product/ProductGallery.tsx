@@ -47,7 +47,7 @@ export function ProductGallery({ product }: { product: Product }) {
             onClick={() => go(index + dir)}
             aria-label={label}
             className={clsx(
-              "absolute top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ink shadow-sm transition hover:bg-white md:opacity-0 md:group-hover/main:opacity-100 md:focus-visible:opacity-100",
+              "absolute top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-card/90 text-ink shadow-sm transition hover:bg-card md:opacity-0 md:group-hover/main:opacity-100 md:focus-visible:opacity-100",
               pos,
             )}
           >

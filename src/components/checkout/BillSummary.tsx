@@ -15,7 +15,7 @@ function Row({ label, value, className = "" }: { label: ReactNode; value: ReactN
 export function BillSummary({ bill, children }: { bill: Bill; children?: ReactNode }) {
   const toFree = site.freeDeliveryAbove - bill.subtotal;
   return (
-    <div className="rounded-2xl border border-line bg-white p-6">
+    <div className="rounded-2xl border border-line bg-card p-6">
       <h2 className="display text-2xl">Order summary</h2>
       <div className="mt-4 space-y-2.5 text-ink/80">
         <Row label={`Subtotal · ${bill.itemCount} item${bill.itemCount === 1 ? "" : "s"}`} value={formatPrice(bill.mrpTotal)} />

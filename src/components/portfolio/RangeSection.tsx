@@ -5,7 +5,10 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Label, Section, SectionHeading, type Tone } from './site';
-import type { BackdropProps } from './kit';
+import { Reveal, type BackdropProps } from './kit';
+import { useInChapter } from './chapter-context';
+import { Track } from '../motion/Track';
+import { order } from '../motion/order';
 
 export interface RangeTile {
   name: string;
@@ -38,32 +41,33 @@ export function RangeSection({
   showAboutLink?: boolean;
 }) {
   const [active, setActive] = useState(0);
+  const inChapter = useInChapter();
   if (tiles.length === 0) return null;
   const current = tiles[Math.min(active, tiles.length - 1)];
 
   return (
     <Section id="range" labelledBy="pf-range-title" tone={tone} curveFrom={curveFrom} backdrop={backdrop}>
-      <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-2 lg:gap-16">
+      <Reveal className="grid grid-cols-1 items-end gap-6 lg:grid-cols-2 lg:gap-16">
         <SectionHeading id="pf-range-title" title="What we make" />
         <p className="max-w-[44ch] text-[18px] leading-[1.6] text-muted-foreground md:text-[20px] lg:justify-self-end">
           Our formulations by therapeutic area. Each area opens its products, photographed as they are sold.
         </p>
-      </div>
+      </Reveal>
 
-      <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
-        <ul className="border-t border-foreground/70">
+      <div className={cn('grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16', inChapter ? 'glass mt-10 rounded-[28px] p-5 sm:p-8 lg:p-10' : 'mt-14')}>
+        <Track kind="enter" as="ul" className={cn(!inChapter && 'border-t border-foreground/70')}>
           {tiles.map((t, i) => (
-            <li key={t.href} className="border-b border-border">
+            <li key={t.href} className="rise border-b border-border last:border-b-0" style={order(i * 1.6)}>
               <Link
                 href={t.href}
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
-                className="group grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-4 rounded-sm py-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-8 lg:py-6"
+                className="group grid transition-[padding] duration-500 ease-[var(--ease-out-expo)] lg:hover:pl-3 lg:focus-visible:pl-3 grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-4 rounded-sm py-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-8 lg:py-6"
               >
-                <div className="aspect-square overflow-hidden rounded-lg border border-border bg-white lg:hidden">
+                <div className="aspect-square overflow-hidden rounded-lg border border-border bg-card lg:hidden">
                   {t.image && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={t.image.src} alt="" loading="lazy" className={cn('size-full', t.image.fit === 'contain' ? 'object-contain p-2' : 'object-cover')} />
+                    <img src={t.image.src} alt="" loading="lazy" className={cn('size-full', t.image.fit === 'contain' ? 'object-cover' : 'object-cover')} />
                   )}
                 </div>
                 <div className="min-w-0">
@@ -88,12 +92,12 @@ export function RangeSection({
               </Link>
             </li>
           ))}
-        </ul>
+        </Track>
 
         {/* Pack preview for the current row (decorative: the row link carries the name). */}
         <div className="hidden lg:block" aria-hidden="true">
           <div className="sticky top-24">
-            <div className="relative aspect-square overflow-hidden rounded-2xl border border-border bg-white">
+            <div className="relative aspect-square overflow-hidden rounded-2xl border border-border bg-tile">
               {tiles.map((t, i) =>
                 t.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -103,9 +107,9 @@ export function RangeSection({
                     alt=""
                     loading="lazy"
                     className={cn(
-                      'absolute inset-0 size-full transition-opacity duration-300',
-                      t.image.fit === 'contain' ? 'object-contain p-10' : 'object-cover',
-                      i === active ? 'opacity-100' : 'opacity-0',
+                      'absolute inset-0 size-full transition-[opacity,scale] duration-700 ease-[var(--ease-out-expo)]',
+                      t.image.fit === 'contain' ? 'object-cover' : 'object-cover',
+                      i === active ? 'scale-100 opacity-100' : 'scale-[1.06] opacity-0',
                     )}
                   />
                 ) : null,

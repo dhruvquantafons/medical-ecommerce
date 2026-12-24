@@ -18,9 +18,9 @@ export function QuantityStepper({
   /** Stretch to the full width of the container. */
   block?: boolean;
 }) {
-  const h = size === "lg" ? "h-12" : "h-9";
+  const h = size === "lg" ? "h-12" : "h-11";
   return (
-    <div className={clsx("items-center justify-between overflow-hidden rounded-full border border-brand-800/20 bg-white", block ? "flex w-full" : "inline-flex", h)}>
+    <div className={clsx("items-center justify-between overflow-hidden rounded-full border border-brand-800/20 bg-card", block ? "flex w-full" : "inline-flex", h)}>
       <button aria-label="Decrease quantity" onClick={() => onChange(qty - 1)} className="grid h-full w-10 place-items-center text-brand-800 hover:bg-brand-50">
         <Minus className="size-4" />
       </button>
@@ -92,7 +92,7 @@ export function AddToCart({
   }
 
   if (variant === "card") {
-    if (!inStock) return <span className={clsx("inline-flex h-10 items-center rounded-full bg-gray-100 px-4 text-xs font-semibold text-muted", className)}>Out of stock</span>;
+    if (!inStock) return <span className={clsx("inline-flex h-11 items-center rounded-full bg-gray-100 px-4 text-xs font-semibold text-muted", className)}>Out of stock</span>;
     if (inCart > 0) return <QuantityStepper qty={inCart} onChange={(n) => setQty(productId, n)} />;
     return (
       <button
@@ -100,7 +100,7 @@ export function AddToCart({
         onClick={addOne}
         aria-label={`Add ${productName} to cart`}
         className={clsx(
-          "inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full bg-brand-gradient px-3.5 text-sm font-semibold text-white transition hover:bg-brand-gradient-strong active:scale-95 sm:px-4",
+          "inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-brand-gradient px-3.5 text-sm font-semibold text-white transition hover:bg-brand-gradient-strong active:scale-95 sm:px-4",
           className,
         )}
       >

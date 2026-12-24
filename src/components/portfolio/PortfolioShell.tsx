@@ -7,7 +7,7 @@ import { parseSalts } from '@/lib/catalog-item-types';
 import type { Category } from '@/data/types';
 import { cn } from '@/lib/utils';
 import { Navbar } from './Navbar';
-import { PortfolioFooter } from './PortfolioFooter';
+import { SiteFooter } from '@/components/layout/SiteFooter';
 import { ItemDialog } from './ItemDialog';
 import { PortfolioContext } from './PortfolioContext';
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from './ui/command';
@@ -40,7 +40,7 @@ export function PortfolioShell({ children, items, collections, fontClassName }: 
           </a>
           <Navbar onSearchClick={openSearch} />
           <main id="main" tabIndex={-1}>{children}</main>
-          <PortfolioFooter collections={collections} />
+          <SiteFooter categories={collections} />
 
           <ItemDialog item={selectedItem} onClose={() => setSelectedItem(null)} />
 

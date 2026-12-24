@@ -49,7 +49,7 @@ export function SectionNav({ items, label = 'On this page' }: { items: { id: str
     <nav
       data-section-nav
       aria-label={label}
-      className="sticky top-14 z-30 border-b border-border bg-white md:top-16"
+      className="sticky top-[var(--header-top)] z-30 border-b border-border bg-card"
     >
       <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6">
         <ul className="pf-no-scrollbar relative -mx-1 flex gap-1 overflow-x-auto py-2">
@@ -62,14 +62,14 @@ export function SectionNav({ items, label = 'On this page' }: { items: { id: str
                   onClick={e => go(e, item.id)}
                   aria-current={isActive ? 'location' : undefined}
                   className={cn(
-                    'relative flex h-9 items-center rounded-lg px-3.5 text-[14px] font-semibold whitespace-nowrap transition-colors duration-200',
+                    'relative flex h-11 items-center lg:h-9 rounded-lg px-3.5 text-[14px] font-semibold whitespace-nowrap transition-colors duration-200',
                     isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="pf-section-nav-pill"
-                      className="absolute inset-0 rounded-lg bg-[#efebfd]"
+                      className="absolute inset-0 rounded-lg bg-wash"
                       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                     />
                   )}

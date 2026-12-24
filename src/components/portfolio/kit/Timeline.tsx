@@ -51,8 +51,8 @@ function TimelineEntry({ item, index, total }: { item: TimelineItem; index: numb
           className={cn(
             'grid size-12 place-items-center rounded-full border font-mono text-[14px] font-medium transition-[background-color,border-color,color,box-shadow] duration-500 ease-[var(--ease-out-expo)]',
             reached
-              ? 'border-primary bg-primary text-white shadow-[0_6px_16px_-6px_rgba(61,46,134,0.6)]'
-              : 'border-[#d3cee2] bg-white text-muted-foreground',
+              ? 'border-primary bg-primary text-primary-foreground shadow-[0_6px_16px_-6px_rgba(61,46,134,0.6)]'
+              : 'border-line-strong bg-card text-muted-foreground',
           )}
         >
           <span aria-hidden="true">{index + 1}</span>
@@ -62,12 +62,12 @@ function TimelineEntry({ item, index, total }: { item: TimelineItem; index: numb
         </span>
       </div>
 
-      <div className="group pf-card p-5 transition-[border-color,box-shadow] duration-300 ease-[var(--ease-out-expo)] hover:border-[#d3cee2] hover:shadow-[var(--pf-shadow-2)] sm:p-7">
+      <div className="group pf-card p-5 transition-[border-color,box-shadow] duration-300 ease-[var(--ease-out-expo)] hover:border-line-strong hover:shadow-[var(--pf-shadow-2)] sm:p-7">
         <div className="flex flex-col items-start gap-3 sm:flex-row sm:gap-4">
           {Icon && (
             <span
               aria-hidden="true"
-              className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#efebfd] text-primary transition-[background-color,color] duration-300 group-hover:bg-primary group-hover:text-white"
+              className="grid size-11 shrink-0 place-items-center rounded-xl bg-wash text-primary transition-[background-color,color] duration-300 group-hover:bg-primary group-hover:text-primary-foreground"
             >
               <Icon className="size-[22px]" strokeWidth={1.6} />
             </span>

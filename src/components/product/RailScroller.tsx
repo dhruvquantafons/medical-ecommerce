@@ -32,7 +32,7 @@ export function RailScroller({ children, label }: { children: ReactNode; label: 
 
   const scroll = (dir: number) => ref.current?.scrollBy({ left: dir * ref.current.clientWidth * 0.8, behavior: "smooth" });
   const scrollable = state.visible < 0.999;
-  const btn = "grid size-11 place-items-center rounded-full border border-ink/15 bg-white text-ink transition hover:border-ink disabled:opacity-30 disabled:hover:border-ink/15";
+  const btn = "grid size-11 place-items-center rounded-full border border-ink/15 bg-card text-ink transition hover:border-ink disabled:opacity-30 disabled:hover:border-ink/15";
 
   return (
     <div>

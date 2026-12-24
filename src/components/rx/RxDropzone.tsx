@@ -64,7 +64,7 @@ export function RxDropzone({ onAdded, compact }: { onAdded?: (p: Prescription) =
         className={clsx(
           "flex w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed text-center transition-colors",
           compact ? "p-5" : "p-10",
-          drag ? "border-brand-500 bg-brand-50" : "border-brand-200 bg-white hover:border-brand-500 hover:bg-brand-50/50",
+          drag ? "border-brand-500 bg-brand-50" : "border-brand-200 bg-card hover:border-brand-500 hover:bg-brand-50/50",
         )}
       >
         <ImagePlus className={clsx("text-brand-600", compact ? "size-8" : "size-12", uploading && "animate-pulse")} />
@@ -84,7 +84,7 @@ export function RxDropzone({ onAdded, compact }: { onAdded?: (p: Prescription) =
 export function RxThumb({ rx, onRemove }: { rx: Prescription; onRemove?: () => void }) {
   const isImage = rx.type.startsWith("image/");
   return (
-    <div className="relative overflow-hidden rounded-lg border border-line bg-white">
+    <div className="relative overflow-hidden rounded-lg border border-line bg-card">
       <div className="grid aspect-[3/4] place-items-center bg-gray-50">
         {isImage ? (
           // eslint-disable-next-line @next/next/no-img-element -- authenticated file route, not optimisable
@@ -98,7 +98,7 @@ export function RxThumb({ rx, onRemove }: { rx: Prescription; onRemove?: () => v
         <p className="text-[11px] text-muted">{new Date(rx.uploadedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</p>
       </div>
       {onRemove && (
-        <button type="button" onClick={onRemove} aria-label={`Delete ${rx.name}`} className="absolute top-1.5 right-1.5 rounded-full bg-white/90 p-1.5 text-red-600 shadow hover:bg-white">
+        <button type="button" onClick={onRemove} aria-label={`Delete ${rx.name}`} className="absolute top-1.5 right-1.5 rounded-full bg-card/90 p-1.5 text-red-600 shadow hover:bg-card">
           <Trash2 className="size-3.5" />
         </button>
       )}

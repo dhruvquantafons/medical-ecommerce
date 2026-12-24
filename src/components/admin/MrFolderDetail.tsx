@@ -216,7 +216,7 @@ export function MrFolderDetail({ detail }: { detail: MrFolderDetailData }) {
         onDrop={onDropZone}
         className={clsx(
           "card mb-6 border-2 border-dashed p-6 text-center transition",
-          dropActive ? "border-brand-500 bg-brand-50" : "border-line bg-white",
+          dropActive ? "border-brand-500 bg-brand-50" : "border-line bg-card",
         )}
       >
         <div className="mx-auto flex max-w-lg flex-col items-center gap-2">
@@ -294,7 +294,7 @@ export function MrFolderDetail({ detail }: { detail: MrFolderDetailData }) {
                         type="button"
                         onClick={() => setPreviewPage(page)}
                         aria-label={`Preview page ${index + 1}`}
-                        className="grid size-6 place-items-center rounded-full bg-white/95 text-gray-700 shadow hover:text-brand-700"
+                        className="grid size-6 place-items-center rounded-full bg-card/95 text-gray-700 shadow hover:text-brand-700"
                       >
                         <Maximize2 className="size-3" />
                       </button>
@@ -303,7 +303,7 @@ export function MrFolderDetail({ detail }: { detail: MrFolderDetailData }) {
                         disabled={pending}
                         onClick={() => void removePage(page, index)}
                         aria-label={`Remove page ${index + 1}`}
-                        className="grid size-6 place-items-center rounded-full bg-white/95 text-gray-700 shadow hover:text-red-600 disabled:opacity-40"
+                        className="grid size-6 place-items-center rounded-full bg-card/95 text-gray-700 shadow hover:text-red-600 disabled:opacity-40"
                       >
                         <Trash2 className="size-3" />
                       </button>
@@ -334,7 +334,7 @@ export function MrFolderDetail({ detail }: { detail: MrFolderDetailData }) {
                           disabled={index === 0 || pending}
                           onClick={() => void movePage(index, index - 1)}
                           aria-label={`Move page ${index + 1} left`}
-                          className="grid size-6 place-items-center rounded-lg border border-line bg-white hover:border-brand-500 disabled:opacity-30"
+                          className="grid size-6 place-items-center rounded-lg border border-line bg-card hover:border-brand-500 disabled:opacity-30"
                         >
                           <ChevronLeft className="size-3" />
                         </button>
@@ -343,7 +343,7 @@ export function MrFolderDetail({ detail }: { detail: MrFolderDetailData }) {
                           disabled={index === pages.length - 1 || pending}
                           onClick={() => void movePage(index, index + 1)}
                           aria-label={`Move page ${index + 1} right`}
-                          className="grid size-6 place-items-center rounded-lg border border-line bg-white hover:border-brand-500 disabled:opacity-30"
+                          className="grid size-6 place-items-center rounded-lg border border-line bg-card hover:border-brand-500 disabled:opacity-30"
                         >
                           <ChevronRight className="size-3" />
                         </button>

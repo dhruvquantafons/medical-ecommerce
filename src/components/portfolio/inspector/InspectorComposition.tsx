@@ -82,12 +82,12 @@ export function InspectorComposition({ salts, productName }: { salts: ActiveSalt
                   aria-pressed={view === v}
                   onClick={() => setView(v)}
                   className={cn(
-                    'relative h-8 rounded-[9px] px-3.5 text-[14px] font-semibold transition-colors duration-200',
+                    'relative h-11 lg:h-8 rounded-[9px] px-3.5 text-[14px] font-semibold transition-colors duration-200',
                     view === v ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
                   {view === v && (
-                    <motion.span layoutId={`${uid}-view`} className="absolute inset-0 rounded-[9px] bg-white shadow-[var(--pf-shadow-1)]" transition={{ duration: reduce ? 0 : 0.3, ease: EASE }} />
+                    <motion.span layoutId={`${uid}-view`} className="absolute inset-0 rounded-[9px] bg-card shadow-[var(--pf-shadow-1)]" transition={{ duration: reduce ? 0 : 0.3, ease: EASE }} />
                   )}
                   <span className="relative">{v === 'bar' ? 'Bar' : 'Donut'}</span>
                 </button>
@@ -142,7 +142,7 @@ export function InspectorComposition({ salts, productName }: { salts: ActiveSalt
                       onMouseLeave={() => setHovered(null)}
                       onFocus={() => setHovered(row.index)}
                       onBlur={() => setHovered(null)}
-                      className={cn('align-top transition-colors duration-200', !isOpen && 'border-b border-border', active ? 'bg-[#f5f3fc]' : 'bg-transparent')}
+                      className={cn('align-top transition-colors duration-200', !isOpen && 'border-b border-border', active ? 'bg-row' : 'bg-transparent')}
                     >
                       <th scope="row" className="py-3 pr-4 pl-2 font-normal">
                         <button
@@ -184,7 +184,7 @@ export function InspectorComposition({ salts, productName }: { salts: ActiveSalt
                       <td className="py-3 pr-2 text-right font-mono text-[14px] font-medium whitespace-nowrap text-foreground">{row.amount}</td>
                     </motion.tr>
                     {isOpen && (
-                      <tr className={cn('border-b border-border transition-colors duration-200', active ? 'bg-[#f5f3fc]' : 'bg-transparent')}>
+                      <tr className={cn('border-b border-border transition-colors duration-200', active ? 'bg-row' : 'bg-transparent')}>
                         <td colSpan={shares ? 4 : 3} className="p-0">
                           <motion.div
                             id={panelId}
@@ -255,7 +255,7 @@ function SortHeader({ label, k, sort, onSort, align = 'left', className }: { lab
         type="button"
         onClick={() => onSort(k)}
         className={cn(
-          'inline-flex h-8 items-center gap-1.5 rounded-md px-1.5 transition-colors hover:bg-accent hover:text-foreground',
+          'inline-flex h-11 lg:h-8 items-center gap-1.5 rounded-md px-1.5 transition-colors hover:bg-accent hover:text-foreground',
           align === 'right' ? '-mr-1.5 flex-row-reverse' : '-ml-1.5',
           active && 'text-primary',
         )}
@@ -324,11 +324,11 @@ function ShareBarInteractive({ rows, hovered, onHover, productName }: ChartProps
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
-            className="pointer-events-none absolute bottom-full z-10 mb-2 -translate-x-1/2 rounded-lg bg-foreground px-3 py-2 text-white shadow-[var(--pf-shadow-2)]"
+            className="pointer-events-none absolute bottom-full z-10 mb-2 -translate-x-1/2 rounded-lg bg-foreground px-3 py-2 text-background shadow-[var(--pf-shadow-2)]"
             style={{ left: `${Math.min(88, Math.max(12, tip.start + tip.share! / 2))}%` }}
           >
             <p className="text-[13px] font-semibold whitespace-nowrap">{tip.name}</p>
-            <p className="mt-0.5 font-mono text-[12px] whitespace-nowrap text-white/80">
+            <p className="mt-0.5 font-mono text-[12px] whitespace-nowrap text-background/80">
               {formatShare(tip.share!)} · {tip.amount}
             </p>
           </motion.div>
@@ -349,7 +349,7 @@ function ShareDonut({ rows, hovered, onHover, productName, reduce }: ChartProps 
     <div className="flex flex-col items-center gap-6 sm:flex-row sm:gap-10">
       <div className="relative size-52 shrink-0" onMouseLeave={() => onHover(null)}>
         <svg viewBox="0 0 42 42" className="size-full -rotate-90" role="img" aria-label={`${productName}, share by weight: ${rows.map(r => `${r.name} ${formatShare(r.share!)}`).join(', ')}`}>
-          <circle cx="21" cy="21" r={R} fill="none" stroke="#ebe8f3" strokeWidth="5" />
+          <circle cx="21" cy="21" r={R} fill="none" stroke="var(--color-track)" strokeWidth="5" />
           {segs.map((s, i) => (
             <motion.circle
               key={s.index}
@@ -396,7 +396,7 @@ function ShareDonut({ rows, hovered, onHover, productName, reduce }: ChartProps 
             key={r.index}
             onMouseEnter={() => onHover(r.index)}
             onMouseLeave={() => onHover(null)}
-            className={cn('flex items-center gap-3 rounded-lg px-2.5 py-1.5 text-[14px] transition-colors', hovered === r.index && 'bg-[#f5f3fc]')}
+            className={cn('flex items-center gap-3 rounded-lg px-2.5 py-1.5 text-[14px] transition-colors', hovered === r.index && 'bg-row')}
           >
             <span className="size-2.5 shrink-0 rounded-[3px]" style={{ background: shareColor(r.index) }} />
             <span className="min-w-0 flex-1 truncate text-foreground">{r.name}</span>

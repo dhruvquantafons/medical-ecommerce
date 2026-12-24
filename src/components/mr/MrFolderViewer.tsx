@@ -41,7 +41,7 @@ export function MrFolderViewer({ detail }: { detail: MrFolderDetail }) {
           <Link
             href={backHref}
             aria-label="Back"
-            className="mt-0.5 grid size-11 shrink-0 place-items-center rounded-full border border-line bg-white text-ink shadow-xs transition hover:border-brand-400 hover:text-brand-700"
+            className="mt-0.5 grid size-11 shrink-0 place-items-center rounded-full border border-line bg-card text-ink shadow-xs transition hover:border-brand-400 hover:text-brand-700"
           >
             <ArrowLeft className="size-5" />
           </Link>
@@ -110,7 +110,7 @@ export function MrFolderViewer({ detail }: { detail: MrFolderDetail }) {
                     <span className="absolute top-2 left-2 rounded-full bg-brand-gradient px-2 py-0.5 text-[10px] font-bold text-white shadow-sm">
                       Page {index + 1}
                     </span>
-                    <span className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-semibold text-ink shadow-sm">
+                    <span className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-full bg-card/95 px-2 py-0.5 text-[10px] font-semibold text-ink shadow-sm">
                       <Maximize2 className="size-3 text-brand-600" />
                       <span>Present</span>
                     </span>

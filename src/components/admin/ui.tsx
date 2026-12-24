@@ -73,7 +73,7 @@ export function Pagination({ page, pages, basePath, params }: { page: number; pa
     const qs = sp.toString();
     return qs ? `${basePath}?${qs}` : basePath;
   };
-  const btn = "inline-flex items-center gap-1 rounded-lg border border-line bg-white px-3 py-1.5 text-sm font-semibold";
+  const btn = "inline-flex items-center gap-1 rounded-lg border border-line bg-card px-3 py-1.5 text-sm font-semibold";
   return (
     <nav aria-label="Pagination" className="mt-4 flex items-center justify-between">
       <p className="text-sm text-muted">
@@ -87,7 +87,7 @@ export function Pagination({ page, pages, basePath, params }: { page: number; pa
   );
 }
 
-export const inputClass = "h-10 rounded-lg border border-line bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100";
+export const inputClass = "h-10 rounded-lg border border-line bg-card px-3 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100";
 
 /** Plain GET form for list filters: submitting updates the URL, which the server page reads. */
 export function FilterBar({ children }: { children: ReactNode }) {

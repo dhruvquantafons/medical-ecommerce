@@ -35,7 +35,7 @@ export function AccountMenu({ user }: { user: MenuUser | null }) {
   if (!user) {
     const next = path === "/login" || path === "/signup" ? "/" : path;
     return (
-      <Link href={`/login?next=${encodeURIComponent(next)}`} aria-label="Login" className="grid size-10 place-items-center rounded-full text-white hover:bg-white/10">
+      <Link href={`/login?next=${encodeURIComponent(next)}`} aria-label="Login" className="grid size-11 place-items-center rounded-full text-ink hover:bg-ink/5">
         <User className="size-5" />
       </Link>
     );
@@ -49,13 +49,13 @@ export function AccountMenu({ user }: { user: MenuUser | null }) {
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label={`Account menu for ${firstName}`}
-        className="flex items-center gap-1 rounded-full p-1.5 text-white hover:bg-white/10"
+        className="flex items-center gap-1 rounded-full p-2 text-ink hover:bg-ink/5"
       >
         <span className="grid size-7 place-items-center rounded-full bg-accent text-xs font-bold text-brand-800">{firstName[0]?.toUpperCase()}</span>
         <ChevronDown className="hidden size-4 md:block" />
       </button>
       {open && (
-        <div role="menu" className="absolute right-0 z-50 mt-3 w-64 rounded-2xl border border-line bg-white p-2 text-ink shadow-xl" onClick={() => setOpen(false)}>
+        <div role="menu" className="absolute right-0 z-50 mt-3 w-64 dialog-in rounded-2xl border border-line bg-card p-2 text-ink shadow-xl" onClick={() => setOpen(false)}>
           <div className="border-b border-line px-3 pt-1 pb-2">
             <p className="truncate text-sm font-bold">{user.name}</p>
             <p className="truncate text-xs text-muted">{user.email}</p>

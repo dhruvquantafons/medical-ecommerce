@@ -74,8 +74,8 @@ export function SearchBox({ variant = "field", autoFocus }: { variant?: "nav" | 
         className={clsx(
           "flex items-center gap-2",
           nav
-            ? "h-10 rounded-full pr-1 pl-3 text-white transition focus-within:bg-white/10"
-            : "h-12 rounded-full border border-line bg-white pr-1.5 pl-4 focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-100",
+            ? "h-11 rounded-full bg-ink/5 pr-1 pl-4 text-ink transition focus-within:bg-ink/10"
+            : "h-12 rounded-full border border-line bg-card pr-1.5 pl-4 focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-100",
         )}
       >
         <input
@@ -98,7 +98,7 @@ export function SearchBox({ variant = "field", autoFocus }: { variant?: "nav" | 
           }}
           placeholder="What are you looking for?"
           aria-label="Search products"
-          className={clsx("h-full min-w-0 flex-1 bg-transparent text-sm outline-none", nav ? "placeholder:text-white/75" : "placeholder:text-muted")}
+          className={clsx("h-full min-w-0 flex-1 bg-transparent text-sm outline-none", nav ? "placeholder:text-muted" : "placeholder:text-muted")}
           role="combobox"
           aria-expanded={open && results.length > 0}
           aria-controls={listId}
@@ -107,14 +107,14 @@ export function SearchBox({ variant = "field", autoFocus }: { variant?: "nav" | 
         <button
           type="submit"
           aria-label="Search"
-          className={clsx("grid size-9 shrink-0 place-items-center rounded-full", nav ? "hover:bg-white/10" : "bg-ink text-white hover:bg-brand-800")}
+          className={clsx("grid size-9 shrink-0 place-items-center rounded-full", nav ? "hover:bg-ink/10" : "bg-ink text-page hover:bg-brand-800")}
         >
           <Search className="size-[18px]" />
         </button>
       </form>
 
       {open && debounced.trim() && (
-        <div className={clsx("absolute top-full z-50 mt-2 overflow-hidden rounded-2xl border border-line bg-white text-ink shadow-xl", nav ? "right-0 w-[22rem]" : "inset-x-0")}>
+        <div className={clsx("absolute top-full z-50 mt-2 overflow-hidden rounded-2xl border border-line bg-card text-ink shadow-xl", nav ? "right-0 w-[22rem]" : "inset-x-0")}>
           {results.length === 0 ? (
             <p className="px-4 py-3 text-sm text-muted">No matches for “{debounced}”</p>
           ) : (

@@ -83,7 +83,7 @@ export function CatalogItemManager({ items }: { items: CatalogItem[] }) {
     else setErrors(res.fieldErrors ?? {});
   }
 
-  const field = (label: string, key: keyof Draft, type: "text" | "number" | "url" = "text", placeholder?: string) => (
+  const field = (label: string, key: keyof Draft, type: "text" | "number" = "text", placeholder?: string) => (
     <label className="block">
       <span className="mb-1 block text-xs font-semibold text-gray-600">{label}</span>
       <input
@@ -216,7 +216,7 @@ export function CatalogItemManager({ items }: { items: CatalogItem[] }) {
             {field("Digital verified ID", "digitalVerifiedId", "text", "SNC-PTH-88301-V")}
 
             {/* Visuals */}
-            {field("Image URL", "imageUrl", "url", "/portfolio/assets/synspas.jpg or https://…")}
+            {field("Image path or URL", "imageUrl", "text", "/portfolio/assets/synspas.jpg or https://…")}
             {field("Image gradient (CSS)", "imageGradient", "text", "linear-gradient(135deg, #ec4899 0%, #f43f5e 100%)")}
 
             {/* Description */}
@@ -226,7 +226,7 @@ export function CatalogItemManager({ items }: { items: CatalogItem[] }) {
                 value={draft.description}
                 onChange={(e) => set({ description: e.target.value })}
                 rows={4}
-                className={clsx("w-full rounded-lg border border-line bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100", errors.description && "border-red-400")}
+                className={clsx("w-full rounded-lg border border-line bg-card px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100", errors.description && "border-red-400")}
               />
             </label>
 
@@ -240,7 +240,7 @@ export function CatalogItemManager({ items }: { items: CatalogItem[] }) {
                 onChange={(e) => set({ saltsRaw: e.target.value })}
                 rows={5}
                 placeholder={`{"name":"Paracetamol","amount":"500 mg","percentage":100,"purpose":"Analgesic","casNumber":"103-90-2"}`}
-                className={clsx("w-full rounded-lg border border-line bg-white px-3 py-2 font-mono text-xs outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100", errors.salts && "border-red-400")}
+                className={clsx("w-full rounded-lg border border-line bg-card px-3 py-2 font-mono text-xs outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100", errors.salts && "border-red-400")}
               />
               {errors.salts && <span className="text-xs text-red-600">{errors.salts}</span>}
             </label>

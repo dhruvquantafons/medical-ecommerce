@@ -26,7 +26,7 @@ export function ProductTabs({ bestsellers, newArrivals, bestsellerIds }: { bests
               role="tab"
               aria-selected={tab === t.id}
               onClick={() => setTab(t.id)}
-              className={clsx("rounded-full px-4 py-2 text-sm transition", tab === t.id ? "bg-tile font-medium text-ink" : "text-ink/80 hover:text-ink")}
+              className={clsx("min-h-11 rounded-full px-4 py-2 text-sm transition", tab === t.id ? "bg-tile font-medium text-ink" : "text-ink/80 hover:text-ink")}
             >
               {t.label}
             </button>

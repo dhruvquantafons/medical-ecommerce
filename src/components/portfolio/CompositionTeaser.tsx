@@ -8,7 +8,7 @@ import type { CatalogItem } from '@/lib/catalog-item-types';
 import { parseSalts } from '@/lib/catalog-item-types';
 import { cn } from '@/lib/utils';
 import { Section } from './site';
-import { ActionButton, Badge, CountUp, FillBar, RxBadge, SectionHeader } from './kit';
+import { ActionButton, Badge, CountUp, FillBar, Reveal, RxBadge, SectionHeader } from './kit';
 import { FormularyChart } from './FormularyChart';
 import { formatShare, weightShares } from './CompositionTable';
 import { categoryLabel, displayBrand, isPrescription } from './copy';
@@ -72,6 +72,7 @@ export function CompositionTeaser({ items }: { items: CatalogItem[] }) {
       curveFrom="tint"
       backdrop={{ washes: [{ at: 'r', color: 'violet', size: 0.6 }, { at: 'bl', color: 'orchid', size: 0.45 }], pattern: 'grid', patternFrom: 'top' }}
     >
+      <Reveal>
       <SectionHeader
         id="pf-composition-title"
         title="Every formulation, ingredient by ingredient"
@@ -82,17 +83,18 @@ export function CompositionTeaser({ items }: { items: CatalogItem[] }) {
           </ActionButton>
         }
       />
+      </Reveal>
 
       <Tabs.Root value={view} onValueChange={setView} className="mt-12">
         {views.length > 1 && (
-          <Tabs.List aria-label="Salt Inspector view" className="inline-flex rounded-xl border border-border bg-white p-1 shadow-[var(--pf-shadow-1)]">
+          <Tabs.List aria-label="Salt Inspector view" className="inline-flex rounded-xl border border-border bg-card p-1 shadow-[var(--pf-shadow-1)]">
             {views.map(v => (
               <Tabs.Trigger
                 key={v.value}
                 value={v.value}
                 className={cn(
-                  'relative h-10 rounded-[9px] px-4 text-[15px] font-semibold transition-colors duration-200',
-                  view === v.value ? 'text-white' : 'text-muted-foreground hover:text-foreground',
+                  'relative h-11 rounded-[9px] px-4 text-[15px] font-semibold transition-colors duration-200',
+                  view === v.value ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
                 {view === v.value && (
@@ -125,20 +127,20 @@ export function CompositionTeaser({ items }: { items: CatalogItem[] }) {
                         value={item.id}
                         className={cn(
                           'relative shrink-0 rounded-xl border px-4 py-3 text-left transition-colors duration-200 lg:border-transparent',
-                          selected ? 'border-transparent' : 'border-border bg-white/60 hover:bg-white lg:bg-transparent',
+                          selected ? 'border-transparent' : 'border-border bg-card/60 hover:bg-card lg:bg-transparent',
                         )}
                       >
                         {selected && (
                           <motion.span
                             layoutId="pf-formulation-pill"
-                            className="absolute inset-0 rounded-xl border border-[#d3cee2] bg-white shadow-[var(--pf-shadow-2)]"
+                            className="absolute inset-0 rounded-xl border border-line-strong bg-card shadow-[var(--pf-shadow-2)]"
                             transition={{ duration: 0.4, ease: EASE }}
                           />
                         )}
                         <span className="relative flex items-center gap-3">
                           <span
                             aria-hidden="true"
-                            className={cn('size-2 shrink-0 rounded-full transition-colors duration-200', selected ? 'bg-primary' : 'bg-[#cfc9df]')}
+                            className={cn('size-2 shrink-0 rounded-full transition-colors duration-200', selected ? 'bg-primary' : 'bg-line-strong')}
                           />
                           <span className="min-w-0">
                             <span className={cn('block text-[15px] font-semibold whitespace-nowrap', selected ? 'text-foreground' : 'text-muted-foreground')}>

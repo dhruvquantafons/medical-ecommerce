@@ -30,13 +30,13 @@ export function CollectionsMenu({ categories }: { categories: Category[] }) {
         aria-expanded={open}
         aria-haspopup="true"
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white"
+        className="flex items-center h-11 gap-1 rounded-full px-3.5 text-[15px] font-medium text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink"
       >
         Collections <ChevronDown className={clsx("size-4 transition", open && "rotate-180")} />
       </button>
       {open && (
         <div className="absolute top-full left-0 z-50 pt-2">
-          <div className="w-72 rounded-2xl border border-line bg-white p-2 shadow-xl">
+          <div className="w-72 dialog-in rounded-2xl border border-line bg-card p-2 shadow-xl">
             {categories.map((c) => (
               <Link
                 key={c.slug}
