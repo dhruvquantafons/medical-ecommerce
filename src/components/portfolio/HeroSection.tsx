@@ -66,19 +66,21 @@ export function HeroSection({ products, areas, hasPrescription, facts }: HeroSec
         <div className="flex flex-col lg:flex-1 lg:justify-center">
           <h1
             id="pf-hero-title"
-            className="pf-rise max-w-[13ch] text-[46px] leading-[0.98] font-light tracking-[-0.055em] sm:text-[68px] xl:text-[88px] xl:leading-[0.95] xl:tracking-[-0.06em]"
+            className="pf-rise max-w-[13ch] text-[clamp(35px,11.8vw,46px)] leading-[0.98] font-light tracking-[-0.055em] sm:text-[68px] xl:text-[88px] xl:leading-[0.95] xl:tracking-[-0.06em]"
             style={rise(60)}
           >
             {HEADLINE[0]} <span className="moss-second">{HEADLINE[1]}</span>
           </h1>
-          <p className="pf-rise mt-7 max-w-[42ch] text-[18px] leading-[1.6] text-white/90 md:text-[19px]" style={rise(160)}>
+          <p className="pf-rise mt-7 max-w-[42ch] text-[clamp(16px,4.6vw,18px)] leading-[1.6] max-[400px]:mt-5 text-white/90 md:text-[19px]" style={rise(160)}>
             {lead}
           </p>
           <div className="moss-gap" aria-hidden="true" />
-          <div className="pf-rise flex flex-wrap items-center gap-3 lg:mt-9" style={rise(240)}>
+          <div className="pf-rise moss-cta flex items-center gap-2.5 sm:gap-3 lg:mt-9" style={rise(240)}>
             <SlideLink href="/shop">Shop the range</SlideLink>
-            <Link href="/portfolio/catalog" className="glassy inline-flex h-16 items-center rounded-full px-7 font-medium transition-colors hover:bg-white/20">
-              View all products
+            <Link href="/portfolio/catalog" className="glassy inline-flex h-16 shrink-0 items-center rounded-full px-6 font-medium transition-colors hover:bg-white/20 sm:px-7">
+              {/* One row on phones, so neither button ends up under the bottom bar. */}
+              <span className="sm:hidden">Catalog</span>
+              <span className="max-sm:hidden">View all products</span>
             </Link>
           </div>
         </div>

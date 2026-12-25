@@ -19,7 +19,7 @@ export function BrandLogo({ height = 32, tone = "auto", className = "" }: { heig
     <span role="img" aria-label="Syncytium Health" className={`inline-flex shrink-0 items-center ${tone === "light" ? "text-white" : "text-ink"} ${className}`} style={{ gap: Math.round(height * 0.3) }}>
       {/* eslint-disable-next-line @next/next/no-img-element -- 160px file, already the right size */}
       <img src="/brand/syncytium-glass.webp" alt="" width={mark} height={mark} className="max-w-none max-[400px]:size-[34px]" />
-      <svg aria-hidden="true" viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} height={text} width={(VIEW.w / VIEW.h) * text}>
+      <svg aria-hidden="true" className="max-[349px]:hidden" viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} height={text} width={(VIEW.w / VIEW.h) * text}>
         <path d={NAME} fill="currentColor" />
         <path d={HEALTH} fill="currentColor" opacity="0.8" />
       </svg>
