@@ -5,63 +5,62 @@
 @import "./medicine.css" layer(components);
 @import "./film.css" layer(components);
 
-/* Syncytium Health design tokens. Clinical and cool: ice-blue surfaces, sky and
-   aqua light (the --mesh-* colours in stage.css) and the logo's indigo for actions. No pink or lilac.
-   brand-800 is the logo's dark indigo, used for text only, so small text stays readable on tints. */
+/* Syncytium Health design tokens. Moss and stone: olive greens fading to white, light
+   grey product tiles, near-black pills. Feature panels are deep moss with white text (.moss in stage.css). */
 @theme {
-  --color-brand-50: #edf5ff;
-  --color-brand-100: #dfeefe;
-  --color-brand-200: #c2defe;
-  --color-brand-300: #90c2fc;
-  --color-brand-500: #5b6cf0;
-  --color-brand-600: #5b66ea;
-  --color-brand-700: #4643c9;
-  --color-brand-800: #3d2e86;
-  --color-brand-900: #2a1f66;
-  --color-sage: #8396fa;
-  --color-accent: #dfeefe;
-  --color-accent-strong: #c2defe;
+  --color-brand-50: #f4f6ec;
+  --color-brand-100: #e9eddb;
+  --color-brand-200: #d6ddbd;
+  --color-brand-300: #b4c18a;
+  --color-brand-500: #6b7c37;
+  --color-brand-600: #5f6f30;
+  --color-brand-700: #4c5a25;
+  --color-brand-800: #37421b;
+  --color-brand-900: #262e12;
+  --color-sage: #8ca643;
+  --color-accent: #e9eddb;
+  --color-accent-strong: #d6ddbd;
   --color-sale: #c8321f;
   --color-save: #2f7a3f;
-  /* Solid indigo that always carries white text, in both themes. */
-  --color-solid: #4a45cf;
-  /* Pale ice for text and marks on indigo panels, in both themes. */
-  --color-lavender: #cde4ff;
+  /* Solid moss that always carries white text, in both themes. */
+  --color-solid: #4c5a25;
+  /* Pale moss for text and marks on moss panels, in both themes. */
+  --color-lavender: #dbe6c3;
   /* Full-width bands, small icon tiles, tracks, active rows, stronger hairlines. */
   --color-band: #ffffff;
-  --color-wash: #e3effc;
-  --color-track: #e5eaf1;
-  --color-row: #eff5fb;
-  --color-line-strong: #c7d1de;
+  --color-wash: #eaf0e0;
+  --color-track: #e9ebe5;
+  --color-row: #f3f5ef;
+  --color-line-strong: #ced1c6;
   --color-success-wash: #e4f4ec;
-  --color-page: #f7f9fa;
-  --color-tile: #eef2f6;
-  --color-ink: #12171b;
-  --color-muted: #636b74;
+  --color-page: #f7f7f5;
+  --color-tile: #f0f0ee;
+  --color-ink: #12130f;
+  --color-muted: #696b64;
   /* Second tone of two-tone headlines. */
-  --color-fade: #505d6b;
-  --color-line: #e2e7ec;
+  --color-fade: #4d5046;
+  --color-line: #e5e7e2;
   --font-sans: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Brand surfaces. All carry white text at 5:1 or better, so they stay the same in both themes. */
 @utility bg-brand-gradient {
-  background-image: linear-gradient(180deg, #5257dc, #4340c4);
+  background-image: linear-gradient(180deg, #606d3a, #4e5735);
 }
 @utility bg-brand-gradient-strong {
-  background-image: linear-gradient(180deg, #4542c6, #3834a8);
+  background-image: linear-gradient(180deg, #505936, #42492d);
 }
-/* Large panels (footer, "Why Syncytium", store hero): deep indigo with an aqua light. */
+/* Large panels (footer, "Why Syncytium", store hero): deep moss with a pale light. */
 @utility bg-brand-gradient-glow {
-  background-color: #2b1f6b;
+  background-color: #292f1c;
   background-image:
-    radial-gradient(60% 90% at 100% 0%, rgb(84 130 240 / 0.5), rgb(84 130 240 / 0) 70%),
-    radial-gradient(50% 80% at 0% 100%, rgb(80 205 200 / 0.24), rgb(80 205 200 / 0) 70%),
-    linear-gradient(135deg, #241a5c, #3f2f9a);
+    radial-gradient(60% 90% at 100% 0%, rgb(121 143 63 / 0.5), rgb(121 143 63 / 0) 70%),
+    radial-gradient(50% 80% at 0% 100%, rgb(180 191 148 / 0.24), rgb(180 191 148 / 0) 70%),
+    linear-gradient(135deg, #222718, #3d452a);
 }
 @utility bg-brand-gradient-y {
-  background-image: linear-gradient(180deg, #33267d, #241a5c);
+  background-image: linear-gradient(180deg, #323722, #222718);
 }
 
 body {
@@ -120,27 +119,27 @@ body {
    remaps --color-accent, --color-muted, fonts and radii, which the store uses with other values. */
 @theme {
   --color-background: #ffffff;
-  --color-foreground: #12171b;
-  --color-primary: #3d2e86;
-  --color-primary-hover: #2a1f66;
+  --color-foreground: #151713;
+  --color-primary: #393f28;
+  --color-primary-hover: #282d1d;
   --color-primary-foreground: #ffffff;
   --color-secondary: #f7f6f3;
-  --color-secondary-foreground: #12171b;
-  --color-muted-foreground: #535a61;
-  --color-subtle: #666e76;
-  --color-accent-foreground: #12171b;
-  --color-tint: #f2f5f8;
+  --color-secondary-foreground: #151713;
+  --color-muted-foreground: #585954;
+  --color-subtle: #6b6e67;
+  --color-accent-foreground: #151713;
+  --color-tint: #f4f5f2;
   --color-surface: #f7f6f3;
-  --color-border: #e0e5ea;
-  --color-input: #818a94;
-  --color-ring: #3d2e86;
+  --color-border: #e3e5e0;
+  --color-input: #888a82;
+  --color-ring: #393f28;
   --color-destructive: #b42318;
   --color-success: #1f7a4d;
   --color-warning: #a15c07;
   --color-card: #ffffff;
-  --color-card-foreground: #12171b;
+  --color-card-foreground: #151713;
   --color-popover: #ffffff;
-  --color-popover-foreground: #12171b;
+  --color-popover-foreground: #151713;
 }
 
 /* ---- Dark theme (store, account, admin) ----
@@ -149,50 +148,50 @@ body {
 html { color-scheme: light; }
 html[data-theme="dark"] {
   color-scheme: dark;
-  --color-brand-50: #151e28;
-  --color-brand-100: #1d2836;
-  --color-brand-200: #2a3c4f;
-  --color-brand-300: #3c5571;
-  --color-brand-500: #899cff;
-  --color-brand-600: #899cff;
-  --color-brand-700: #a4b4ff;
-  --color-brand-800: #add3ff;
+  --color-brand-50: #1c1f17;
+  --color-brand-100: #25281f;
+  --color-brand-200: #383c2f;
+  --color-brand-300: #4f5542;
+  --color-brand-500: #90ae40;
+  --color-brand-600: #90ae40;
+  --color-brand-700: #a7c35b;
+  --color-brand-800: #c5d794;
   --color-brand-900: #000000;
-  --color-accent: #1d2836;
-  --color-accent-strong: #2a3c4f;
+  --color-accent: #25281f;
+  --color-accent-strong: #383c2f;
   --color-save: #7fd49a;
-  --color-band: #0c1016;
-  --color-wash: #1b242f;
-  --color-track: #1f2833;
-  --color-row: #161d26;
-  --color-line-strong: #334254;
+  --color-band: #0f110d;
+  --color-wash: #22251d;
+  --color-track: #262921;
+  --color-row: #1b1d18;
+  --color-line-strong: #3e4236;
   --color-success-wash: #15301f;
-  --color-page: #090d10;
-  --color-tile: #141a20;
-  --color-ink: #ebf1f9;
-  --color-muted: #9facba;
-  --color-fade: #98a8bb;
-  --color-line: #263341;
+  --color-page: #0c0c0a;
+  --color-tile: #191a15;
+  --color-ink: #eff1ea;
+  --color-muted: #a8ada0;
+  --color-fade: #a3a998;
+  --color-line: #303429;
 
-  --color-background: #090d10;
-  --color-foreground: #ebf1f9;
-  --color-primary: #9bacff;
-  --color-primary-foreground: #0d1319;
-  --color-card: #11151b;
-  --color-card-foreground: #ebf1f9;
-  --color-border: #1f2a36;
+  --color-background: #0c0c0a;
+  --color-foreground: #eff1ea;
+  --color-primary: #9ebc4a;
+  --color-primary-foreground: #11130f;
+  --color-card: #141512;
+  --color-card-foreground: #eff1ea;
+  --color-border: #282a22;
 
   /* Tailwind's own scales, where they are used for states and quiet text. */
-  --color-gray-50: #141a20;
-  --color-gray-100: #1c242e;
-  --color-gray-200: #26323f;
-  --color-gray-300: #3a4857;
-  --color-gray-400: #7f8d9d;
-  --color-gray-500: #94a2b0;
-  --color-gray-600: #aab6c3;
-  --color-gray-700: #c9d2db;
-  --color-slate-500: #94a2b0;
-  --color-slate-700: #c9d2db;
+  --color-gray-50: #191a15;
+  --color-gray-100: #22241e;
+  --color-gray-200: #2f3229;
+  --color-gray-300: #45483d;
+  --color-gray-400: #898e80;
+  --color-gray-500: #9da295;
+  --color-gray-600: #b3b6ab;
+  --color-gray-700: #d0d2ca;
+  --color-slate-500: #9da295;
+  --color-slate-700: #d0d2ca;
   --color-red-50: #37191a;
   --color-red-100: #4a2021;
   --color-red-200: #6b2d2d;
@@ -222,8 +221,5 @@ html[data-theme="dark"] .text-sale { color: #ff9d91; }
 /* Studio photos are shot on a bright backdrop: take a little glare off, colours stay true. */
 html[data-theme="dark"] :is(img[src*="/api/product-images/"], img[src*="/portfolio/assets/"]):not(.mix-blend-multiply, .stage-photo) { filter: brightness(0.9); }
 /* Catalog photos are blended onto their tile, so the tile itself stays light. */
-html[data-theme="dark"] :has(> img.mix-blend-multiply) { background: #dfe5ec; }
+html[data-theme="dark"] :has(> img.mix-blend-multiply) { background: #e3e6df; }
 
-.logo-on-dark { display: none; }
-html[data-theme="dark"] .logo-on-dark { display: inline-block; }
-html[data-theme="dark"] .logo-on-light { display: none; }

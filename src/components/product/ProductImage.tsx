@@ -17,12 +17,12 @@ interface Tone {
 
 // Muted brand tones; each product gets a stable one based on its name.
 const tones: Tone[] = [
-  { body: "#392e5b", label: "#392e5b", ink: "#f1f4ef", sub: "#c2bcd5", cap: "#211a36" },
-  { body: "#dfdce9", label: "#f7f9f5", ink: "#2a2146", sub: "#5d4c91", cap: "#2a2146" },
-  { body: "#8479a3", label: "#8479a3", ink: "#f7f9f2", sub: "#e4def3", cap: "#42395d" },
-  { body: "#e9e6f1", label: "#e9e6f1", ink: "#392e5b", sub: "#847f92", cap: "#392e5b" },
-  { body: "#251e3b", label: "#251e3b", ink: "#b59ff7", sub: "#a199b9", cap: "#150e2b" },
-  { body: "#d3cfe0", label: "#d3cfe0", ink: "#251e3b", sub: "#584c7b", cap: "#392e5b" },
+  { body: "#33372a", label: "#33372a", ink: "#f1f4ef", sub: "#bdc1b4", cap: "#1d2017" },
+  { body: "#dcdfd8", label: "#f7f9f5", ink: "#25291e", sub: "#535a45", cap: "#25291e" },
+  { body: "#7b826f", label: "#7b826f", ink: "#f7f9f2", sub: "#dee2d5", cap: "#3c4034" },
+  { body: "#e6e9e2", label: "#e6e9e2", ink: "#33372a", sub: "#80837a", cap: "#33372a" },
+  { body: "#21231b", label: "#21231b", ink: "#9db659", sub: "#9a9f8f", cap: "#11130d" },
+  { body: "#d0d2ca", label: "#d0d2ca", ink: "#21231b", sub: "#505646", cap: "#33372a" },
 ];
 
 function hash(s: string) {
@@ -116,7 +116,7 @@ export function ProductImage({
             <stop offset="1" stopColor="#000" stopOpacity=".14" />
           </linearGradient>
         </defs>
-        <ellipse cx="100" cy="172" rx="56" ry="6" fill="#221f2a" opacity=".12" />
+        <ellipse cx="100" cy="172" rx="56" ry="6" fill="#20211d" opacity=".12" />
         <Container form={product.form} tone={tone} sheen={`url(#${id})`} lines={labelLines(product.name)} />
       </svg>
       {fx && <MedicineFx form={product.form} />}

@@ -10,7 +10,7 @@ import { useHydrated } from "@/lib/useHydrated";
 import { useToast } from "@/components/ui/Toast";
 
 const knob = "group/knob grid size-11 shrink-0 place-items-center text-ink disabled:opacity-40";
-const knobFace = "grid size-9 place-items-center rounded-full bg-card shadow-[0_2px_8px_-3px_rgb(39_28_94/0.35)] transition-transform duration-300 ease-[var(--spring)] group-active/knob:scale-90 group-enabled/knob:group-hover/knob:scale-105";
+const knobFace = "grid size-9 place-items-center rounded-full bg-card shadow-[0_2px_8px_-3px_rgb(30_36_14/0.35)] transition-transform duration-300 ease-[var(--spring)] group-active/knob:scale-90 group-enabled/knob:group-hover/knob:scale-105";
 
 /** Round minus and plus on a soft track. `vertical` stacks them (plus on top). */
 export function QuantityStepper({

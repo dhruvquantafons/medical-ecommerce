@@ -23,7 +23,7 @@ export default async function PortfolioHomePage() {
     <PortfolioHome
       items={items}
       bestsellers={bestsellers}
-      heroProducts={bestsellers}
+      heroProducts={products}
       areas={areaWords(collections)}
       hasPrescription={items.some(i => isPrescription(i.category))}
       facts={{ formulations: items.length, storeProducts: products.length, areas: collections.length }}

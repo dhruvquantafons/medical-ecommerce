@@ -102,10 +102,10 @@ export function StageHero({ products, lead }: { products: Product[]; lead: strin
                   <span className="glass-lt absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-[1.6rem] py-2 pr-2 pl-4 text-left">
                     <span className="min-w-0 py-0.5">
                       <span className="block truncate text-[15px] font-medium tracking-[-0.015em]">{p.name}</span>
-                      <span className="block truncate text-[13px] text-[#55515f]">{p.categoryName}</span>
+                      <span className="block truncate text-[13px] text-[#52544e]">{p.categoryName}</span>
                     </span>
                     <span className="deck-more shrink-0" aria-hidden>
-                      <span className="grid size-10 place-items-center rounded-full bg-[#17151f] text-white">
+                      <span className="grid size-10 place-items-center rounded-full bg-[#151713] text-white">
                         <ArrowUpRight className="size-[18px]" strokeWidth={1.75} />
                       </span>
                     </span>

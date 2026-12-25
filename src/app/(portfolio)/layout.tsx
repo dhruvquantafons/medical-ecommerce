@@ -3,6 +3,7 @@ import './portfolio.css';
 import { getCatalogItems } from '@/lib/catalog-items';
 import { getCategories } from '@/lib/catalog';
 import { MedicinePointer } from '@/components/product/MedicinePointer';
+import { StageFilter } from '@/components/product/StageFilter';
 import { PortfolioShell } from '@/components/portfolio/PortfolioShell';
 
 // Company pages only: Manrope for headings and text, JetBrains Mono for amounts, CAS numbers and
@@ -20,6 +21,7 @@ export default async function PortfolioLayout({ children }: { children: React.Re
     >
       {children}
       <MedicinePointer />
+      <StageFilter />
     </PortfolioShell>
   );
 }

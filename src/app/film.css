@@ -1,5 +1,5 @@
 /* Scroll film (components/home/ScrollFilm.tsx). --p runs 0 to 1 through the tall section. */
-.scrub { position: relative; height: 420vh; border-radius: 2.5rem; overflow: clip; color: #fff; background: #0b1b2e; }
+.scrub { position: relative; height: 420vh; border-radius: 2.5rem; overflow: clip; color: #fff; background: #181b10; }
 .scrub-stage { position: sticky; top: 0; height: 100vh; overflow: clip; }
 .scrub-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* Keeps white text at 4.5:1 or better over the brightest frame. */
@@ -8,7 +8,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(0deg, rgb(7 22 41 / 0.9) 0%, rgb(7 22 41 / 0.74) 28%, rgb(7 22 41 / 0.52) 42%, rgb(7 22 41 / 0.12) 60%, transparent 74%);
+  background: linear-gradient(0deg, rgb(19 23 12 / 0.9) 0%, rgb(19 23 12 / 0.74) 28%, rgb(19 23 12 / 0.52) 42%, rgb(19 23 12 / 0.12) 60%, transparent 74%);
 }
 .scrub-step { --o: clamp(0, (0.15 - max(var(--p, 0) - var(--c), var(--c) - var(--p, 0))) * 22, 1); }
 .scrub-step-1 { --c: 0.12; }
@@ -39,7 +39,7 @@
   padding-inline: 1.25rem;
 }
 .scrub-bar { display: flex; gap: 6px; width: 100%; }
-.scrub-bar i { flex: 1; height: 3px; border-radius: 9px; background: linear-gradient(90deg, #7fe0d6 0 0) no-repeat 0 / calc(clamp(0, var(--p, 0) * 3 - var(--n), 1) * 100%) 100% rgb(255 255 255 / 0.28); --n: 0; }
+.scrub-bar i { flex: 1; height: 3px; border-radius: 9px; background: linear-gradient(90deg, #cad3b2 0 0) no-repeat 0 / calc(clamp(0, var(--p, 0) * 3 - var(--n), 1) * 100%) 100% rgb(255 255 255 / 0.28); --n: 0; }
 .scrub-bar i:nth-child(2) { --n: 1; }
 .scrub-bar i:nth-child(3) { --n: 2; }
 .scrub-credit { margin-left: auto; font-size: 13px; color: rgb(255 255 255 / 0.75); }
@@ -52,7 +52,7 @@
   .scrub-stage { position: relative; padding-bottom: 2.75rem; }
   .scrub-stage::after, .scrub-canvas, .scrub-bar { display: none; }
   .scrub-step { position: relative; display: flex; align-items: end; min-height: 70vh; --o: 1; }
-  .scrub-step::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(7 22 41 / 0.94), rgb(7 22 41 / 0.7) 55%, transparent); }
+  .scrub-step::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(19 23 12 / 0.94), rgb(19 23 12 / 0.7) 55%, transparent); }
   .scrub-words { position: relative; inset: auto; width: 100%; padding-block: 2.75rem; translate: none; }
   .scrub-foot { position: relative; inset: auto; padding-top: 2rem; }
 }
@@ -61,7 +61,7 @@
   .scrub-stage { position: relative; padding-bottom: 2.75rem; }
   .scrub-stage::after, .scrub-canvas, .scrub-bar { display: none; }
   .scrub-step { position: relative; display: flex; align-items: end; min-height: 70vh; --o: 1; }
-  .scrub-step::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(7 22 41 / 0.94), rgb(7 22 41 / 0.7) 55%, transparent); }
+  .scrub-step::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(19 23 12 / 0.94), rgb(19 23 12 / 0.7) 55%, transparent); }
   .scrub-words { position: relative; inset: auto; width: 100%; padding-block: 2.75rem; translate: none; }
   .scrub-foot { position: relative; inset: auto; padding-top: 2rem; }
 }

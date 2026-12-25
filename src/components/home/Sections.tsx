@@ -39,7 +39,7 @@ export function CollectionCards({ categories, featured }: { categories: Category
                 )}
                 <span className="glass-lt absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-[1.6rem] py-2 pr-2 pl-4">
                   <span className="min-w-0 text-[17px] font-medium tracking-[-0.02em]">{c.name}</span>
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white transition-colors duration-300 group-hover:bg-[#17151f] group-hover:text-white">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white transition-colors duration-300 group-hover:bg-[#151713] group-hover:text-white">
                     <ArrowUpRight className="size-[18px]" strokeWidth={1.75} aria-hidden />
                   </span>
                 </span>
@@ -56,10 +56,10 @@ export function CollectionCards({ categories, featured }: { categories: Category
 export function QuickCards({ rxProduct }: { rxProduct?: Product }) {
   return (
     <Track kind="enter" className="grid gap-3 md:gap-5 lg:grid-cols-[1.7fr_1fr]">
-      <div className="mesh mesh-panel group rise grid items-center gap-6 rounded-[2.25rem] p-6 sm:grid-cols-[1fr_auto] md:p-10">
+      <div className="moss group rise grid items-center gap-6 rounded-[2.25rem] p-6 sm:grid-cols-[1fr_auto] md:p-10">
         <div>
           <h2 className="display text-[30px] md:text-[42px]">Have a prescription?</h2>
-          <p className="mt-3 max-w-[42ch] text-[16px] leading-relaxed text-ink/75">
+          <p className="mt-3 max-w-[42ch] text-[16px] leading-relaxed text-ink/90">
             Add the medicine to your cart, then upload a photo or PDF of your prescription at checkout. Our pharmacist checks it before dispatch.
           </p>
           <ButtonLink href={rxProduct ? `/product/${rxProduct.slug}` : "/shop"} size="lg" className="mt-7">
@@ -70,11 +70,11 @@ export function QuickCards({ rxProduct }: { rxProduct?: Product }) {
           <rect x="14" y="60" width="172" height="112" rx="26" fill="none" stroke="var(--color-ink)" strokeOpacity=".35" strokeWidth="1.5" strokeDasharray="5 6" />
           <g className="rx-sheet" style={{ transformBox: "fill-box", transformOrigin: "50% 100%" }}>
             <rect x="52" y="14" width="96" height="124" rx="14" fill="#fff" />
-            <text x="66" y="48" fontSize="24" fontWeight="500" fill="#4a45cf">Rx</text>
+            <text x="66" y="48" fontSize="24" fontWeight="500" fill="#545f36">Rx</text>
             {[64, 78, 92, 106].map((y, i) => (
-              <rect key={y} x="66" y={y} width={[68, 56, 64, 36][i]} height="4" rx="2" fill="#c9dcf0" />
+              <rect key={y} x="66" y={y} width={[68, 56, 64, 36][i]} height="4" rx="2" fill="#d5dcc7" />
             ))}
-            <path d="M108 122c6-9 9 5 14-2s7 3 13-3" fill="none" stroke="#17151f" strokeWidth="1.8" strokeLinecap="round" />
+            <path d="M108 122c6-9 9 5 14-2s7 3 13-3" fill="none" stroke="#151713" strokeWidth="1.8" strokeLinecap="round" />
           </g>
         </svg>
       </div>
@@ -128,7 +128,7 @@ export function Promises() {
       <Track kind="enter" className="grid grid-cols-2 gap-2.5 md:gap-5 lg:grid-cols-4">
         {promises.map((p, i) => (
           <div key={p.title} style={order(i * 1.5)} className="rise flex flex-col rounded-[2rem] bg-tile p-5 md:p-7">
-            <span className="grid size-12 place-items-center rounded-full bg-card text-brand-700 shadow-[0_8px_20px_-12px_rgb(39_28_94/0.5)]">
+            <span className="grid size-12 place-items-center rounded-full bg-card text-brand-700 shadow-[0_8px_20px_-12px_rgb(30_36_14/0.5)]">
               <Icon name={p.icon} className="size-5" />
             </span>
             <p className="display mt-10 text-[28px] md:mt-16 md:text-[44px]">{p.stat}</p>
@@ -189,12 +189,12 @@ export function Faq() {
 
 export function CtaBand() {
   return (
-    <div className="mesh mesh-panel flex flex-col items-center gap-8 rounded-[2.5rem] px-6 py-16 text-center md:py-24">
+    <div className="moss flex flex-col items-center gap-8 rounded-[2.5rem] px-6 py-16 text-center md:py-24">
       <div>
         <h2 className="display text-[40px] md:text-[72px]">
           Start your <em>daily ritual</em>
         </h2>
-        <p className="mt-4 text-[16px] text-ink/75 md:text-lg">Free delivery above ₹{site.freeDeliveryAbove}. Orders ship within 24 hours.</p>
+        <p className="mt-4 text-[16px] text-ink/90 md:text-lg">Free delivery above ₹{site.freeDeliveryAbove}. Orders ship within 24 hours.</p>
       </div>
       <SlideLink href="/shop">Shop all products</SlideLink>
     </div>

@@ -19,7 +19,7 @@ export function ProductCard({ product, bestseller }: { product: Product; bestsel
   const sale = product.discountPct > 0;
   const badge = product.rxRequired ? "Prescription" : bestseller ? "Best seller" : undefined;
   return (
-    <div data-med className="group relative flex h-full flex-col rounded-[2rem] bg-tile p-1.5 transition-shadow duration-500 hover:shadow-[0_34px_50px_-34px_rgb(39_28_94/0.5)] md:p-2">
+    <div data-med className="group relative flex h-full flex-col rounded-[2rem] bg-tile p-1.5 transition-shadow duration-500 hover:shadow-[0_34px_50px_-34px_rgb(30_36_14/0.5)] md:p-2">
       <Link href={href} className="relative block" tabIndex={-1} aria-hidden>
         <ProductImage
           product={product}

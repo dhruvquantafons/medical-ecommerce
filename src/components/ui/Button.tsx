@@ -9,7 +9,7 @@ const variants: Record<Variant, string> = {
   primary: "bg-ink text-page hover:bg-ink/85 disabled:bg-gray-300 disabled:text-gray-600",
   accent: "bg-accent text-brand-800 hover:bg-accent-strong disabled:bg-gray-200 disabled:text-gray-500",
   /** For violet panels, in both themes. */
-  light: "bg-lavender text-[#2a1f66] hover:bg-white",
+  light: "bg-lavender text-[#282d1d] hover:bg-white",
   dark: "bg-ink text-page hover:bg-brand-800 disabled:bg-gray-300",
   outline: "border border-line-strong text-ink hover:border-ink hover:bg-ink/5 disabled:border-gray-300 disabled:text-gray-400",
   ghost: "text-brand-700 hover:bg-brand-50",

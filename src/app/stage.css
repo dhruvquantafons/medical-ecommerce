@@ -1,29 +1,29 @@
 /*
   "Stage and sheet": the look shared by the store and the company pages.
-  - .mesh      cool sky-and-aqua colour field behind heroes, drifting slowly; fades into the page below.
+  - .mesh      moss-green colour field behind heroes, drifting slowly; fades into the page below.
   - .stage-tile / .stage-photo   a lit backdrop for product photos. Studio photos are blended into it,
     so it stays light in both themes and text on it is always dark (.stage-ink).
   - .glassy    floating glass for bars and round buttons; .glass-lt is the version used on stages.
   - .sheet     the page surface that rises over a stage.
 */
 :root {
-  --mesh-0: #e4f0ff;
-  --mesh-1: rgb(128 164 248 / 0.5);
-  --mesh-2: rgb(108 200 246 / 0.5);
-  --mesh-3: rgb(112 220 206 / 0.5);
+  --mesh-0: #e9ebe1;
+  --mesh-1: rgb(122 132 90 / 0.78);
+  --mesh-2: rgb(142 151 112 / 0.72);
+  --mesh-3: rgb(206 213 178 / 0.7);
   --mesh-4: rgb(255 255 255 / 0.9);
   --glass-bg: rgb(255 255 255 / 0.62);
   --glass-line: rgb(255 255 255 / 0.85);
-  --glass-shadow: 0 1px 2px rgb(39 28 94 / 0.08), 0 14px 30px -16px rgb(39 28 94 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --glass-shadow: 0 1px 2px rgb(36 42 26 / 0.08), 0 14px 30px -16px rgb(36 42 26 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.9);
   --spring: cubic-bezier(0.34, 1.4, 0.5, 1);
 }
 html[data-theme="dark"] {
-  --mesh-0: #0c1722;
-  --mesh-1: rgb(64 92 214 / 0.5);
-  --mesh-2: rgb(24 112 172 / 0.45);
-  --mesh-3: rgb(20 128 122 / 0.4);
-  --mesh-4: rgb(9 14 26 / 0.7);
-  --glass-bg: rgb(24 34 52 / 0.66);
+  --mesh-0: #14170e;
+  --mesh-1: rgb(98 110 60 / 0.6);
+  --mesh-2: rgb(74 85 45 / 0.6);
+  --mesh-3: rgb(120 132 76 / 0.22);
+  --mesh-4: rgb(13 14 10 / 0.7);
+  --glass-bg: rgb(32 35 26 / 0.66);
   --glass-line: rgb(255 255 255 / 0.12);
   --glass-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.1);
 }
@@ -34,8 +34,8 @@ html[data-theme="dark"] {
 .mesh::before {
   inset: -18%;
   background:
-    radial-gradient(38% 46% at 22% 26%, var(--mesh-1), transparent 72%),
-    radial-gradient(40% 50% at 80% 18%, var(--mesh-2), transparent 72%),
+    radial-gradient(62% 46% at 24% 8%, var(--mesh-1), transparent 74%),
+    radial-gradient(62% 48% at 82% 6%, var(--mesh-2), transparent 76%),
     radial-gradient(34% 40% at 68% 66%, var(--mesh-3), transparent 74%),
     radial-gradient(32% 30% at 40% 60%, var(--mesh-4), transparent 74%);
   will-change: transform;
@@ -60,31 +60,93 @@ html[data-theme="dark"] {
   to { transform: translate3d(4%, 3%, 0) scale(1.12) rotate(4deg); }
 }
 
+/* Deep moss panel with white text, in both themes. The tokens inside it are remapped. */
+.moss {
+  --color-ink: #ffffff;
+  --color-page: #12130f;
+  --color-fade: #d3dbb8;
+  --color-muted: #e3e7d6;
+  --glass-bg: rgb(255 255 255 / 0.12);
+  --glass-line: rgb(255 255 255 / 0.24);
+  --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: #fff;
+  background:
+    radial-gradient(60% 90% at 88% 0%, rgb(136 152 82 / 0.42), transparent 72%),
+    radial-gradient(60% 80% at 0% 100%, rgb(24 30 10 / 0.7), transparent 74%),
+    #4d5a2a;
+}
+
+/* ---- Company home hero (portfolio/HeroSection.tsx): a jar on mossy stone ---- */
+.moss-hero {
+  --glass-bg: rgb(24 30 12 / 0.34);
+  --glass-line: rgb(255 255 255 / 0.26);
+  --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: #fff;
+  background:
+    radial-gradient(70% 17rem at 52% calc(100% - 28rem), rgb(158 170 118 / 0.8), transparent),
+    linear-gradient(180deg, #465030, #566035 45%, #39421f calc(100% - 16rem), #12170a calc(100% - 11rem));
+}
+.moss-hero :is(h1, h1 span) { color: #fff; }
+.moss-hero .moss-second { color: #cfd7b4; }
+.moss-hero .slide { --color-ink: #fff; --color-page: #12130f; color: #fff; }
+/* The next section's surface comes up over the stones. */
+.moss-hero::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2.5rem; border-radius: 2.5rem 2.5rem 0 0; background: var(--page, var(--color-band)); }
+.moss-scene {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 10.75rem;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 1500;
+  object-fit: cover;
+  object-position: 50% 100%;
+  animation: scene-in 1.4s var(--ease-expo) backwards;
+}
+@keyframes scene-in { from { opacity: 0; transform: translateY(40px) scale(1.03); } }
+/* Leaves the jar clear between the text and the buttons. */
+.moss-gap { height: calc(117vw - 11.5rem); }
+@media (min-width: 520px) { .moss-gap { height: calc(117vw - 8.5rem); } }
+.moss-tag { display: none; }
+@media (min-width: 1024px) {
+  .moss-hero { background: radial-gradient(36% 58% at 76% 30%, #a3ad7e, transparent 80%), linear-gradient(180deg, #465030, #5c6739 60%, #39421f); }
+  .moss-scene { bottom: 0; translate: 0 calc(var(--p, 0) * 9vh); height: calc(100% - 3.5rem); aspect-ratio: auto; object-position: 74% 100%; }
+  .moss-gap { display: none; }
+  .moss-tag { position: absolute; right: max(2.5rem, calc(50vw - 40rem)); bottom: 13.5rem; display: flex; align-items: center; gap: 1rem; padding: 0.6rem 1rem 0.6rem 1.25rem; border-radius: 1.4rem; transition: translate 0.4s var(--ease-expo); }
+  .moss-tag:hover { translate: 0 -3px; }
+}
+@media (prefers-reduced-motion: reduce) { .moss-scene { animation: none; translate: none; } }
+
 /* ---- Product stage ---- */
 .stage-tile {
-  color: #12171b;
+  color: #151713;
   /* Blended photos are costly to draw, so tiles off screen are skipped. */
   content-visibility: auto;
   /* Photos blend with this backdrop only, whatever is around it. */
   isolation: isolate;
   background:
     radial-gradient(90% 60% at 50% 4%, rgb(255 255 255 / 0.95), transparent 72%),
-    radial-gradient(70% 50% at 50% 100%, rgb(142 208 236 / 0.55), transparent 76%),
-    #dfebfa;
+    radial-gradient(74% 34% at 50% 100%, rgb(158 163 142 / 0.55), transparent 78%),
+    #eeeeec;
 }
 .stage-photo {
   mix-blend-mode: multiply;
-  filter: brightness(1.1) contrast(1.05);
+  filter: url("#stage-neutral") brightness(1.12) contrast(1.05);
   mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(180deg, transparent, #000 16%, #000 90%, transparent);
   mask-composite: intersect;
 }
 html[data-theme="dark"] .stage-tile {
   background:
-    radial-gradient(90% 60% at 50% 4%, rgb(236 245 252 / 0.95), transparent 72%),
-    radial-gradient(70% 50% at 50% 100%, rgb(92 160 200 / 0.6), transparent 76%),
-    #b7cadf;
+    radial-gradient(90% 60% at 50% 4%, rgb(242 245 235 / 0.95), transparent 72%),
+    radial-gradient(70% 50% at 50% 100%, rgb(143 158 102 / 0.6), transparent 76%),
+    #c4cab6;
 }
-html[data-theme="dark"] .stage-photo.stage-photo { filter: brightness(1.06) contrast(1.05); }
+html[data-theme="dark"] .stage-photo.stage-photo { filter: url("#stage-neutral") brightness(1.08) contrast(1.05); }
 
 /* ---- Glass ---- */
 .glassy {
@@ -95,12 +157,12 @@ html[data-theme="dark"] .stage-photo.stage-photo { filter: brightness(1.06) cont
   box-shadow: var(--glass-shadow);
 }
 .glass-lt {
-  color: #12171b;
+  color: #151713;
   border: 1px solid rgb(255 255 255 / 0.8);
   background: rgb(255 255 255 / 0.66);
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
   backdrop-filter: blur(16px) saturate(1.4);
-  box-shadow: 0 12px 28px -16px rgb(39 28 94 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  box-shadow: 0 12px 28px -16px rgb(36 42 26 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.9);
 }
 .orb { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; transition: scale 0.45s var(--spring), background-color 0.25s; }
 .orb:hover { scale: 1.07; }
@@ -160,9 +222,9 @@ html[data-theme="dark"] .stage-photo.stage-photo { filter: brightness(1.06) cont
   z-index: calc(10 - var(--a));
   transform: translate3d(calc(-50% + var(--d) * var(--gap) - var(--d) * var(--a) * var(--w) * 0.04), calc(var(--a) * 5%), 0) scale(calc(1 - var(--a) * 0.15));
   transition: transform 0.95s var(--ease-expo), opacity 0.5s ease, box-shadow 0.6s;
-  box-shadow: 0 30px 50px -34px rgb(39 28 94 / 0.55);
+  box-shadow: 0 30px 50px -34px rgb(36 42 26 / 0.55);
 }
-.deck-card[data-on] { box-shadow: 0 50px 80px -40px rgb(39 28 94 / 0.75); }
+.deck-card[data-on] { box-shadow: 0 50px 80px -40px rgb(36 42 26 / 0.75); }
 .deck-card[data-far] { opacity: 0; pointer-events: none; transition: opacity 0.3s ease, transform 0s 0.3s; }
 .deck-card[data-wrap]:not([data-far]) { transition: opacity 0.6s ease; }
 .deck-more { max-width: 0; opacity: 0; transition: max-width 0.7s var(--ease-expo), opacity 0.4s; overflow: hidden; }
@@ -184,19 +246,19 @@ html[data-theme="dark"] .stage-photo.stage-photo { filter: brightness(1.06) cont
   padding: 6px;
   border-radius: 99px;
   color: #fff;
-  background: rgb(13 24 42 / 0.86);
+  background: rgb(22 25 16 / 0.86);
   border: 1px solid rgb(255 255 255 / 0.14);
   -webkit-backdrop-filter: blur(20px) saturate(1.4);
   backdrop-filter: blur(20px) saturate(1.4);
-  box-shadow: 0 24px 44px -18px rgb(12 6 34 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  box-shadow: 0 24px 44px -18px rgb(10 11 6 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.12);
   translate: -50% 0;
   transition: translate 0.6s var(--ease-expo), opacity 0.3s, visibility 0s;
 }
 .tabbar[data-hide] { translate: -50% 160%; opacity: 0; visibility: hidden; transition: translate 0.5s var(--ease-expo), opacity 0.3s, visibility 0s 0.4s; }
-.tabbar-dot { position: absolute; left: 6px; top: 6px; width: 52px; height: 52px; border-radius: 50%; background: #cde4ff; translate: calc(var(--at) * 56px + 2px) 0; transition: translate 0.6s var(--spring), scale 0.3s; }
+.tabbar-dot { position: absolute; left: 6px; top: 6px; width: 52px; height: 52px; border-radius: 50%; background: #dbe6c3; translate: calc(var(--at) * 56px + 2px) 0; transition: translate 0.6s var(--spring), scale 0.3s; }
 .tabbar-dot[data-none] { scale: 0; }
 .tabbar a { position: relative; display: grid; place-items: center; width: 56px; height: 52px; border-radius: 99px; transition: color 0.3s; }
-.tabbar a[aria-current] { color: #2a1f66; }
+.tabbar a[aria-current] { color: #282d1d; }
 .tabbar a svg { transition: scale 0.4s var(--spring); }
 .tabbar a:active svg { scale: 0.82; }
 @media (min-width: 1024px) { .tabbar { display: none; } }
@@ -212,7 +274,7 @@ html[data-theme="dark"] .stage-photo.stage-photo { filter: brightness(1.06) cont
 @media (prefers-reduced-transparency: reduce) {
   .glassy { background: var(--color-card); }
   .glass-lt { background: #fff; }
-  .tabbar { background: #0e151e; }
+  .tabbar { background: #141510; }
 }
 @media print { .tabbar { display: none; } }
 

@@ -139,7 +139,7 @@ function MemberCard({ member: m, onOpen }: { member: Employee; onOpen: () => voi
       {/* Brand tint over the monochrome portrait; it lifts on hover. */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[#3d2e86] opacity-[0.14] mix-blend-multiply transition-opacity duration-500 group-hover:opacity-0 group-focus-visible:opacity-0"
+        className="pointer-events-none absolute inset-0 bg-[#393f28] opacity-[0.14] mix-blend-multiply transition-opacity duration-500 group-hover:opacity-0 group-focus-visible:opacity-0"
       />
       {hasBio && (
         <div

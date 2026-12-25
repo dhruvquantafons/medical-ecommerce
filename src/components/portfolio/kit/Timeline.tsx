@@ -51,7 +51,7 @@ function TimelineEntry({ item, index, total }: { item: TimelineItem; index: numb
           className={cn(
             'grid size-12 place-items-center rounded-full border font-mono text-[14px] font-medium transition-[background-color,border-color,color,box-shadow] duration-500 ease-[var(--ease-out-expo)]',
             reached
-              ? 'border-primary bg-primary text-primary-foreground shadow-[0_6px_16px_-6px_rgba(61,46,134,0.6)]'
+              ? 'border-primary bg-primary text-primary-foreground shadow-[0_6px_16px_-6px_rgba(57,63,40,0.6)]'
               : 'border-line-strong bg-card text-muted-foreground',
           )}
         >

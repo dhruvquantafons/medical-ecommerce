@@ -140,7 +140,7 @@ export function CatalogPage({ items, initial }: { items: CatalogItem[]; initial:
       <div
         className={cn(
           'sticky top-[var(--header-top)] z-30 border-y border-border bg-card/85 backdrop-blur-xl transition-shadow duration-300',
-          stuck && 'shadow-[0_10px_24px_-18px_rgba(39,28,94,0.35)]',
+          stuck && 'shadow-[0_10px_24px_-18px_rgba(30,36,14,0.35)]',
         )}
       >
         {/* Phones: search and form, then type. (Grid and list look alike at one column, so the view toggle starts at tablet width.) Wide screens: one row. */}

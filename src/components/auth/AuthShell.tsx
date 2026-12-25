@@ -7,7 +7,7 @@ export function AuthShell({ title, subtitle, children, footer }: { title: string
   return (
     <div className="mesh page-mesh">
     <div className="mx-auto flex min-h-[80vh] max-w-[480px] flex-col justify-center px-4 py-12">
-      <div className="page-rise rounded-[2.5rem] border border-line bg-card p-6 shadow-[0_50px_80px_-50px_rgb(39_28_94/0.6)] md:p-10">
+      <div className="page-rise rounded-[2.5rem] border border-line bg-card p-6 shadow-[0_50px_80px_-50px_rgb(30_36_14/0.6)] md:p-10">
         <h1 className="display text-[36px] md:text-[44px]">{title}</h1>
         {subtitle && <p className="mt-3 text-[16px] leading-relaxed text-muted">{subtitle}</p>}
         <div className="mt-6">{children}</div>

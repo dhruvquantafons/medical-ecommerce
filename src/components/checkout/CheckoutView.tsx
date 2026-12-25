@@ -112,7 +112,7 @@ export function CheckoutView({ initialAddresses, initialPrescriptions }: { initi
           name: site.name,
           description: `Order of ${bill.itemCount} item${bill.itemCount === 1 ? "" : "s"}`,
           prefill: { name: selectedAddress.name, contact: `+91${selectedAddress.phone}` },
-          theme: { color: "#7c6bf0" },
+          theme: { color: "#73873d" },
           handler: async (success) => {
             try {
               const v = await fetch("/api/payments/verify", {

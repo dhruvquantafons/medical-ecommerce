@@ -65,7 +65,7 @@ export function ProductGallery({ product }: { product: Product }) {
               onClick={() => setIndex(i)}
               aria-label={`Show photo ${i + 1}`}
               aria-current={i === index}
-              className={clsx("block size-16 overflow-hidden rounded-2xl border-2 bg-white/60 transition md:size-20", i === index ? "border-[#17151f]" : "border-white/70 hover:border-[#17151f]/30")}
+              className={clsx("block size-16 overflow-hidden rounded-2xl border-2 bg-white/60 transition md:size-20", i === index ? "border-[#151713]" : "border-white/70 hover:border-[#151713]/30")}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- uploads and admin-provided URLs on any host */}
               <img src={src} alt="" className="size-full object-cover" loading="lazy" />

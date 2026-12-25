@@ -17,40 +17,40 @@
   - defines the tinted band (.pf-tint) and base type, focus and reduced-motion rules;
   - holds the portfolio kit's depth tokens, component classes and keyframes (see "Portfolio kit" below).
 
-  Contrast on white: ink #1d1d1f 16.8:1, muted #53565a 7.4:1, subtle #5a5d60 6.6:1,
-  brand #3d2e86 11.0:1, input border #818a94 3.5:1. On the tint #edf3f9: muted 5.8:1, subtle 4.8:1, brand 10.0:1.
-  Share colours: white text on #3d2e86 11:1 and #3c56d5 5.6:1; ink text on #8b9eff 7.4:1 and #b1d6ff 12:1.
+  Contrast on white: ink #1d1d1f 16.8:1, muted #565654 7.4:1, subtle #5c5d5b 6.6:1,
+  brand #393f28 11.0:1, input border #888a82 3.5:1. On the tint #f1f4ed: muted 5.8:1, subtle 4.8:1, brand 10.0:1.
+  Share colours: white text on #393f28 11:1 and #5b6838 5.6:1; ink text on #92b041 7.4:1 and #c8da9a 12:1.
 */
 
 [data-portfolio] {
   --color-background: #ffffff;
   --color-foreground: #1d1d1f;
-  --color-primary: #3d2e86;
-  --color-primary-hover: #2a1f66;
+  --color-primary: #393f28;
+  --color-primary-hover: #282d1d;
   --color-primary-foreground: #ffffff;
-  --color-muted-foreground: #53565a;
-  --color-subtle: #5a5d60;
-  --color-surface: #f3f6f9;
-  --color-tint: #edf3f9;
-  --color-secondary: #f3f6f9;
-  --color-accent: #e6ebf2;          /* raised: hover and selected rows */
-  --color-accent-foreground: #12171b;
-  --color-muted: #f3f6f9;
-  --color-border: #dce4ec;
-  --color-input: #818a94;
+  --color-muted-foreground: #565654;
+  --color-subtle: #5c5d5b;
+  --color-surface: #f5f6f4;
+  --color-tint: #f1f4ed;
+  --color-secondary: #f5f6f4;
+  --color-accent: #eaece6;          /* raised: hover and selected rows */
+  --color-accent-foreground: #151713;
+  --color-muted: #f5f6f4;
+  --color-border: #e2e4dc;
+  --color-input: #888a82;
   --color-card: #ffffff;
-  --color-card-foreground: #12171b;
+  --color-card-foreground: #151713;
   --color-popover: #ffffff;
-  --color-popover-foreground: #12171b;
+  --color-popover-foreground: #151713;
   /* Ingredient shares, deepest first. Each colour marks one ingredient row of a product. */
-  --share-1: #3d2e86;
-  --share-2: #3c56d5;
-  --share-3: #8b9eff;
-  --share-4: #b1d6ff;
+  --share-1: #393f28;
+  --share-2: #5b6838;
+  --share-3: #92b041;
+  --share-4: #c8da9a;
   --share-1-ink: #ffffff;
   --share-2-ink: #ffffff;
-  --share-3-ink: #12171b;
-  --share-4-ink: #12171b;
+  --share-3-ink: #151713;
+  --share-4-ink: #151713;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
@@ -128,22 +128,22 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   /* Layered depth: a contact shadow, a mid shadow and a long soft one, plus a faint top highlight. */
   --pf-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  --pf-shadow-1: 0 1px 1px rgba(39, 28, 94, 0.04), 0 2px 4px -1px rgba(39, 28, 94, 0.05), 0 6px 14px -8px rgba(39, 28, 94, 0.12), var(--pf-highlight);
-  --pf-shadow-2: 0 1px 2px rgba(39, 28, 94, 0.05), 0 6px 12px -6px rgba(39, 28, 94, 0.1), 0 18px 40px -20px rgba(39, 28, 94, 0.26), var(--pf-highlight);
-  --pf-shadow-3: 0 2px 4px -1px rgba(39, 28, 94, 0.06), 0 12px 24px -12px rgba(39, 28, 94, 0.16), 0 36px 72px -32px rgba(39, 28, 94, 0.36), var(--pf-highlight);
+  --pf-shadow-1: 0 1px 1px rgba(36, 42, 26, 0.04), 0 2px 4px -1px rgba(36, 42, 26, 0.05), 0 6px 14px -8px rgba(36, 42, 26, 0.12), var(--pf-highlight);
+  --pf-shadow-2: 0 1px 2px rgba(36, 42, 26, 0.05), 0 6px 12px -6px rgba(36, 42, 26, 0.1), 0 18px 40px -20px rgba(36, 42, 26, 0.26), var(--pf-highlight);
+  --pf-shadow-3: 0 2px 4px -1px rgba(36, 42, 26, 0.06), 0 12px 24px -12px rgba(36, 42, 26, 0.16), 0 36px 72px -32px rgba(36, 42, 26, 0.36), var(--pf-highlight);
 
-  /* Backgrounds (kit/Backdrop.tsx). Washes are the logo's indigo and a clinical aqua.
+  /* Backgrounds (kit/Backdrop.tsx). Washes are two tones of moss.
      Strengths are set so that even two overlapping wash centres on the tint band keep text AA:
-     muted #53565a >= 5.3:1, subtle #5a5d60 >= 4.7:1 (checked 2026-11-17). */
-  --pf-base: #f7f9fc;
+     muted #565654 >= 5.3:1, subtle #5c5d5b >= 4.7:1 (checked 2026-11-17). */
+  --pf-base: #f8f9f7;
   --page: var(--pf-base);
-  --page-rgb: 247 249 252;
-  --pf-focus: rgba(61, 46, 134, 0.16);
-  --pf-wash-violet: rgba(96, 140, 240, 0.12);
-  --pf-wash-aqua: rgba(70, 195, 195, 0.13);
-  --pf-wash-iris: rgba(61, 46, 134, 0.06);
-  --pf-pattern-dot: #c5d5e7;
-  --pf-pattern-line: #dce6f0;
+  --page-rgb: 248 249 247;
+  --pf-focus: rgba(57, 63, 40, 0.16);
+  --pf-wash-violet: rgba(129, 151, 68, 0.12);
+  --pf-wash-aqua: rgba(171, 183, 138, 0.13);
+  --pf-wash-iris: rgba(57, 63, 40, 0.06);
+  --pf-pattern-dot: #d0d5c4;
+  --pf-pattern-line: #e3e6dd;
   --color-success: #17734a;
   --color-caution-bg: #fff6e0;
   --color-caution-fg: #7a4b00;
@@ -363,48 +363,48 @@
   }
 }
 
-/* ---- Dark theme: the same roles, on a violet-black bench. Contrast on #090d10 / #11151b:
+/* ---- Dark theme: the same roles, on a violet-black bench. Contrast on #0c0c0a / #141512:
    foreground 16:1 / 15:1, muted 9:1, subtle 7:1, primary 8.8:1; ink on primary buttons 8.8:1. ---- */
 html[data-theme='dark'] [data-portfolio] {
-  --color-background: #090d10;
-  --color-foreground: #ebf1f9;
-  --color-primary: #9bacff;
-  --color-primary-hover: #9dcaff;
-  --color-primary-foreground: #0d1319;
-  --color-muted-foreground: #aab6c3;
-  --color-subtle: #94a2b0;
-  --color-surface: #141a20;
-  --color-tint: #0c1218;
-  --color-secondary: #141a20;
-  --color-accent: #1c242e;
-  --color-accent-foreground: #ebf1f9;
-  --color-muted: #141a20;
-  --color-border: #1f2a36;
-  --color-input: #627181;
-  --color-card: #11151b;
-  --color-card-foreground: #ebf1f9;
-  --color-popover: #141a20;
-  --color-popover-foreground: #ebf1f9;
+  --color-background: #0c0c0a;
+  --color-foreground: #eff1ea;
+  --color-primary: #9ebc4a;
+  --color-primary-hover: #bacf7f;
+  --color-primary-foreground: #11130f;
+  --color-muted-foreground: #b3b6ab;
+  --color-subtle: #9da295;
+  --color-surface: #191a15;
+  --color-tint: #11120e;
+  --color-secondary: #191a15;
+  --color-accent: #22241e;
+  --color-accent-foreground: #eff1ea;
+  --color-muted: #191a15;
+  --color-border: #282a22;
+  --color-input: #6d7165;
+  --color-card: #141512;
+  --color-card-foreground: #eff1ea;
+  --color-popover: #191a15;
+  --color-popover-foreground: #eff1ea;
   --color-success: #6fd3a0;
   --color-destructive: #ff9d91;
   --color-caution-bg: #33260b;
   --color-caution-fg: #f3cf82;
   --color-caution-border: #5a4518;
-  --share-1: #6e87ff;
-  --share-2: #9bacff;
-  --share-3: #c1deff;
-  --share-4: #3c56d5;
-  --share-1-ink: #0d1319;
-  --share-2-ink: #0d1319;
+  --share-1: #809939;
+  --share-2: #9ebc4a;
+  --share-3: #d2e0b4;
+  --share-4: #5b6838;
+  --share-1-ink: #11130f;
+  --share-2-ink: #11130f;
   --share-4-ink: #ffffff;
-  --pf-base: #090d10;
-  --page-rgb: 9 13 16;
-  --pf-focus: rgba(179, 165, 255, 0.28);
-  --pf-wash-violet: rgba(84, 118, 232, 0.16);
-  --pf-wash-aqua: rgba(60, 180, 178, 0.1);
-  --pf-wash-iris: rgba(124, 104, 232, 0.12);
-  --pf-pattern-dot: #1e2a36;
-  --pf-pattern-line: #141b24;
+  --pf-base: #0c0c0a;
+  --page-rgb: 12 12 10;
+  --pf-focus: rgba(158, 188, 74, 0.28);
+  --pf-wash-violet: rgba(114, 133, 64, 0.16);
+  --pf-wash-aqua: rgba(156, 169, 118, 0.1);
+  --pf-wash-iris: rgba(113, 130, 65, 0.12);
+  --pf-pattern-dot: #272a21;
+  --pf-pattern-line: #1a1b16;
   --pf-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
   --pf-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), var(--pf-highlight);
   --pf-shadow-2: 0 14px 34px -18px rgba(0, 0, 0, 0.8), var(--pf-highlight);

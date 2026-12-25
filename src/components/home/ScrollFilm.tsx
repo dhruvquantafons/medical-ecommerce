@@ -176,7 +176,7 @@ export function ScrollFilm() {
         </ol>
         <div className="scrub-foot">
           <div className="scrub-bar" aria-hidden><i /><i /><i /></div>
-          <ButtonLink href="/shop" size="lg" className="!bg-white !text-[#12171b] hover:!bg-[#dfeefe]">Shop medicines</ButtonLink>
+          <ButtonLink href="/shop" size="lg" className="!bg-white !text-[#151713] hover:!bg-[#e8efda]">Shop medicines</ButtonLink>
           <p className="scrub-credit">Stock footage: Mixkit</p>
         </div>
       </div>
