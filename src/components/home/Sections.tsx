@@ -1,9 +1,9 @@
-import { ArrowUpRight, Plus, Star } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import clsx from "clsx";
 import type { Category, Product } from "@/data/types";
-import { faqs, promises, reviews } from "@/data/home";
+import { faqs, promises } from "@/data/home";
 import { site } from "@/config/site";
 import { formatPrice } from "@/lib/format";
 import { descriptionSummary } from "@/lib/description";
@@ -138,31 +138,6 @@ export function Promises() {
         ))}
       </Track>
     </div>
-  );
-}
-
-export function Reviews() {
-  return (
-    <>
-      <SectionHeading title={<>Loved by our <em>community</em></>} />
-      <Track kind="enter" className="grid gap-4 md:grid-cols-3">
-        {reviews.map((r, i) => (
-          <figure key={r.name} style={order(i * 1.5)} className="rise flex flex-col rounded-[2rem] bg-tile p-6 md:p-8">
-            <div className="flex gap-0.5 text-brand-800" aria-label={`${r.rating} out of 5 stars`}>
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className={clsx("size-4", i < r.rating ? "fill-current" : "opacity-25")} />
-              ))}
-            </div>
-            <blockquote className="mt-5 flex-1 text-[19px] leading-snug tracking-[-0.02em]">“{r.text}”</blockquote>
-            <figcaption className="mt-6 text-sm">
-              <span className="font-medium">{r.name}</span> <span className="text-muted">· {r.city}</span>
-              <span className="block text-xs text-muted">on {r.product}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </Track>
-      <p className="mt-5 text-center text-sm text-muted">Sample reviews for demonstration.</p>
-    </>
   );
 }
 

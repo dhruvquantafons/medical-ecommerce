@@ -163,6 +163,18 @@ html[data-theme="dark"] {
 .moss-gap { height: calc(117vw - 11.5rem); }
 @media (min-width: 520px) { .moss-gap { height: calc(117vw - 8.5rem); } }
 .moss-tag { display: none; }
+@media (max-width: 639px) {
+  .moss-cta .slide { flex: 1; width: auto; min-width: 0; }
+  .moss-gap { margin-bottom: -0.75rem; }
+  /* The buttons share one row here, so the hero is shorter: the scene and its ground move down to match. */
+  .moss-scene { bottom: 5rem; }
+  .moss-hero {
+    background:
+      radial-gradient(70% 15rem at 52% calc(100% - 20.5rem), rgb(158 170 118 / 0.72), transparent),
+      linear-gradient(180deg, #465030, #566035 45%, #39421f calc(100% - 10.25rem), #12170a calc(100% - 5.25rem));
+  }
+}
+@media (max-width: 419px) { .moss-cta .slide-chev { display: none; } }
 @media (min-width: 1024px) {
   .moss-hero { background: radial-gradient(36% 58% at 76% 30%, #a3ad7e, transparent 80%), linear-gradient(180deg, #465030, #5c6739 60%, #39421f); }
   /* Fills the hero like object-fit: cover, keeping the jar at the same place in the window. */

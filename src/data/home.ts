@@ -15,13 +15,6 @@ export const promises = [
   { icon: "ShieldCheck", stat: "FSSAI", title: "Made in India", text: "Manufactured in certified facilities." },
 ];
 
-/** Sample reviews for the design. Replace with real customer reviews before launch. */
-export const reviews = [
-  { name: "Priya S.", city: "Bengaluru", product: "Daily Synbiotic", text: "Two weeks in and the bloating after lunch is finally gone. One capsule a day is easy to stick to.", rating: 5 },
-  { name: "Arjun M.", city: "Pune", product: "Magnesium Glycinate Night", text: "I fall asleep faster and wake up without feeling groggy. Gentle and no weird aftertaste.", rating: 5 },
-  { name: "Neha K.", city: "Delhi", product: "Marine Collagen Glow", text: "Dissolves completely in my morning coffee. My skin feels more hydrated after a month.", rating: 4 },
-];
-
 export const faqs = [
   { q: "Are your supplements safe to take every day?", a: "Yes. Our formulations are designed for daily use at the recommended dose. If you are pregnant, nursing, on medication or have a medical condition, please check with your doctor first." },
   { q: "How long before I notice a difference?", a: "Most people notice changes in 2–4 weeks of daily use. Consistency matters more than timing." },

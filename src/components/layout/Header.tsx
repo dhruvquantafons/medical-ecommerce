@@ -38,7 +38,7 @@ export async function Header() {
             <Link href="/store#faq" className={navLink}>FAQ</Link>
           </div>
         </nav>
-        <div className="glassy flex h-[52px] items-center rounded-full px-3 md:px-5">
+        <div className="glassy flex h-[52px] items-center rounded-full pr-3 pl-2 md:pr-5 md:pl-2.5">
           <Logo />
         </div>
         <div className="glassy flex h-[52px] items-center gap-0.5 justify-self-end rounded-full px-[3px]">

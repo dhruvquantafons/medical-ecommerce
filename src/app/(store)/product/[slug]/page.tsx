@@ -68,7 +68,7 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
           </div>
 
           <div className="sheet -mt-9 px-5 pt-8 md:px-10 lg:mt-0 lg:rounded-none lg:px-0 lg:pt-6 lg:pr-6">
-            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm text-muted">
+            <nav aria-label="Breadcrumb" className="relative z-[1] flex flex-wrap items-center gap-1.5 text-sm text-muted">
               <Link href="/shop" className="inline-flex min-h-11 items-center hover:text-ink">Shop</Link>
               {product.categoryName && (
                 <>

@@ -3,7 +3,7 @@ import { ScrollFilm } from "@/components/home/ScrollFilm";
 import { StageHero } from "@/components/home/StageHero";
 import { ProductTabs } from "@/components/home/ProductTabs";
 import { Track } from "@/components/motion/Track";
-import { CollectionCards, CtaBand, Faq, Promises, QuickCards, Reviews, SectionHeading, Spotlight } from "@/components/home/Sections";
+import { CollectionCards, CtaBand, Faq, Promises, QuickCards, SectionHeading, Spotlight } from "@/components/home/Sections";
 
 export default async function Home() {
   const [bestsellers, newArrivals, categories, all] = await Promise.all([getBestsellers(8), getNewArrivals(8), getCategories(), getProducts({})]);
@@ -48,10 +48,6 @@ export default async function Home() {
 
         <section className={section}>
           <Promises />
-        </section>
-
-        <section className={section}>
-          <Reviews />
         </section>
 
         <section id="faq" className={`${section} scroll-mt-20`}>

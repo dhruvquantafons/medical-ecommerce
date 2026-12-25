@@ -22,7 +22,7 @@ const STEPS = [
 ];
 
 // Must match the media query for .journey in motion.css.
-const PINNED = '(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)';
+const PINNED = '(min-width: 1024px) and (min-height: 740px) and (prefers-reduced-motion: no-preference)';
 const subscribe = (cb: () => void) => {
   const mq = window.matchMedia(PINNED);
   mq.addEventListener('change', cb);
@@ -54,16 +54,16 @@ export function OrderJourney({ photos }: { photos: string[] }) {
             setStep(s => (s === next ? s : next));
           }}
         >
-          <div className="journey-pin py-20 lg:py-0">
+          <div className="journey-pin">
             <Container>
               <div className="journey-grid">
                 <div>
-                  <h2 id="pf-journey-title" className="max-w-[14ch] text-[40px] leading-[1.02] tracking-[-0.04em] md:text-[56px]">
+                  <h2 id="pf-journey-title" className="journey-title max-w-[14ch] leading-[1.02] tracking-[-0.04em]">
                     How your order reaches you
                   </h2>
-                  <div className="journey-list mt-10">
+                  <div className="journey-list">
                     <span className="journey-rail" aria-hidden="true" />
-                    <ol className="space-y-8 lg:space-y-0">
+                    <ol>
                       {STEPS.map((s, i) => {
                         const on = !pinned || i === step;
                         const text = (
@@ -95,7 +95,7 @@ export function OrderJourney({ photos }: { photos: string[] }) {
                       })}
                     </ol>
                   </div>
-                  <div className="mt-8 lg:pl-9">
+                  <div className="journey-cta">
                     <ActionButton asChild size="lg" arrow>
                       <Link href="/shop">Shop the range</Link>
                     </ActionButton>

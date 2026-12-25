@@ -151,10 +151,10 @@ export function CatalogPage({ items, initial }: { items: CatalogItem[]; initial:
             <input
               id="pf-catalog-search"
               type="search"
-              placeholder="Product or ingredient"
+              placeholder="Name or ingredient"
               value={query}
               onChange={e => setQuery(e.target.value)}
-              className="h-11 w-full rounded-full border border-input bg-card pr-10 pl-10 text-[16px] transition-[border-color,box-shadow] duration-200 placeholder:text-subtle hover:border-foreground/60 focus:border-primary focus:shadow-[0_0_0_4px_var(--pf-focus)] focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
+              className="h-11 w-full rounded-full border border-input bg-card pr-10 pl-10 text-[16px] text-ellipsis placeholder:text-ellipsis max-sm:pr-4 transition-[border-color,box-shadow] duration-200 placeholder:text-subtle hover:border-foreground/60 focus:border-primary focus:shadow-[0_0_0_4px_var(--pf-focus)] focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
             />
             {query && (
               <button
@@ -168,7 +168,7 @@ export function CatalogPage({ items, initial }: { items: CatalogItem[]; initial:
             )}
           </div>
 
-          <div className="pf-no-scrollbar relative col-span-2 row-start-2 min-w-0 overflow-x-auto sm:col-span-1 lg:overflow-visible">
+          <div className="pf-no-scrollbar relative col-span-2 row-start-2 -m-1.5 min-w-0 overflow-x-auto p-1.5 sm:col-span-1 lg:overflow-visible">
             <span id="pf-type-label" className="sr-only">Type</span>
             <ToggleGroup.Root
               type="single"

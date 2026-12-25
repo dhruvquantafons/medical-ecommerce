@@ -253,7 +253,7 @@ export function CheckoutView({ initialAddresses, initialPrescriptions }: { initi
                 </li>
               ))}
             </ul>
-            <Link href="/cart" className="mt-2 inline-block text-xs font-semibold text-brand-700 hover:underline">Edit cart</Link>
+            <Link href="/cart" className="mt-1 inline-flex min-h-11 items-center text-xs font-semibold text-brand-700 hover:underline">Edit cart</Link>
           </Step>
         </div>
 
