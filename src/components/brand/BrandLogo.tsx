@@ -1,13 +1,11 @@
 import { useId } from "react";
 
 /*
-  The Syncytium mark: a medical plus made of soft, fused cells (a syncytium is many cells joined into one),
-  with an S running through it. The name is Figtree, drawn as outlines so it never waits for a font.
-  Copies for use outside the site: public/brand/syncytium-*.svg. Tab icons: src/app/icon.png, apple-icon.png, favicon.ico.
+  The Syncytium mark: a sharp medical plus with two leaf-round corners, parted by a flowing S. The name is Figtree, drawn as outlines so it never waits for a font.
+  Copies for use outside the site: public/brand/syncytium-*.svg. Tab icons: src/app/icon.png, icon1.png, apple-icon.png, favicon.ico (a glass rendering of the same mark).
 */
-const PLUS =
-  "M33 21A17 17 0 0 1 67 21V24Q67 33 76 33H79A17 17 0 0 1 79 67H76Q67 67 67 76V79A17 17 0 0 1 33 79V76Q33 67 24 67H21A17 17 0 0 1 21 33H24Q33 33 33 24Z";
-const S_CUT = "M80 23C64 33 37 26 37 40C37 51 63 49 63 60C63 74 36 67 20 77";
+const PLUS = "M32 5H68V32H95V41A27 27 0 0 1 68 68V95H32V68H5V59A27 27 0 0 1 32 32Z";
+const S_CUT = "M72 14C40 14 32 34 50 50C68 66 60 86 28 86";
 const NAME =
   "M136 55.8Q132.5 55.8 129.6 54.9Q126.7 54.1 124.5 52.6Q122.3 51.2 120.8 49.3Q119.4 47.5 118.8 45.5L126.1 43.3Q126.9 45.7 129.4 47.4Q131.8 49.2 135.4 49.3Q139.6 49.3 142 47.6Q144.4 45.8 144.4 43Q144.4 40.5 142.4 38.8Q140.3 37.2 136.9 36.3L131.4 34.9Q128.2 34.1 125.7 32.5Q123.2 30.9 121.7 28.4Q120.3 26 120.3 22.7Q120.3 16.4 124.4 12.9Q128.5 9.4 136.1 9.4Q140.4 9.4 143.6 10.7Q146.8 12.1 149 14.3Q151.1 16.6 152.1 19.5L144.9 21.8Q144 19.2 141.6 17.6Q139.2 15.9 135.7 15.9Q132.1 15.9 130 17.6Q127.9 19.4 127.9 22.4Q127.9 24.9 129.5 26.3Q131.2 27.7 134 28.4L139.5 29.7Q145.5 31.2 148.8 34.8Q152.2 38.4 152.2 42.7Q152.2 46.6 150.3 49.5Q148.4 52.4 144.8 54.1Q141.2 55.8 136 55.8M162.7 68.6Q161.1 68.6 159.2 68Q157.4 67.4 155.6 66.5L158.3 60.7Q159.5 61.3 160.6 61.6Q161.6 62 162.2 62Q163.8 62 164.8 61.2Q165.9 60.4 166.5 58.8L168.2 54.7L154 23L161.8 23L171.6 46.6L181.1 23L188.9 23L174.1 58.4Q172.7 61.5 171.3 63.8Q170 66.1 167.9 67.3Q165.9 68.6 162.7 68.6M199 55L191.8 55L191.8 23L198.5 23L198.8 27.5Q200.4 25 202.8 23.6Q205.3 22.2 208.5 22.2Q212.3 22.2 215.1 23.8Q217.8 25.3 219.2 28.5Q220.7 31.8 220.7 37L220.7 55L213.5 55L213.5 38.6Q213.5 34.8 212.6 32.7Q211.8 30.6 210.2 29.8Q208.6 29 206.5 29Q202.9 28.9 200.9 31.3Q199 33.8 199 38.3M241.5 55.8Q236.5 55.8 232.8 53.6Q229 51.5 226.8 47.7Q224.7 43.9 224.7 39Q224.7 34.1 226.8 30.3Q229 26.5 232.7 24.4Q236.5 22.2 241.3 22.2Q246.1 22.2 249.9 24.5Q253.8 26.8 255.6 31L249 33.6Q247.9 31.4 245.8 30.2Q243.7 28.9 241 28.9Q238.4 28.9 236.3 30.2Q234.3 31.5 233.1 33.8Q232 36.1 232 39Q232 41.9 233.2 44.2Q234.4 46.5 236.4 47.8Q238.5 49.1 241.1 49.1Q243.8 49.1 245.9 47.7Q248.1 46.4 249.1 44L255.7 46.6Q253.9 50.9 250.1 53.3Q246.3 55.8 241.5 55.8M263.7 68.6Q262.2 68.6 260.3 68Q258.4 67.4 256.7 66.5L259.4 60.7Q260.6 61.3 261.6 61.6Q262.7 62 263.3 62Q264.8 62 265.9 61.2Q266.9 60.4 267.6 58.8L269.3 54.7L255.1 23L262.9 23L272.6 46.6L282.2 23L290 23L275.1 58.4Q273.8 61.5 272.4 63.8Q271 66.1 269 67.3Q266.9 68.6 263.7 68.6M305.6 55.8Q300.6 55.8 297.9 53.2Q295.2 50.7 295.2 46L295.2 29.1L289.9 29.1L289.9 23L295.2 23L295.2 13L302.3 13L302.3 23L311 23L311 29.1L302.3 29.1L302.3 44.6Q302.3 46.9 303.4 48Q304.5 49.2 306.5 49.2Q307.1 49.2 307.9 48.9Q308.7 48.7 309.6 48L312.3 53.4Q310.6 54.6 308.9 55.2Q307.3 55.8 305.6 55.8M324.2 55L317.1 55L317.1 23L324.2 23L324.2 55M320.7 16.9Q318.9 16.9 317.7 15.7Q316.4 14.4 316.4 12.7Q316.4 11 317.7 9.8Q318.9 8.5 320.7 8.5Q322.4 8.5 323.6 9.8Q324.9 11 324.9 12.7Q324.9 14.4 323.6 15.7Q322.4 16.9 320.7 16.9M342.7 55.8Q338.9 55.8 336.2 54.2Q333.5 52.7 332 49.4Q330.5 46.2 330.5 41L330.5 23L337.7 23L337.7 39.4Q337.7 43.2 338.6 45.3Q339.5 47.4 341 48.2Q342.6 49 344.7 49Q348.3 49.1 350.3 46.7Q352.3 44.2 352.3 39.7L352.3 23L359.4 23L359.4 55L352.7 55L352.3 50.5Q350.8 53 348.3 54.4Q345.9 55.8 342.7 55.8M373.1 55L365.9 55L365.9 23L372.6 23L373 27.3Q374.4 24.8 376.7 23.5Q379 22.2 382 22.2Q385.8 22.2 388.5 24Q391.2 25.7 392.4 29.2Q393.8 25.8 396.4 24Q398.9 22.2 402.4 22.2Q408 22.2 411 25.8Q414 29.3 413.9 36.7L413.9 55L406.8 55L406.8 38.6Q406.8 34.8 406 32.7Q405.2 30.6 403.7 29.8Q402.3 29 400.5 29Q397.2 28.9 395.3 31.3Q393.5 33.8 393.5 38.3L393.5 55L386.3 55L386.3 38.6Q386.3 34.8 385.5 32.7Q384.7 30.6 383.3 29.8Q381.9 29 380.1 29Q376.7 28.9 374.9 31.3Q373.1 33.8 373.1 38.3";
 const HEALTH =
@@ -18,6 +16,9 @@ const WIDTH = 419;
 export function BrandLogo({ height = 32, tone = "auto", className = "" }: { height?: number; tone?: "auto" | "light"; className?: string }) {
   const id = useId();
   const light = tone === "light";
+  const sheen = light
+    ? ["#fff", "var(--color-lavender)"]
+    : ["color-mix(in srgb, var(--color-brand-700) 80%, #a9bf5c)", "color-mix(in srgb, var(--color-brand-700) 88%, #1a200a)"];
   return (
     <svg
       role="img"
@@ -27,11 +28,15 @@ export function BrandLogo({ height = 32, tone = "auto", className = "" }: { heig
       width={Math.round((WIDTH / 100) * height)}
       className={`shrink-0 ${light ? "text-white" : "text-ink"} ${className}`}
     >
+      <linearGradient id={`${id}g`} x1="0" y1="0" x2="0.6" y2="1">
+        <stop style={{ stopColor: sheen[0] }} />
+        <stop offset="1" style={{ stopColor: sheen[1] }} />
+      </linearGradient>
       <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
         <path fill="#fff" d="M0 0h100v100H0z" />
         <path d={S_CUT} fill="none" stroke="#000" strokeWidth="7.5" />
       </mask>
-      <path d={PLUS} fill={light ? "var(--color-lavender)" : "var(--color-brand-700)"} mask={`url(#${id})`} />
+      <path d={PLUS} fill={`url(#${id}g)`} mask={`url(#${id})`} />
       <path d={NAME} fill="currentColor" />
       <path d={HEALTH} fill="currentColor" opacity="0.8" />
     </svg>
