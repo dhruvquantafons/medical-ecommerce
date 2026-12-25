@@ -30,7 +30,7 @@ export function Navbar({ onSearchClick }: NavbarProps) {
   return (
     <SmartHeader className="sticky top-0 z-40 h-[var(--header-h)]">
       <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-2 px-3 pt-2 sm:px-6 md:pt-3 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-        <Link href="/" className="glassy flex h-[52px] shrink-0 items-center justify-self-start rounded-full px-3 md:px-5" aria-label="Syncytium Health home">
+        <Link href="/" className="glassy flex h-[52px] shrink-0 items-center justify-self-start rounded-full pr-3 pl-2 max-[400px]:pr-2.5 md:pr-5 md:pl-2.5" aria-label="Syncytium Health home">
           <Logo height={30} />
         </Link>
 
