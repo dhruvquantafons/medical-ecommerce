@@ -8,6 +8,7 @@ import { SlideLink } from '@/components/ui/SlideLink';
 import { Track } from '../motion/Track';
 import { Container } from './site';
 import { CountUp } from './kit';
+import { MossScene } from './MossScene';
 
 export interface HomeFacts {
   formulations: number;
@@ -41,8 +42,8 @@ const HEADLINE = ['Medicines and daily supplements,', 'with every ingredient lis
 const rise = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
 
 /**
- * Home hero: our own softgel jar on mossy stone, under two-tone type. The scene is one cut-out picture
- * (public/images/scene, see README) over a moss gradient; it sinks a little as the page scrolls.
+ * Home hero: our own softgel jar on mossy stone, under two-tone type. The scene is a set of
+ * cut-out layers (MossScene.tsx) over a moss gradient; it sinks a little as the page scrolls.
  */
 export function HeroSection({ products, areas, hasPrescription, facts }: HeroSectionProps) {
   const jar = products.find(p => /lycotium/i.test(p.name));
@@ -59,10 +60,7 @@ export function HeroSection({ products, areas, hasPrescription, facts }: HeroSec
 
   return (
     <Track kind="past" as="section" className="moss-hero" aria-labelledby="pf-hero-title">
-      <picture>
-        <source media="(max-width: 1023px)" srcSet="/images/scene/moss-phone.webp" />
-        <img src="/images/scene/moss-wide.webp" alt="A jar of LYCOTIUM softgels standing on mossy stones" className="moss-scene" fetchPriority="high" />
-      </picture>
+      <MossScene />
 
       <Container className="relative flex flex-col pt-[calc(var(--header-h)+3.5rem)] pb-20 lg:min-h-[max(100dvh,46rem)] lg:pt-[calc(var(--header-h)+2rem)]">
         <div className="flex flex-col lg:flex-1 lg:justify-center">
