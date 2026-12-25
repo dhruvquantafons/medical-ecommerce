@@ -255,7 +255,7 @@ function SortHeader({ label, k, sort, onSort, align = 'left', className }: { lab
         type="button"
         onClick={() => onSort(k)}
         className={cn(
-          'inline-flex h-11 lg:h-8 items-center gap-1.5 rounded-md px-1.5 transition-colors hover:bg-accent hover:text-foreground',
+          'inline-flex h-11 lg:h-8 items-center gap-1.5 rounded-md px-1.5 focus-visible:outline-offset-0! transition-colors hover:bg-accent hover:text-foreground',
           align === 'right' ? '-mr-1.5 flex-row-reverse' : '-ml-1.5',
           active && 'text-primary',
         )}

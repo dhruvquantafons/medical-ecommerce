@@ -41,9 +41,9 @@ export function CategoryManager({ categories }: { categories: AdminCategory[] })
       <div className="mb-4 flex justify-end">
         <Button onClick={() => open(blank((categories.at(-1)?.sortOrder ?? -1) + 1))}>+ New collection</Button>
       </div>
-      <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {categories.map((c) => (
-          <li key={c.id} className="card flex items-center gap-3 p-4">
+          <li key={c.id} className="card flex min-w-0 items-center gap-3 p-4">
             <span className="grid size-11 shrink-0 place-items-center rounded-xl" style={{ background: `${c.color}18`, color: c.color }}>
               <Icon name={c.icon} className="size-5" />
             </span>
@@ -56,7 +56,7 @@ export function CategoryManager({ categories }: { categories: AdminCategory[] })
                 · /collections/{c.slug}
               </p>
             </div>
-            <button aria-label={`Edit ${c.name}`} onClick={() => open({ ...c })} className="rounded p-1.5 text-muted hover:bg-gray-100 hover:text-ink">
+            <button aria-label={`Edit ${c.name}`} onClick={() => open({ ...c })} className="rounded p-1.5 max-lg:p-3.5 text-muted hover:bg-gray-100 hover:text-ink">
               <Pencil className="size-4" />
             </button>
             <button
@@ -64,7 +64,7 @@ export function CategoryManager({ categories }: { categories: AdminCategory[] })
               disabled={pending || c.productCount > 0}
               title={c.productCount > 0 ? "Move or delete its products first" : undefined}
               onClick={() => confirm(`Delete the "${c.name}" collection?`) && run(() => deleteCategory(c.id))}
-              className="rounded p-1.5 text-muted hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
+              className="rounded p-1.5 max-lg:p-3.5 text-muted hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
             >
               <Trash2 className="size-4" />
             </button>

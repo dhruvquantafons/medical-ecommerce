@@ -137,9 +137,9 @@ export function CatalogItemManager({ items }: { items: CatalogItem[] }) {
           <p className="text-sm text-muted">Add your first medicine above.</p>
         </div>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {items.map((item) => (
-            <li key={item.id} className="card flex items-center gap-3 p-4">
+            <li key={item.id} className="card flex min-w-0 items-center gap-3 p-4">
               <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gray-100 text-gray-400">
                 <FlaskConical className="size-5" />
               </span>
@@ -157,7 +157,7 @@ export function CatalogItemManager({ items }: { items: CatalogItem[] }) {
               <button
                 aria-label={`Edit ${item.name}`}
                 onClick={() => open(fromItem(item))}
-                className="rounded p-1.5 text-muted hover:bg-gray-100 hover:text-ink"
+                className="rounded p-1.5 max-lg:p-3.5 text-muted hover:bg-gray-100 hover:text-ink"
               >
                 <Pencil className="size-4" />
               </button>
@@ -165,7 +165,7 @@ export function CatalogItemManager({ items }: { items: CatalogItem[] }) {
                 aria-label={`Delete ${item.name}`}
                 disabled={pending}
                 onClick={() => confirm(`Delete "${item.name}"?`) && run(() => deleteCatalogItem(item.id))}
-                className="rounded p-1.5 text-muted hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
+                className="rounded p-1.5 max-lg:p-3.5 text-muted hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
               >
                 <Trash2 className="size-4" />
               </button>

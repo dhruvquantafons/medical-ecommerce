@@ -100,7 +100,7 @@ export function AdminShell({ user, pendingRx, children }: { user: { name: string
       )}
       <div className="min-w-0 flex-1">
         <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-line bg-card px-4 py-3 lg:hidden">
-          <button onClick={() => setOpen(true)} aria-label="Open menu" className="rounded p-1.5 hover:bg-gray-100">
+          <button onClick={() => setOpen(true)} aria-label="Open menu" className="-ml-1.5 grid size-11 place-items-center rounded hover:bg-gray-100">
             <Menu className="size-5" />
           </button>
           <BrandLogo height={28} />

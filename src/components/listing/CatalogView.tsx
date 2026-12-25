@@ -45,7 +45,7 @@ export function CatalogView({
 
       <div className="mt-8 mb-6 flex flex-wrap items-center justify-between gap-4 md:mt-12">
         {activeSlug !== null ? (
-          <nav aria-label="Collections" className="no-scrollbar -mx-4 flex max-w-full gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:px-0">
+          <nav aria-label="Collections" className="no-scrollbar -mx-4 flex max-w-full gap-2 overflow-x-auto px-4 py-1.5 md:-mx-1.5 md:px-1.5">
             <Link href="/shop" className={tab(activeSlug === undefined)} aria-current={activeSlug === undefined ? "page" : undefined}>
               All
             </Link>

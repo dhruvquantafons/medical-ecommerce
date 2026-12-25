@@ -52,7 +52,7 @@ export function SectionNav({ items, label = 'On this page' }: { items: { id: str
       className="sticky top-[var(--header-top)] z-30 border-b border-border bg-card"
     >
       <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6">
-        <ul className="pf-no-scrollbar relative -mx-1 flex gap-1 overflow-x-auto py-2">
+        <ul className="pf-no-scrollbar relative -mx-1.5 flex gap-1 overflow-x-auto px-1.5 py-2">
           {items.map(item => {
             const isActive = item.id === active;
             return (

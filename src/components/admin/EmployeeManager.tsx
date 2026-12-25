@@ -86,9 +86,9 @@ export function EmployeeManager({ employees }: { employees: Employee[] }) {
           <p className="text-sm text-muted">Add your first team member above.</p>
         </div>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {employees.map((e) => (
-            <li key={e.id} className="card flex items-center gap-3 p-4">
+            <li key={e.id} className="card flex min-w-0 items-center gap-3 p-4">
               {e.photoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -115,7 +115,7 @@ export function EmployeeManager({ employees }: { employees: Employee[] }) {
               <button
                 aria-label={`Edit ${e.name}`}
                 onClick={() => open(fromEmployee(e))}
-                className="rounded p-1.5 text-muted hover:bg-gray-100 hover:text-ink"
+                className="rounded p-1.5 max-lg:p-3.5 text-muted hover:bg-gray-100 hover:text-ink"
               >
                 <Pencil className="size-4" />
               </button>
@@ -125,7 +125,7 @@ export function EmployeeManager({ employees }: { employees: Employee[] }) {
                 onClick={() =>
                   confirm(`Delete "${e.name}"?`) && run(() => deleteEmployee(e.id))
                 }
-                className="rounded p-1.5 text-muted hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
+                className="rounded p-1.5 max-lg:p-3.5 text-muted hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
               >
                 <Trash2 className="size-4" />
               </button>
