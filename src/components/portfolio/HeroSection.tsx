@@ -2,12 +2,13 @@
 
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import type { Product } from '@/data/types';
-import { Film } from '../motion/Film';
+import { SlideLink } from '@/components/ui/SlideLink';
 import { Track } from '../motion/Track';
-import { filmFor } from './films';
 import { Container } from './site';
-import { ActionButton, CountUp, parallaxLayer, usePointerParallax } from './kit';
+import { CountUp } from './kit';
+import { MossScene } from './MossScene';
 
 export interface HomeFacts {
   formulations: number;
@@ -16,7 +17,7 @@ export interface HomeFacts {
 }
 
 interface HeroSectionProps {
-  /** Store products with photos, best sellers first. The first three sit inside the cells. */
+  /** Store products with photos, best sellers first. The jar in the scene links to its product when it is on sale. */
   products: Product[];
   /** Therapeutic areas as plain words, e.g. ["liver care", "gut health"]. */
   areas: string[];
@@ -40,21 +41,12 @@ const HEADLINE = ['Medicines and daily supplements,', 'with every ingredient lis
 /** Load entrance delay, in ms (CSS only, see .pf-rise). */
 const rise = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
 
-/** Where each pack sits, and how far it travels toward the others as the hero is scrolled. */
-const CELLS = [
-  { style: { width: '62%', left: '16%', top: '2%', '--tx': '0px', '--ty': '60px' }, depth: 8 },
-  { style: { width: '40%', left: '0%', bottom: '3%', animationDelay: '-5s', '--tx': '70px', '--ty': '-50px' }, depth: 18 },
-  { style: { width: '36%', right: '1%', bottom: '10%', animationDelay: '-9s', '--tx': '-70px', '--ty': '-30px' }, depth: 26 },
-];
-
 /**
- * Home hero: cells fusing into one (a syncytium), with real packs as their nuclei. The packs draw
- * together as the page scrolls and shift slightly with the pointer.
+ * Home hero: our own softgel jar on mossy stone, under two-tone type. The scene is a set of
+ * cut-out layers (MossScene.tsx) over a moss gradient; it sinks a little as the page scrolls.
  */
 export function HeroSection({ products, areas, hasPrescription, facts }: HeroSectionProps) {
-  const packs = products.filter(p => p.images.length > 0).slice(0, 3);
-  const packsRef = usePointerParallax<HTMLDivElement>();
-  const { clip, scene } = filmFor('hero');
+  const jar = products.find(p => /lycotium/i.test(p.name));
   const lead =
     `Formulations for ${listInWords(areas)}` +
     (hasPrescription ? ', alongside a range of prescription medicines.' : '.');
@@ -67,69 +59,53 @@ export function HeroSection({ products, areas, hasPrescription, facts }: HeroSec
   ].filter(f => f.value > 0);
 
   return (
-    <Track kind="past" as="section" className="chapter hero" aria-labelledby="pf-hero-title">
-      <div className="stage" aria-hidden="true">
-        <Film clip={clip} scene={scene} eager />
-        <div className="dim" />
-      </div>
+    <Track kind="past" as="section" className="moss-hero" aria-labelledby="pf-hero-title">
+      <MossScene />
 
-      <div className="over">
-        <Container className="flex min-h-[100dvh] flex-col justify-center pt-[calc(var(--header-h)+2rem)] pb-10">
-          <div className="grid flex-1 grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10">
-            <div>
-              <h1
-                id="pf-hero-title"
-                className="pf-rise max-w-[13ch] text-[44px] leading-[1] tracking-[-0.045em] sm:text-[64px] xl:text-[80px] xl:leading-[0.97] xl:tracking-[-0.052em]"
-                style={rise(60)}
-              >
-                {HEADLINE[0]} <span className="text-primary">{HEADLINE[1]}</span>
-              </h1>
-              <p className="pf-rise mt-7 max-w-[44ch] text-[18px] leading-[1.6] text-muted-foreground md:text-[19px]" style={rise(160)}>
-                {lead}
-              </p>
-              <div className="pf-rise mt-9 flex flex-wrap gap-3" style={rise(240)}>
-                <ActionButton asChild size="lg" arrow>
-                  <Link href="/shop">Shop the range</Link>
-                </ActionButton>
-                <ActionButton asChild size="lg" variant="secondary">
-                  <Link href="/portfolio/catalog">View all products</Link>
-                </ActionButton>
-              </div>
-            </div>
-
-            {packs.length > 0 && (
-              <div ref={packsRef} className="pf-rise relative mx-auto aspect-square w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[540px]" style={rise(220)}>
-                {packs.map((p, i) => (
-                  <div key={p.id} className="absolute inset-0" style={{ ...parallaxLayer(CELLS[i].depth), pointerEvents: 'none' }}>
-                    <Link
-                      href={`/product/${p.slug}`}
-                      aria-label={p.name}
-                      className="vesicle pointer-events-auto"
-                      style={CELLS[i].style as CSSProperties}
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.images[0]} alt="" fetchPriority={i === 0 ? 'high' : undefined} />
-                    </Link>
-                  </div>
-                ))}
-              </div>
-            )}
+      <Container className="relative flex flex-col pt-[calc(var(--header-h)+3.5rem)] pb-20 lg:min-h-[max(100dvh,46rem)] lg:pt-[calc(var(--header-h)+2rem)]">
+        <div className="flex flex-col lg:flex-1 lg:justify-center">
+          <h1
+            id="pf-hero-title"
+            className="pf-rise max-w-[13ch] text-[46px] leading-[0.98] font-light tracking-[-0.055em] sm:text-[68px] xl:text-[88px] xl:leading-[0.95] xl:tracking-[-0.06em]"
+            style={rise(60)}
+          >
+            {HEADLINE[0]} <span className="moss-second">{HEADLINE[1]}</span>
+          </h1>
+          <p className="pf-rise mt-7 max-w-[42ch] text-[18px] leading-[1.6] text-white/90 md:text-[19px]" style={rise(160)}>
+            {lead}
+          </p>
+          <div className="moss-gap" aria-hidden="true" />
+          <div className="pf-rise flex flex-wrap items-center gap-3 lg:mt-9" style={rise(240)}>
+            <SlideLink href="/shop">Shop the range</SlideLink>
+            <Link href="/portfolio/catalog" className="glassy inline-flex h-16 items-center rounded-full px-7 font-medium transition-colors hover:bg-white/20">
+              View all products
+            </Link>
           </div>
+        </div>
 
-          {factRows.length > 0 && (
-            <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-foreground/20 pt-5">
-              {factRows.map((f, i) => (
-                <div key={f.label} className="pf-rise flex flex-col-reverse justify-end gap-1 sm:flex-row-reverse sm:items-center sm:justify-end sm:gap-4" style={rise(360 + i * 80)}>
-                  <dt className="max-w-[16ch] text-[14px] leading-snug text-muted-foreground sm:text-[15px]">{f.label}</dt>
-                  <dd className="font-display text-[36px] leading-none font-medium tracking-[-0.04em] text-foreground sm:text-[44px]">
-                    <CountUp value={f.value} duration={1300} delay={400 + i * 90} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          )}
-        </Container>
-      </div>
+        {factRows.length > 0 && (
+          <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-white/25 pt-5">
+            {factRows.map((f, i) => (
+              <div key={f.label} className="pf-rise flex flex-col-reverse justify-end gap-1 sm:flex-row-reverse sm:items-center sm:justify-end sm:gap-4" style={rise(360 + i * 80)}>
+                <dt className="max-w-[16ch] text-[14px] leading-snug text-white/85 sm:text-[15px]">{f.label}</dt>
+                <dd className="font-display text-[36px] leading-none font-normal tracking-[-0.05em] sm:text-[44px]">
+                  <CountUp value={f.value} duration={1300} delay={400 + i * 90} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </Container>
+
+      {jar && (
+        <Link href={`/product/${jar.slug}`} className="moss-tag glassy">
+          <span>
+            <span className="block text-[15px] font-medium">{jar.name}</span>
+            <span className="block text-[13px] text-white/85">{jar.categoryName}</span>
+          </span>
+          <ArrowUpRight className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
+        </Link>
+      )}
     </Track>
   );
 }

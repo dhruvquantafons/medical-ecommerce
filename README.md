@@ -1,9 +1,9 @@
 # Syncytium Health
 
-Direct-to-consumer store for Syncytium Health's **own-brand supplements** (a small range of about 5–10 products), with customer accounts, checkout (Razorpay or cash on delivery) and an admin panel. The design is a clean pharmacy look: Manrope type, a soft-violet palette built on `#8B5CF6`, `#7C6BF0` and `#EDE9FE`. Colours are tokens in `src/app/globals.css` (`brand-*`, `accent`), so a retheme starts there.
+Direct-to-consumer store for Syncytium Health's **own-brand supplements** (a small range of about 5–10 products), with customer accounts, checkout (Razorpay or cash on delivery) and an admin panel. The design is a clean pharmacy look: Manrope type, a moss palette: olive greens fading to white, light grey product tiles and near-black pill buttons. The logo is `src/components/brand/BrandLogo.tsx` (a plus of fused cells with an S through it, name in Figtree), with SVG copies in `public/brand/syncytium-*.svg`; the earlier violet logo files are still in `public/brand`. Colours are tokens in `src/app/globals.css` (`brand-*`, `accent`), so a retheme starts there.
 
 - **Catalogue:** 6 real products in 4 collections, with photos (`src/db/seed/`, photos in `src/db/seed/photos/`). **MRP, prices and stock are placeholders**, and so is LYCOTIUM's pack count. Set the real values in the admin panel. Calcitium-D3 is marked "Prescription required", so customers upload a prescription at checkout.
-- **Images:** each product can have up to 8 photos, uploaded in the admin panel. Products without photos, and the hero images, show drawn placeholders (see [Images](#images)).
+- **Images:** each product can have up to 8 photos, uploaded in the admin panel. Products without photos show drawn placeholders (see [Images](#images)).
 - **Payments:** run in **Razorpay test mode**.
 
 ## Stack
@@ -13,6 +13,7 @@ Direct-to-consumer store for Syncytium Health's **own-brand supplements** (a sma
 | Framework | Next.js 16 (App Router, Turbopack), React 19, TypeScript |
 | Styling | Tailwind CSS 4. Design tokens (colours, fonts) live in `src/app/globals.css`. Font: Manrope via `next/font` |
 | Themes | Light and dark. `src/lib/theme.ts` sets `data-theme` on `<html>` before first paint and remembers the choice; dark colours are the `html[data-theme="dark"]` blocks in `globals.css` and `portfolio.css`. Use tokens (`bg-card`, `text-ink`), not `bg-white` or hex values, or the dark theme breaks |
+| Look | "Stage and sheet", in `src/app/stage.css`: a moss-green colour field (`.mesh`), deep moss panels with white text (`.moss`), lit product backdrops that studio photos blend into (`.stage-tile` with `.stage-photo`), floating glass (`.glassy`, `.orb`) and a page sheet that rises over the stage. Headlines are light and two-tone (`<em>` in `.display`). Shared parts: `ui/SlideLink`, `ui/TickRing`, `layout/TabBar` (bottom bar on phones and tablets), `home/StageHero`. Medicines react to the pointer (`product/MedicineFx`, `src/app/medicine.css`): add `data-med` to a card and `<MedicineFx form>` to its stage. The store home has a film that plays with the scroll (`home/ScrollFilm`, `src/app/film.css`) |
 | Scroll motion | No library. `src/lib/scroll-progress.ts` runs one shared loop that writes `--p` (0 to 1) on elements wrapped in `components/motion/Track`; `src/app/motion.css` turns it into movement. Never put `overflow: hidden`, `auto` or `scroll` on an ancestor of `.stage`: it breaks the sticky films |
 | Home films | Drawn placeholders for now. To use real footage, add a `clip` in `src/components/portfolio/films.ts` (shot list and file specs are there) |
 | Footer | One torn-poster footer for the whole site: links and text in `src/components/layout/SiteFooter.tsx`, look and colours in `src/components/ui/pushpin-tear-footer.*`, the tear itself in `src/lib/paper-tear.ts`. It does not move on cart, checkout and order pages |
@@ -78,7 +79,7 @@ Secrets are never committed: `.env.local` is git-ignored, and only `.env.example
 src/
   app/
     (store)/             Customer-facing pages (share the header/footer layout)
-      page.tsx           Home: hero slider, product tabs, collections, spotlight, reviews, FAQ
+      page.tsx           Home: product deck, product tabs, shortcuts, collections, scroll film, spotlight, reviews, FAQ
       shop/              All products (collection tabs, sort)
       collections/[slug] One collection (the `categories` table)
       search/            Search results
@@ -114,7 +115,7 @@ src/
     auth.ts, session.ts  Better Auth config and session helpers (requireUser, requireAdmin)
   data/
     types.ts             Shared TypeScript types
-    home.ts              Hero slides, collection art, reviews, promises, FAQs, discount codes (in code)
+    home.ts              reviews, promises, FAQs, discount codes (in code)
   config/site.ts         Brand name and wordmark, tagline, support contacts, delivery fee settings
 public/images/placeholders/  Placeholder hero and collection artwork (SVG)
 scripts/                 seed, make-admin, auth schema config
@@ -137,7 +138,7 @@ drizzle/                 Generated SQL migrations (commit these)
   - Photos over 1 MB are downscaled in the browser (longest edge 2000 px) before upload. Each upload is one request of at most 3 MB, which keeps it under Vercel's 4.5 MB request limit. The server checks the real file signature.
   - An upload is stored in Postgres (`bytea`) with no product (staged) and is attached when the product is saved. Staged photos that are never saved are deleted after a day. Removing a photo and saving deletes it.
   - Photos are served by `/api/product-images/[id]` with a one-year immutable cache header. A replaced photo gets a new id, so caches never show stale images.
-  - The product page shows a gallery (thumbnails, arrows, swipe). Product cards fade to the second photo on hover.
+  - The product page shows a gallery (thumbnails, arrows, swipe). On hover the pack turns towards the pointer and capsules, tablets or drops (by dosage form) float out.
 - **Collections:** the store only shows collections that have at least one visible product, so a new collection appears once you add a product to it.
 - **Badges:** "Sale" appears when MRP is higher than the price. "Best seller" marks the top 3 products by review count.
 - **Discount codes:** stored in `src/data/home.ts` (`coupons`) and entered at the cart's "Have a discount code?". They aren't advertised on the site.
@@ -161,7 +162,10 @@ drizzle/                 Generated SQL migrations (commit these)
 All imagery is placeholder until real photography is ready:
 
 - **Product images:** add photos in the admin product form under **Photos** (see [How it works](#how-it-works)). Square photos on a plain light background look best. A product with no photos shows a drawn placeholder from `src/components/product/ProductImage.tsx`: a branded jar, canister, dropper bottle, pouch or tube, based on its "Pack type".
-- **Hero slides and collection cards:** SVG files in `public/images/placeholders/`, referenced from `src/data/home.ts` (`heroSlides[].image` and `collectionImages`). To replace them, put your photos in `public/images/` (e.g. `hero-gut.jpg`, ideally 2400×1350 for heroes and 1200×1500 for collections) and update the paths. They're rendered with `next/image`, so JPG/WebP photos are optimised automatically.
+- **Store hero and collection cards** use the products' own photos (best sellers first). Products without a photo are left out of the hero. 
+- **Company home hero**: a scene in layers from `public/images/scene` (stones, jar, moss in front of the jar, softgels), placed by `src/components/portfolio/MossScene.tsx` and animated in `src/app/stage.css`. It combines our LYCOTIUM product photo with [this photo from Pexels](https://www.pexels.com/photo/close-up-of-the-green-moss-on-the-rocks-15272434/) (Pexels licence, commercial use allowed). If the LYCOTIUM pack changes, `jar.webp` has to be made again. The name tag links to the product whose name contains "Lycotium" and disappears if there is none.
+- **Photo backdrops**: `product/StageFilter` takes the tint out of pale studio backdrops, so white, grey and blue ones all match.
+- **Scroll film** (store home): 48 WebP frames for each of three shots, in `public/films/pharmacy/wide` (1440 px) and `phone` (720 px portrait), named `a-01.webp` to `c-48.webp`. Its text is in `src/components/home/ScrollFilm.tsx`. The footage is from Mixkit under the [Stock Video Free License](https://mixkit.co/license/) (commercial use allowed, checked 2026-12-24): [4730](https://mixkit.co/free-stock-video/pill-machine-detail-view-4730/), [4733](https://mixkit.co/free-stock-video/scientist-observing-through-a-microscope-4733/), [4750](https://mixkit.co/free-stock-video/capsule-packing-machine-in-a-factory-4750/). Mixkit also has clips under a *Restricted* licence that may not be used commercially, so check the clip's page before swapping one in. To use your own footage, export frames with the same names and remove the "Stock footage" note.
 
 ## Changing the database
 
@@ -219,7 +223,7 @@ For Better Auth tables, change the plugins in both `src/lib/auth.ts` and `script
 ## Known limitations and next steps
 
 - **No email provider yet.** Password-reset links are printed to the server log (`[auth] Password reset link …`). Add one (e.g. Resend) in `sendResetPassword` in `src/lib/auth.ts`, and consider enabling email verification.
-- **Home page content** (hero slides, reviews, promises, FAQs) and **discount codes** are in `src/data/home.ts` (no admin UI). **The reviews are samples:** replace them with real customer reviews before launch.
+- **Home page content** (reviews, promises, FAQs) and **discount codes** are in `src/data/home.ts` (no admin UI). **The reviews are samples:** replace them with real customer reviews before launch.
 - **Product photos** live in Postgres, which is fine for a small catalogue because responses are cached. With many products or very large photos, move them to object storage (e.g. S3, Vercel Blob or Supabase Storage); only `/api/admin/product-images` and `/api/product-images/[id]` would change.
 - **Prescription files** live in Postgres. Move them to object storage if volume grows.
 - **Rate limiting:** Better Auth's default limiter (about 3 sign-in attempts per 10 seconds per IP) keeps its counters in memory. On multi-instance or serverless hosting, configure database or Redis storage for it.

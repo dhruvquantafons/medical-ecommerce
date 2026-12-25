@@ -69,7 +69,7 @@ function Pin({ id }: { id: string }) {
       <defs>
         <linearGradient id={`${id}s`}>{stops([[0, lo], [0.24, mid], [0.4, hi], [0.58, mid], [1, deep]])}</linearGradient>
         <radialGradient id={`${id}t`} cx=".38" cy=".3" r=".8">{stops([[0, hi], [0.55, mid], [1, lo]])}</radialGradient>
-        <linearGradient id={`${id}n`}>{stops([[0, "#5b616b"], [0.4, "#f4f5f7"], [0.7, "#a3a9b2"], [1, "#4a4f57"]])}</linearGradient>
+        <linearGradient id={`${id}n`}>{stops([[0, "#5f615b"], [0.4, "#f5f5f4"], [0.7, "#a7aaa3"], [1, "#4e504a"]])}</linearGradient>
         <filter id={`${id}b`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.4" /></filter>
       </defs>
       <path d="M48.3 112h3.4l-.7 76-1 4-1-4z" fill={`url(#${id}n)`} />
@@ -113,21 +113,21 @@ export function PushpinTearFooter({ brand, line, logo, icons, status, columns, l
           <linearGradient id={`${id}l`} x1="0" y1="0" x2=".35" y2="1">
             <stop offset="0" stopColor="#fff" stopOpacity=".1" />
             <stop offset=".55" stopColor="#fff" stopOpacity="0" />
-            <stop offset="1" stopColor="#0c0430" stopOpacity=".2" />
+            <stop offset="1" stopColor="#0b0d06" stopOpacity=".2" />
           </linearGradient>
           <pattern id={`${id}g`} width="160" height="160" patternUnits="userSpaceOnUse">
             <image data-tear="grain" width="160" height="160" />
           </pattern>
           <filter id={`${id}d`} x="-5%" y="-5%" width="110%" height="120%">
-            <feDropShadow dx="0" dy="3" stdDeviation="3.5" floodColor="#140c34" floodOpacity=".32" />
+            <feDropShadow dx="0" dy="3" stdDeviation="3.5" floodColor="#12140c" floodOpacity=".32" />
           </filter>
           <filter id={`${id}f`} x="-30%" y="-30%" width="160%" height="170%">
-            <feDropShadow dx="-2" dy="4" stdDeviation="4" floodColor="#140c34" floodOpacity=".28" />
+            <feDropShadow dx="-2" dy="4" stdDeviation="4" floodColor="#12140c" floodOpacity=".28" />
           </filter>
           {Array.from({ length: FLAPS * 2 }, (_, k) => (
             <linearGradient key={k} id={`${id}fg${k}`} data-tear="flap-shade" gradientUnits="userSpaceOnUse">
-              <stop offset="0" style={{ stopColor: "color-mix(in srgb, var(--flap) 66%, #2a1f66)" }} />
-              <stop offset=".5" style={{ stopColor: "color-mix(in srgb, var(--flap) 92%, #2a1f66)" }} />
+              <stop offset="0" style={{ stopColor: "color-mix(in srgb, var(--flap) 66%, #282d1d)" }} />
+              <stop offset=".5" style={{ stopColor: "color-mix(in srgb, var(--flap) 92%, #282d1d)" }} />
               <stop offset="1" style={{ stopColor: "color-mix(in srgb, var(--flap) 60%, #fff)" }} />
             </linearGradient>
           ))}

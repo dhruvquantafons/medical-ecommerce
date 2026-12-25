@@ -24,7 +24,7 @@ import { usePauseOffscreen } from './motion';
 */
 
 export type WashSpot = 'tl' | 'tr' | 'bl' | 'br' | 'l' | 'r' | 'c';
-export type WashColor = 'violet' | 'orchid' | 'iris';
+export type WashColor = 'violet' | 'aqua' | 'iris';
 
 export interface Wash {
   at: WashSpot;

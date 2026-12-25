@@ -12,15 +12,15 @@ const tabs = [
 export function AccountTabs() {
   const path = usePathname();
   return (
-    <nav className="flex gap-1 border-b border-line">
+    <nav className="flex gap-2">
       {tabs.map((t) => (
         <Link
           key={t.href}
           href={t.href}
           aria-current={path.startsWith(t.href) ? "page" : undefined}
           className={clsx(
-            "-mb-px border-b-2 px-3 py-2 text-sm font-semibold",
-            path.startsWith(t.href) ? "border-brand-600 text-brand-700" : "border-transparent text-gray-600 hover:text-brand-700",
+            "inline-flex min-h-12 items-center rounded-full px-5 text-[15px] transition-colors duration-300",
+            path.startsWith(t.href) ? "bg-ink text-page" : "bg-tile text-ink/80 hover:text-ink",
           )}
         >
           {t.label}

@@ -72,7 +72,7 @@ export function OrderJourney({ photos }: { photos: string[] }) {
                               {i + 1}
                             </span>
                             <span>
-                              <span className={cn('block font-display text-[22px] leading-tight font-semibold tracking-[-0.025em] transition-colors duration-300', on ? 'text-foreground' : 'text-subtle')}>
+                              <span className={cn('block font-display text-[22px] leading-tight font-medium tracking-[-0.035em] transition-colors duration-300', on ? 'text-foreground' : 'text-subtle')}>
                                 {s.title}
                               </span>
                               <span className={cn('mt-1.5 block max-w-[46ch] text-[16px] leading-[1.55] transition-colors duration-300', on ? 'text-muted-foreground' : 'text-subtle')}>{s.body}</span>
@@ -103,7 +103,7 @@ export function OrderJourney({ photos }: { photos: string[] }) {
                 </div>
 
                 <div className="journey-panel" aria-hidden="true">
-                  <div className="relative aspect-square max-h-[74vh] w-full overflow-hidden rounded-[36px] border border-border bg-tint">
+                  <div className="relative aspect-square max-h-[74vh] w-full overflow-hidden rounded-[2.75rem] mesh mesh-panel">
                     <Scenes step={step} photos={photos} />
                   </div>
                 </div>

@@ -54,7 +54,7 @@ export function RangeSection({
         </p>
       </Reveal>
 
-      <div className={cn('grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16', inChapter ? 'glass mt-10 rounded-[28px] p-5 sm:p-8 lg:p-10' : 'mt-14')}>
+      <div className={cn('grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16', inChapter ? 'glass mt-10 rounded-[2.5rem] p-5 sm:p-8 lg:p-10' : 'mt-14')}>
         <Track kind="enter" as="ul" className={cn(!inChapter && 'border-t border-foreground/70')}>
           {tiles.map((t, i) => (
             <li key={t.href} className="rise border-b border-border last:border-b-0" style={order(i * 1.6)}>
@@ -64,16 +64,16 @@ export function RangeSection({
                 onFocus={() => setActive(i)}
                 className="group grid transition-[padding] duration-500 ease-[var(--ease-out-expo)] lg:hover:pl-3 lg:focus-visible:pl-3 grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-4 rounded-sm py-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-8 lg:py-6"
               >
-                <div className="aspect-square overflow-hidden rounded-lg border border-border bg-card lg:hidden">
+                <div className="stage-tile aspect-square overflow-hidden rounded-2xl lg:hidden">
                   {t.image && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={t.image.src} alt="" loading="lazy" className={cn('size-full', t.image.fit === 'contain' ? 'object-cover' : 'object-cover')} />
+                    <img src={t.image.src} alt="" loading="lazy" className={cn('stage-photo size-full', t.image.fit === 'contain' ? 'object-cover' : 'object-cover')} />
                   )}
                 </div>
                 <div className="min-w-0">
                   <h3
                     className={cn(
-                      'font-display text-[24px] leading-[1.1] font-medium tracking-[-0.03em] transition-colors duration-200 md:text-[34px]',
+                      'font-display text-[24px] leading-[1.1] font-normal tracking-[-0.045em] transition-colors duration-200 md:text-[40px]',
                       i === active ? 'text-foreground' : 'text-foreground lg:text-muted-foreground',
                     )}
                   >
@@ -97,7 +97,7 @@ export function RangeSection({
         {/* Pack preview for the current row (decorative: the row link carries the name). */}
         <div className="hidden lg:block" aria-hidden="true">
           <div className="sticky top-24">
-            <div className="relative aspect-square overflow-hidden rounded-2xl border border-border bg-tile">
+            <div className="stage-tile relative aspect-square overflow-hidden rounded-[2rem]">
               {tiles.map((t, i) =>
                 t.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -107,7 +107,7 @@ export function RangeSection({
                     alt=""
                     loading="lazy"
                     className={cn(
-                      'absolute inset-0 size-full transition-[opacity,scale] duration-700 ease-[var(--ease-out-expo)]',
+                      'stage-photo absolute inset-0 size-full transition-[opacity,scale] duration-700 ease-[var(--ease-out-expo)]',
                       t.image.fit === 'contain' ? 'object-cover' : 'object-cover',
                       i === active ? 'scale-100 opacity-100' : 'scale-[1.06] opacity-0',
                     )}

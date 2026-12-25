@@ -28,9 +28,9 @@ const payments: { id: PaymentMethod; label: string; note: string; icon: typeof B
 
 function Step({ n, title, done, children }: { n: number; title: string; done?: boolean; children: React.ReactNode }) {
   return (
-    <section className="card p-6">
-      <h2 className="mb-5 flex items-center gap-3 text-lg font-semibold">
-        <span className={clsx("grid size-8 place-items-center rounded-full text-sm", done ? "bg-brand-gradient text-white" : "bg-tile text-ink")}>
+    <section className="card p-5 md:p-7">
+      <h2 className="mb-5 flex items-center gap-3 text-xl font-medium tracking-[-0.02em]">
+        <span className={clsx("grid size-9 place-items-center rounded-full text-sm", done ? "bg-ink text-page" : "bg-tile text-ink")}>
           {done ? <CircleCheck className="size-4" /> : n}
         </span>
         {title}
@@ -112,7 +112,7 @@ export function CheckoutView({ initialAddresses, initialPrescriptions }: { initi
           name: site.name,
           description: `Order of ${bill.itemCount} item${bill.itemCount === 1 ? "" : "s"}`,
           prefill: { name: selectedAddress.name, contact: `+91${selectedAddress.phone}` },
-          theme: { color: "#7c6bf0" },
+          theme: { color: "#73873d" },
           handler: async (success) => {
             try {
               const v = await fetch("/api/payments/verify", {
@@ -150,14 +150,14 @@ export function CheckoutView({ initialAddresses, initialPrescriptions }: { initi
   let n = 1;
   return (
     <div className="mx-auto max-w-7xl px-4 md:px-10 pt-10 pb-6 md:pt-14">
-      <h1 className="display text-3xl md:text-4xl">Checkout</h1>
+      <h1 className="display text-[44px] md:text-[72px]">Checkout</h1>
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_380px] lg:gap-10">
         <div className="space-y-4">
           <Step n={n++} title="Delivery address" done={!!selectedAddress && !showForm}>
             {addresses.length > 0 && (
               <div className="mb-4 grid gap-3 sm:grid-cols-2">
                 {addresses.map((a) => (
-                  <label key={a.id} className={clsx("flex cursor-pointer gap-3 rounded-lg border p-3", selectedAddress?.id === a.id ? "border-brand-600 bg-brand-50" : "border-line")}>
+                  <label key={a.id} className={clsx("flex cursor-pointer gap-3 rounded-[1.5rem] border p-4", selectedAddress?.id === a.id ? "border-ink bg-tile" : "border-line")}>
                     <input type="radio" name="address" className="mt-1 accent-brand-600" checked={selectedAddress?.id === a.id} onChange={() => setAddressId(a.id)} />
                     <span className="text-sm">
                       <span className="flex items-center gap-2 font-semibold">{a.name} <span className="rounded bg-gray-100 px-1.5 text-[10px] font-bold uppercase text-muted">{a.label}</span></span>
@@ -182,7 +182,7 @@ export function CheckoutView({ initialAddresses, initialPrescriptions }: { initi
                 }}
               />
             ) : (
-              <Button variant="outline" size="sm" onClick={() => setAddingAddress(true)}>+ Add new address</Button>
+              <Button variant="outline" onClick={() => setAddingAddress(true)}>Add new address</Button>
             )}
           </Step>
 
@@ -225,7 +225,7 @@ export function CheckoutView({ initialAddresses, initialPrescriptions }: { initi
           <Step n={n++} title="Payment method" done>
             <div className="space-y-2">
               {payments.map(({ id, label, note, icon: I }) => (
-                <label key={id} className={clsx("flex cursor-pointer items-center gap-3 rounded-lg border p-3", payment === id ? "border-brand-600 bg-brand-50" : "border-line")}>
+                <label key={id} className={clsx("flex cursor-pointer items-center gap-3 rounded-[1.5rem] border p-4", payment === id ? "border-ink bg-tile" : "border-line")}>
                   <input type="radio" name="payment" className="accent-brand-600" checked={payment === id} onChange={() => setPayment(id)} />
                   <I className="size-5 text-brand-600" />
                   <span className="text-sm">

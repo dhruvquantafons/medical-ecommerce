@@ -1,13 +1,13 @@
 /* Torn-poster footer. The tear itself is drawn by src/lib/paper-tear.ts, which also sets
    --k (tear size), --pin-y (pin point) and data-step (0 waiting, 1 words, 2 pin, 3 torn). */
 .tpf {
-  --sheet: #4a38b4; --on-sheet: #ffffff; --paper: #f4f2fb; --on-paper: #3d2e86; --paper-text: #5a5766; --flap: #fbfaff;
+  --sheet: #495232; --on-sheet: #ffffff; --paper: #f2f4ee; --on-paper: #393f28; --paper-text: #585a54; --flap: #fafcf6;
   --e: cubic-bezier(0.22, 1, 0.36, 1);
   position: relative; isolation: isolate; overflow: hidden;
   border-radius: 2.5rem 2.5rem 0 0; background: var(--sheet); color: var(--on-sheet);
 }
 html[data-theme="dark"] .tpf {
-  --sheet: #46359f; --paper: #171322; --on-paper: #cfc5ff; --paper-text: #b7b1c8; --flap: #cdc3f3;
+  --sheet: #434b2f; --paper: #151611; --on-paper: #bfd496; --paper-text: #b2b5aa; --flap: #c2cea9;
 }
 .tpf :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 6px; }
 .tpf-stage { position: absolute; left: 0; top: 0; z-index: -1; max-width: none; pointer-events: none; }
@@ -26,10 +26,10 @@ html[data-theme="dark"] .tpf {
 .tpf-body-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; margin-top: 2rem; align-items: start; }
 .tpf-mid { grid-column: 1 / -1; grid-row: 1; justify-self: center; width: min(100%, 25rem); }
 .tpf-mid-in { display: grid; justify-items: center; gap: 0.75rem; text-align: center; }
-.tpf-pill { display: flex; align-items: center; width: 100%; height: 52px; padding: 0 4px 0 1.35rem; border-radius: 99px; background: #fff; color: #2a1f66; transition: box-shadow 0.3s var(--e); }
+.tpf-pill { display: flex; align-items: center; width: 100%; height: 52px; padding: 0 4px 0 1.35rem; border-radius: 99px; background: #fff; color: #282d1d; transition: box-shadow 0.3s var(--e); }
 .tpf-pill:focus-within { box-shadow: 0 0 0 4px rgb(255 255 255 / 0.4); }
 .tpf-pill input { flex: 1; min-width: 0; height: 100%; background: none; font-size: 16px; outline: none; }
-.tpf-pill input::placeholder { color: #5f5a78; opacity: 1; }
+.tpf-pill input::placeholder { color: #5c5f55; opacity: 1; }
 .tpf-knob { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--sheet); color: #fff; transition: transform 0.45s cubic-bezier(0.5, 1.7, 0.4, 1); }
 .tpf-knob:hover { transform: scale(1.06); }
 .tpf-status { display: inline-flex; align-items: center; gap: 0.6em; min-height: 44px; font-size: 16px; }
@@ -53,7 +53,7 @@ html[data-theme="dark"] .tpf {
 .tpf-pin-body { transition: transform 0.32s var(--e); }
 .tpf-pin svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .tpf-shadow { position: absolute; right: 50%; bottom: -0.5%; width: 150%; height: 24%; transform-origin: 100% 50%; transform: rotate(16deg); transition: transform 0.45s var(--e), opacity 0.45s; }
-.tpf-shadow::before { content: ""; position: absolute; top: 38%; right: 0; width: 100%; height: 24%; border-radius: 50%; background: linear-gradient(90deg, transparent, rgb(20 12 52 / 0.24) 60%, rgb(20 12 52 / 0.42)); filter: blur(2px); }
+.tpf-shadow::before { content: ""; position: absolute; top: 38%; right: 0; width: 100%; height: 24%; border-radius: 50%; background: linear-gradient(90deg, transparent, rgb(18 20 12 / 0.24) 60%, rgb(18 20 12 / 0.42)); filter: blur(2px); }
 .tpf-pin:hover .tpf-pin-body { transform: translateY(-3%); }
 .tpf-pin[data-pin="lift"] .tpf-pin-body { transform: translateY(-22%) rotate(-10deg); }
 .tpf-pin[data-pin="lift"] .tpf-shadow { transform: rotate(16deg) translateX(-26%) scale(1.25); opacity: 0.55; }
@@ -64,7 +64,7 @@ html[data-theme="dark"] .tpf {
 .tpf-print { display: grid; justify-items: center; align-content: start; row-gap: 1.25rem; min-height: calc(var(--k, 0px) * 0.33); padding-inline: 1rem; }
 .tpf-brand { display: grid; }
 .tpf-brand > p { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-inline: 0.35em; font-size: clamp(14px, 1.5vw, 20px); letter-spacing: -0.015em; }
-.tpf-word { display: block; overflow: hidden; padding: 0 0.05em; font-size: clamp(56px, 11vw, 148px); font-weight: 500; line-height: 1.3; letter-spacing: -0.06em; white-space: nowrap; }
+.tpf-word { display: block; overflow: hidden; padding: 0 0.05em; font-family: var(--font-wordmark), var(--font-sans); font-size: clamp(56px, 11vw, 148px); font-weight: 600; line-height: 1.3; letter-spacing: -0.035em; white-space: nowrap; }
 .tpf-word span { position: relative; display: block; transition: transform 1s var(--e) 0.5s; }
 .tpf-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.75rem; }
 .tpf-links a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-size: 16px; }

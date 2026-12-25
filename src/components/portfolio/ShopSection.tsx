@@ -28,7 +28,7 @@ export function ShopSection({ products }: { products: Product[] }) {
       tone="tint"
       curveFrom="surface"
       reveal
-      backdrop={{ washes: [{ at: 'tr', color: 'violet', size: 0.55 }, { at: 'bl', color: 'orchid', size: 0.4 }], pattern: 'dots', patternFrom: 'br' }}
+      backdrop={{ washes: [{ at: 'tr', color: 'violet', size: 0.55 }, { at: 'bl', color: 'aqua', size: 0.4 }], pattern: 'dots', patternFrom: 'br' }}
     >
       <SectionHeader
         id="pf-shop-title"
@@ -53,8 +53,8 @@ export function ShopSection({ products }: { products: Product[] }) {
 
       <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
         {service.map(({ Icon, text }) => (
-          <li key={text} className="flex items-center gap-3 glass rounded-xl px-4 py-3.5 text-[15px] text-foreground">
-            <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-wash text-primary" aria-hidden="true">
+          <li key={text} className="flex items-center gap-3 glass rounded-full p-2 pr-5 text-[15px] text-foreground">
+            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-wash text-primary" aria-hidden="true">
               <Icon className="size-[18px]" strokeWidth={1.6} />
             </span>
             {text}

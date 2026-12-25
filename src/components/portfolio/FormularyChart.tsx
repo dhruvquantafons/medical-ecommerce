@@ -36,7 +36,7 @@ export function FormularyChart({ items }: { items: CatalogItem[] }) {
   if (drawn.length === 0) return null;
 
   return (
-    <div className="rounded-2xl border border-border bg-background p-4 shadow-[0_24px_64px_-32px_rgba(39,28,94,0.22)] sm:p-8">
+    <div className="rounded-2xl border border-border bg-background p-4 shadow-[0_24px_64px_-32px_rgba(30,36,14,0.22)] sm:p-8">
       <div className="hidden grid-cols-[180px_minmax(0,1fr)_88px] gap-6 border-b border-foreground/70 pb-3 font-mono text-[12px] text-subtle md:grid">
         <span>Formulation</span>
         <span>Active ingredients, share by weight</span>
@@ -49,7 +49,7 @@ export function FormularyChart({ items }: { items: CatalogItem[] }) {
               <button
                 type="button"
                 onClick={() => openItem(item)}
-                className="rounded-sm text-left font-display text-[16px] font-semibold tracking-[-0.02em] text-foreground underline-offset-4 hover:underline"
+                className="rounded-sm text-left font-display text-[16px] font-medium tracking-[-0.02em] text-foreground underline-offset-4 hover:underline"
               >
                 {item.name}
               </button>

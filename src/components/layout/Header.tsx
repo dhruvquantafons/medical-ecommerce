@@ -22,14 +22,14 @@ export function Logo() {
 
 const navLink = "flex h-11 items-center rounded-full px-3.5 text-[15px] font-medium text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink";
 
-/** Floating glass nav bar. On the store home the hero slides underneath it. */
+/** Three floating pieces of glass: links, logo, actions. Heroes slide underneath them. */
 export async function Header() {
   const [categories, session] = await Promise.all([getCategories(), getSession()]);
   const user = session && { name: session.user.name, email: session.user.email, isAdmin: session.user.role === "admin" };
   return (
     <SmartHeader className="sticky top-3 z-40 px-3 md:top-4 md:px-6">
-      <div className="mx-auto grid h-[60px] max-w-7xl grid-cols-[1fr_auto_1fr] items-center rounded-full border border-line/80 bg-card/85 px-1.5 shadow-[0_18px_40px_-24px_rgb(20_12_60/0.55)] backdrop-blur-xl md:h-[64px] md:px-4">
-        <nav className="flex items-center gap-1" aria-label="Main">
+      <div className="mx-auto grid h-[60px] max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-2 md:h-[64px]">
+        <nav className="glassy flex h-[52px] items-center gap-1 justify-self-start rounded-full px-[3px]" aria-label="Main">
           <MobileMenu categories={categories} user={user} />
           <div className="hidden items-center gap-0.5 lg:flex">
             <Link href="/shop" className={navLink}>Shop</Link>
@@ -38,8 +38,10 @@ export async function Header() {
             <Link href="/store#faq" className={navLink}>FAQ</Link>
           </div>
         </nav>
-        <Logo />
-        <div className="flex items-center justify-end gap-0.5">
+        <div className="glassy flex h-[52px] items-center rounded-full px-3 md:px-5">
+          <Logo />
+        </div>
+        <div className="glassy flex h-[52px] items-center gap-0.5 justify-self-end rounded-full px-[3px]">
           <div className="hidden w-56 xl:block">
             <SearchBox variant="nav" />
           </div>

@@ -14,13 +14,14 @@ export function ProductGallery({ product }: { product: Product }) {
   const count = images.length;
   const go = (i: number) => setIndex((i + count) % count);
 
-  // Real photos fill the frame; the drawn placeholder sits centred in its tile.
-  if (count <= 1) return <ProductImage product={product} className={count ? "rounded-3xl" : "mx-auto max-w-lg"} priority />;
+  // The stage itself is the parent's background, so photos sit directly on it.
+  const bare = "!bg-transparent rounded-none";
+  if (count <= 1) return <ProductImage product={product} stage="bare" className={count ? bare : `${bare} mx-auto max-w-lg`} priority />;
 
   return (
     <div>
       <div
-        className="group/main relative overflow-hidden rounded-3xl"
+        className="group/main relative overflow-hidden"
         role="region"
         aria-roledescription="carousel"
         aria-label={`${product.name} photos`}
@@ -36,10 +37,10 @@ export function ProductGallery({ product }: { product: Product }) {
           touchX.current = null;
         }}
       >
-        <ProductImage product={product} src={images[index]} alt={`${product.name}, photo ${index + 1} of ${count}`} priority />
+        <ProductImage key={index} product={product} stage="bare" className={`${bare} photo-in`} src={images[index]} alt={`${product.name}, photo ${index + 1} of ${count}`} priority />
         {[
-          { dir: -1, label: "Previous photo", Icon: ChevronLeft, pos: "left-2" },
-          { dir: 1, label: "Next photo", Icon: ChevronRight, pos: "right-2" },
+          { dir: -1, label: "Previous photo", Icon: ChevronLeft, pos: "left-4" },
+          { dir: 1, label: "Next photo", Icon: ChevronRight, pos: "right-4" },
         ].map(({ dir, label, Icon, pos }) => (
           <button
             key={dir}
@@ -47,7 +48,7 @@ export function ProductGallery({ product }: { product: Product }) {
             onClick={() => go(index + dir)}
             aria-label={label}
             className={clsx(
-              "absolute top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-card/90 text-ink shadow-sm transition hover:bg-card md:opacity-0 md:group-hover/main:opacity-100 md:focus-visible:opacity-100",
+              "orb glass-lt absolute top-1/2 -translate-y-1/2",
               pos,
             )}
           >
@@ -56,7 +57,7 @@ export function ProductGallery({ product }: { product: Product }) {
         ))}
       </div>
 
-      <ul className="mt-5 flex justify-center gap-2.5 overflow-x-auto pb-1">
+      <ul className="flex justify-center gap-2.5 overflow-x-auto pt-1 pb-5">
         {images.map((src, i) => (
           <li key={src} className="shrink-0">
             <button
@@ -64,7 +65,7 @@ export function ProductGallery({ product }: { product: Product }) {
               onClick={() => setIndex(i)}
               aria-label={`Show photo ${i + 1}`}
               aria-current={i === index}
-              className={clsx("block size-16 overflow-hidden rounded-xl border-2 bg-tile transition md:size-20", i === index ? "border-brand-800" : "border-transparent hover:border-brand-800/30")}
+              className={clsx("block size-16 overflow-hidden rounded-2xl border-2 bg-white/60 transition md:size-20", i === index ? "border-[#151713]" : "border-white/70 hover:border-[#151713]/30")}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- uploads and admin-provided URLs on any host */}
               <img src={src} alt="" className="size-full object-cover" loading="lazy" />

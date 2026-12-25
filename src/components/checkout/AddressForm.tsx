@@ -49,14 +49,14 @@ export function AddressForm({
     const err = touched ? errors[k] : undefined;
     return (
       <div className={clsx("block", wide && "sm:col-span-2")}>
-        <label htmlFor={id} className="mb-1 block text-xs font-medium text-gray-600">{label}</label>
+        <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-ink/80">{label}</label>
         <input
           id={id}
           value={f[k]}
           onChange={set(k)}
           aria-invalid={!!err}
           aria-describedby={err ? `${id}-error` : undefined}
-          className={clsx("h-11 w-full rounded-lg border px-3 text-sm outline-none focus:border-brand-500", err ? "border-red-400" : "border-line")}
+          className={clsx("h-[52px] w-full rounded-full border bg-tile px-5 text-[16px] outline-none focus:border-brand-500", err ? "border-red-400" : "border-line")}
           {...props}
         />
         {err && <span id={`${id}-error`} className="mt-1 block text-xs text-red-600">{err}</span>}
@@ -85,14 +85,14 @@ export function AddressForm({
       {field("city", "City", { autoComplete: "address-level2" })}
       {field("state", "State", { autoComplete: "address-level1" })}
       <div>
-        <span className="mb-1 block text-xs font-medium text-gray-600">Save as</span>
+        <span className="mb-1.5 block text-sm font-medium text-ink/80">Save as</span>
         <div className="flex gap-2">
           {(["Home", "Work", "Other"] as const).map((l) => (
             <button
               type="button"
               key={l}
               onClick={() => setF((p) => ({ ...p, label: l }))}
-              className={clsx("h-11 flex-1 rounded-lg border text-sm font-medium", f.label === l ? "border-brand-600 bg-brand-50 text-brand-700" : "border-line")}
+              className={clsx("h-11 flex-1 rounded-full border text-sm font-medium", f.label === l ? "border-ink bg-ink text-page" : "border-line")}
             >
               {l}
             </button>

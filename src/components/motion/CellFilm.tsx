@@ -16,7 +16,7 @@ export interface CellScene {
   y: number;
   scale: number;
   seed: number;
-  /** Accent mixed into the violet, as RGB 0 to 1. */
+  /** Accent mixed into the stone, as RGB 0 to 1. */
   tint: [number, number, number];
 }
 
@@ -44,9 +44,9 @@ void main(){
   vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;
   vec2 at=uAt*vec2(.5*uRes.x/uRes.y,.5);
   vec2 q=(uv-at)/uScale;
-  vec3 page=mix(vec3(.980,.976,.992),vec3(.051,.043,.078),uDark);
-  vec3 violet=mix(vec3(.80,.745,1.),vec3(.27,.19,.62),uDark);
-  vec3 tint=mix(uTint,mix(violet,uTint*vec3(.44,.34,.62),.5),uDark);
+  vec3 page=mix(vec3(0.973,0.976,0.969),vec3(0.047,0.047,0.039),uDark);
+  vec3 stone=mix(vec3(.800,.806,.782),vec3(.265,.272,.248),uDark);
+  vec3 tint=mix(uTint,mix(stone,uTint*vec3(.40,.41,.38),.5),uDark);
   vec3 col=page;
   // Out-of-focus cells far behind.
   for(int i=0;i<4;i++){
@@ -54,13 +54,13 @@ void main(){
     vec2 c=vec2(hash(f)*2.2-1.1,hash(f+7.)*1.3-.65)+.05*vec2(sin(uT*.12+f),cos(uT*.1+f*2.));
     float r=mix(.16,.4,hash(f+3.));
     float m=smoothstep(r,r*.35,length(uv-c));
-    col=mix(col,mix(violet,tint,hash(f+5.)),m*mix(.3,.34,uDark));
+    col=mix(col,mix(stone,tint,hash(f+5.)),m*mix(.3,.34,uDark));
   }
   float d=body(q),e=.004;
   float px=1.5/(uRes.y*uScale);
   float inside=smoothstep(px,-px,d);
   // Soft contact shadow / glow outside the membrane.
-  col=mix(col,mix(violet*.86,violet*1.2,uDark),smoothstep(.2,0.,d)*(1.-inside)*mix(.34,.4,uDark));
+  col=mix(col,mix(stone*.86,stone*1.2,uDark),smoothstep(.2,0.,d)*(1.-inside)*mix(.34,.4,uDark));
   if(d<px){
     vec2 g=vec2(body(q+vec2(e,0.))-d,body(q+vec2(0.,e))-d)/e;
     float h=clamp(-d/.17,0.,1.);
@@ -69,16 +69,16 @@ void main(){
     float rim=pow(1.-n.z,1.5);
     float lit=dot(n,normalize(vec3(-.45,.65,.6)));
     float wash=smoothstep(-.35,.4,q.x*.8+q.y*.7+.12*sin(uT*.17));
-    vec3 base=mix(mix(violet,page,mix(.42,.25,uDark)),mix(tint,page,mix(.35,.2,uDark)),wash);
+    vec3 base=mix(mix(stone,page,mix(.42,.25,uDark)),mix(tint,page,mix(.35,.2,uDark)),wash);
     vec3 c=base*mix(mix(.93,1.04,lit),mix(.65,1.35,lit),uDark);
-    c=mix(c,mix(vec3(.60,.50,.95),vec3(.62,.54,1.),uDark),rim*mix(.62,.7,uDark));
+    c=mix(c,mix(vec3(.500,.510,.470),vec3(.720,.730,.690),uDark),rim*mix(.62,.7,uDark));
     // Nuclei: they stay separate while the cells around them join.
     float dn=9.;
     for(int i=0;i<N;i++){vec3 k=cell(i);float f=float(i);
       vec2 o=.2*k.z*vec2(sin(uT*.2+f*3.),cos(uT*.23+f));
       dn=min(dn,length(q-k.xy-o)-k.z*.4);}
     float nuc=smoothstep(.02,-.035,dn);
-    c=mix(c,mix(mix(vec3(.66,.56,.98),tint,.35),mix(vec3(.55,.45,1.),uTint,.35),uDark),nuc*mix(.62,.55,uDark));
+    c=mix(c,mix(mix(vec3(.600,.612,.565),tint,.35),mix(vec3(.560,.572,.530),uTint,.35),uDark),nuc*mix(.62,.55,uDark));
     float spec=pow(max(dot(n,normalize(vec3(-.4,.7,.75))),0.),42.);
     c+=spec*mix(.5,.35,uDark);
     col=mix(col,c,inside*mix(.94,.9,uDark));

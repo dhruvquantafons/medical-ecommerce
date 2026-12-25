@@ -9,14 +9,14 @@ export function Field({ label, error, className, ...props }: InputHTMLAttributes
   // The label holds only the field name; the error is linked via aria-describedby so it isn't read as part of the name.
   return (
     <div className={clsx("block", className)}>
-      <label htmlFor={id} className="mb-1 block text-xs font-semibold text-gray-600">{label}</label>
+      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-ink/80">{label}</label>
       <input
         {...props}
         id={id}
         aria-invalid={!!error}
         aria-describedby={error ? `${id}-error` : undefined}
         className={clsx(
-          "h-12 w-full rounded-full border bg-card px-4 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100",
+          "h-[52px] w-full rounded-full border bg-tile px-5 text-[16px] outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100",
           error ? "border-red-400" : "border-line",
         )}
       />
@@ -34,7 +34,7 @@ export function PasswordField(props: InputHTMLAttributes<HTMLInputElement> & { l
         type="button"
         onClick={() => setShow((s) => !s)}
         aria-label={show ? "Hide password" : "Show password"}
-        className="absolute top-[1.45rem] right-1 grid size-11 place-items-center rounded-full text-muted hover:text-ink"
+        className="absolute top-[1.9rem] right-1.5 grid size-11 place-items-center rounded-full text-muted hover:text-ink"
       >
         {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
       </button>

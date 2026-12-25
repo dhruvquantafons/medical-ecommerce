@@ -81,7 +81,7 @@ export function ContactSection() {
       tone="surface"
       curveFrom="default"
       reveal
-      backdrop={{ washes: [{ at: 'tl', color: 'orchid', size: 0.5 }, { at: 'br', color: 'violet', size: 0.45 }], pattern: 'dots', patternFrom: 'br' }}
+      backdrop={{ washes: [{ at: 'tl', color: 'aqua', size: 0.5 }, { at: 'br', color: 'violet', size: 0.45 }], pattern: 'dots', patternFrom: 'br' }}
     >
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-16">
         <SectionHeader
@@ -92,7 +92,7 @@ export function ContactSection() {
           className="lg:sticky lg:top-28"
         />
 
-        <Card elevation={2} className="rounded-[20px] p-5 sm:p-8">
+        <Card elevation={2} className="rounded-[2.25rem] p-5 sm:p-8">
           {submitted ? (
             <div role="status" className="flex flex-col items-start py-4">
               <svg viewBox="0 0 48 48" className="size-14 text-success" aria-hidden="true">
@@ -100,7 +100,7 @@ export function ContactSection() {
                 <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" strokeWidth="2" pathLength={1} className="pf-check-circle" />
                 <path d="M15 24.5l6 6 12-13" fill="none" stroke="currentColor" strokeWidth="2.75" strokeLinecap="round" strokeLinejoin="round" pathLength={1} className="pf-check-tick" />
               </svg>
-              <p className="mt-5 font-display text-[24px] font-semibold tracking-[-0.02em] text-foreground">Message sent</p>
+              <p className="mt-5 font-display text-[24px] font-medium tracking-[-0.02em] text-foreground">Message sent</p>
               <p className="mt-2 text-muted-foreground">We will reply to the email address you gave us.</p>
               <ActionButton variant="secondary" className="mt-6" onClick={() => setSubmitted(false)}>
                 Send another message
